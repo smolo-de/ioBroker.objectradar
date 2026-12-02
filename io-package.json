@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.2.2",
+        "version": "0.2.3",
         "news": {
+            "0.2.3": {
+                "en": "Texts of the settings page in translation files; documentation linked in the admin; tests on macOS again",
+                "de": "Texte der Einstellungsseite in Übersetzungsdateien; Dokumentation im Admin verlinkt; Tests wieder auch unter macOS",
+                "ru": "Тексты страницы настроек в файлах переводов; документация связана в админке; снова тесты на macOS",
+                "pt": "Textos da página de definições em ficheiros de tradução; documentação ligada no admin; testes novamente no macOS",
+                "nl": "Teksten van de instellingenpagina in vertaalbestanden; documentatie gekoppeld in de admin; weer tests op macOS",
+                "fr": "Textes de la page de paramètres dans des fichiers de traduction ; documentation liée dans l'admin ; tests à nouveau sur macOS",
+                "it": "Testi della pagina delle impostazioni in file di traduzione; documentazione collegata nell'admin; di nuovo test su macOS",
+                "es": "Textos de la página de ajustes en archivos de traducción; documentación enlazada en el admin; de nuevo pruebas en macOS",
+                "pl": "Teksty strony ustawień w plikach tłumaczeń; dokumentacja podlinkowana w adminie; ponownie testy na macOS",
+                "uk": "Тексти сторінки налаштувань у файлах перекладів; документацію пов'язано в адмінці; знову тести на macOS",
+                "zh-cn": "设置页面文本移至翻译文件；在管理界面中链接文档；重新在 macOS 上测试"
+            },
             "0.2.2": {
                 "en": "Maintenance: published on GitHub and npm; documentation with screenshots; npm releases via trusted publishing",
                 "de": "Wartung: auf GitHub und npm veröffentlicht; Dokumentation mit Screenshots; npm-Releases über Trusted Publishing",

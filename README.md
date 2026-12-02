@@ -80,6 +80,12 @@ On start the adapter reads all objects and the text files of the adapters into m
     ### **WORK IN PROGRESS**
 -->
 
+### 0.2.3 (2026-12-03)
+
+- (smolo-de) Texts of the settings page in translation files (`admin/i18n`) instead of inline translations
+- (smolo-de) Documentation (EN/DE) linked in `io-package.json` (`common.docs`)
+- (smolo-de) Tests on macOS again (Node 24); news only for versions published on npm
+
 ### 0.2.2 (2026-12-02)
 
 - (smolo-de) Published on GitHub and npm; contact address and license information for the public release
