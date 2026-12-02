@@ -1,0 +1,5 @@
+{
+    "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "同时搜索适配器的文件（VIS 项目、Lovelace、模板……）",
+    "Read the files again every … minutes (0 = only on start and by hand)": "每隔……分钟重新读取文件（0 = 仅在启动时和手动）",
+    "Skip files larger than … KB": "跳过大于……KB 的文件"
+}

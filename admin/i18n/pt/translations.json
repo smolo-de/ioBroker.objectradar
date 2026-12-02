@@ -1,0 +1,5 @@
+{
+    "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "Pesquisar também nos ficheiros dos adaptadores (projetos VIS, Lovelace, modelos …)",
+    "Read the files again every … minutes (0 = only on start and by hand)": "Ler os ficheiros novamente a cada … minutos (0 = só no arranque e manualmente)",
+    "Skip files larger than … KB": "Ignorar ficheiros maiores que … KB"
+}

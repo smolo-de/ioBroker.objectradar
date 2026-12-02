@@ -1,0 +1,47 @@
+# Release checklist
+
+Every point must be fulfilled before a version tag (`vX.Y.Z`) is pushed. The tag starts the release: tests, npm (trusted publishing) and the GitHub release.
+
+Rules: [ioBroker.repositories – requirements and best practices](https://github.com/ioBroker/ioBroker.repositories#requirements-for-an-adapter-to-get-added-to-the-beta-latest-repository)
+
+## 1. Code and tests
+
+- [ ] `npm run check`, `npm run lint`, `npm test`, `npm run test:integration` without errors
+- [ ] Tested in the dev-server: install, start, tab and settings page work; stop and restart leave nothing running (compact mode)
+- [ ] Timers only with `this.setTimeout`/`this.setInterval`, cleared in `onUnload`; no `process.exit()`
+- [ ] Secrets of other adapters stay hidden (`redact` tests)
+
+## 2. Metadata
+
+- [ ] Same version in `package.json`, `package-lock.json` and `io-package.json`
+- [ ] `common.news` for the new version in all 11 languages (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn) – and only for versions that exist on npm
+- [ ] Changelog in `README.md` (English, newest first)
+- [ ] Texts of the settings page in `admin/i18n/<lang>/translations.json` (no inline translations, `"i18n": true`)
+- [ ] `common.docs` points to `docs/en/README.md` and `docs/de/README.md`
+- [ ] `type`, `connectionType`, `dataSource`, `authors`, `licenseInformation`, `titleLang`, `desc` set
+
+## 3. Documentation
+
+- [ ] `README.md` in English: description, link to the documentation in every language, changelog, license – no install section
+- [ ] `docs/en` and `docs/de` match the features of the version; screenshots up to date when the UI changed
+
+## 4. Privacy
+
+- [ ] No private data in the repository: no local IP addresses or host names, no private e-mail addresses, no tokens
+    ```bash
+    git grep -nIiE "192\.168\.|10\.0\.|localhost:[0-9]+/|glpat-|npm_[A-Za-z0-9]{10}|ghp_" -- . ':!package-lock.json'
+    ```
+- [ ] Contact address is `smolo-dev@mail.de` (package.json, io-package.json, LICENSE, README)
+
+## 5. Checks
+
+- [ ] CI on `main` green: Linux and Windows with Node 22/24/26, macOS with Node 24
+- [ ] Repochecker without errors (warnings checked):
+    ```bash
+    npx @iobroker/repochecker https://github.com/smolo-de/ioBroker.objectradar --local
+    ```
+
+## 6. Release
+
+- [ ] Commit `Release X.Y.Z`, push `main`, then push the tag `vX.Y.Z`
+- [ ] Deploy job green; `npm view iobroker.objectradar version` shows the new version; GitHub release exists

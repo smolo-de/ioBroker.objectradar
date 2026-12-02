@@ -1,22 +1,10 @@
 {
-    "i18n": false,
+    "i18n": true,
     "type": "panel",
     "items": {
         "scanFiles": {
             "type": "checkbox",
-            "label": {
-                "en": "Search the files of the adapters too (VIS projects, Lovelace, templates …)",
-                "de": "Auch die Dateien der Adapter durchsuchen (VIS-Projekte, Lovelace, Vorlagen …)",
-                "ru": "Также искать в файлах адаптеров (проекты VIS, Lovelace, шаблоны …)",
-                "pt": "Pesquisar também nos ficheiros dos adaptadores (projetos VIS, Lovelace, modelos …)",
-                "nl": "Ook de bestanden van de adapters doorzoeken (VIS-projecten, Lovelace, sjablonen …)",
-                "fr": "Rechercher aussi dans les fichiers des adaptateurs (projets VIS, Lovelace, modèles …)",
-                "it": "Cerca anche nei file degli adattatori (progetti VIS, Lovelace, modelli …)",
-                "es": "Buscar también en los archivos de los adaptadores (proyectos VIS, Lovelace, plantillas …)",
-                "pl": "Przeszukuj także pliki adapterów (projekty VIS, Lovelace, szablony …)",
-                "uk": "Також шукати у файлах адаптерів (проєкти VIS, Lovelace, шаблони …)",
-                "zh-cn": "同时搜索适配器的文件（VIS 项目、Lovelace、模板……）"
-            },
+            "label": "Search the files of the adapters too (VIS projects, Lovelace, templates …)",
             "newLine": true,
             "xs": 12,
             "sm": 12,
@@ -26,19 +14,7 @@
         },
         "fileRescanMinutes": {
             "type": "number",
-            "label": {
-                "en": "Read the files again every … minutes (0 = only on start and by hand)",
-                "de": "Dateien alle … Minuten neu einlesen (0 = nur beim Start und von Hand)",
-                "ru": "Перечитывать файлы каждые … минут (0 = только при запуске и вручную)",
-                "pt": "Ler os ficheiros novamente a cada … minutos (0 = só no arranque e manualmente)",
-                "nl": "Bestanden elke … minuten opnieuw inlezen (0 = alleen bij start en handmatig)",
-                "fr": "Relire les fichiers toutes les … minutes (0 = seulement au démarrage et manuellement)",
-                "it": "Rileggi i file ogni … minuti (0 = solo all'avvio e manualmente)",
-                "es": "Volver a leer los archivos cada … minutos (0 = solo al inicio y manualmente)",
-                "pl": "Wczytuj pliki ponownie co … minut (0 = tylko przy starcie i ręcznie)",
-                "uk": "Перечитувати файли кожні … хвилин (0 = лише під час запуску та вручну)",
-                "zh-cn": "每隔……分钟重新读取文件（0 = 仅在启动时和手动）"
-            },
+            "label": "Read the files again every … minutes (0 = only on start and by hand)",
             "min": 0,
             "newLine": true,
             "xs": 12,
@@ -49,19 +25,7 @@
         },
         "maxFileKb": {
             "type": "number",
-            "label": {
-                "en": "Skip files larger than … KB",
-                "de": "Dateien größer als … KB überspringen",
-                "ru": "Пропускать файлы больше … КБ",
-                "pt": "Ignorar ficheiros maiores que … KB",
-                "nl": "Bestanden groter dan … KB overslaan",
-                "fr": "Ignorer les fichiers de plus de … Ko",
-                "it": "Salta i file più grandi di … KB",
-                "es": "Omitir archivos de más de … KB",
-                "pl": "Pomijaj pliki większe niż … KB",
-                "uk": "Пропускати файли більші за … КБ",
-                "zh-cn": "跳过大于……KB 的文件"
-            },
+            "label": "Skip files larger than … KB",
             "min": 1,
             "newLine": true,
             "xs": 12,

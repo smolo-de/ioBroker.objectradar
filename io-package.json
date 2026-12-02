@@ -67,6 +67,10 @@
         "enabled": true,
         "extIcon": "https://raw.githubusercontent.com/smolo-de/ioBroker.objectradar/main/admin/objectradar.svg",
         "readme": "https://github.com/smolo-de/ioBroker.objectradar/blob/main/README.md",
+        "docs": {
+            "en": "docs/en/README.md",
+            "de": "docs/de/README.md"
+        },
         "loglevel": "info",
         "tier": 3,
         "mode": "daemon",
