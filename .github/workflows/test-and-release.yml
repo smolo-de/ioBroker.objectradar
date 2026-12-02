@@ -66,9 +66,9 @@ jobs:
             id-token: write
             contents: write
         steps:
+            # npm: trusted publishing (OIDC) - no token, set up at npmjs.com → package → Settings → Trusted Publisher
             - uses: ioBroker/testing-action-deploy@v1
               with:
                   node-version: 24.x
                   build: true
                   github-token: ${{ secrets.GITHUB_TOKEN }}
-                  npm-token: ${{ secrets.NPM_TOKEN }}
