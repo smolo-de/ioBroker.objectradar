@@ -44,6 +44,10 @@ jobs:
             matrix:
                 node-version: [22.x, 24.x, 26.x]
                 os: [ubuntu-latest, windows-latest]
+                # macOS once (Node 24) - macOS runners are scarce and often wait a long time
+                include:
+                    - node-version: 24.x
+                      os: macos-latest
         steps:
             - uses: actions/checkout@v5
             - uses: actions/setup-node@v5
