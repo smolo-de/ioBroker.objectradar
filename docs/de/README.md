@@ -184,3 +184,25 @@ Nicht gefunden werden:
 **Ein Skript wurde geändert, die Suche zeigt noch den alten Stand?** Änderungen an Objekten kommen automatisch. Dateien werden erst im eingestellten Abstand gelesen – oder sofort mit **Neu einlesen**.
 
 **Wie viel Speicher braucht der Adapter?** Er hält alle durchsuchbaren Objekte und die Textdateien im Speicher. Bei sehr großen Installationen hilft eine kleinere Dateigrenze oder das Abschalten der Dateisuche.
+
+## Haftungs- und Gewährleistungsausschluss
+
+- Object Radar liest Objekte und Dateien nur; in deiner ioBroker-Installation wird nichts geändert.
+  Die Ergebnisse können trotzdem unvollständig sein – vor dem Löschen oder Umbenennen bitte prüfen.
+- **Gewährleistungsausschluss:** Die Software wird bereitgestellt, wie sie ist („as is“), **ohne jede
+  Gewährleistung** – weder ausdrücklich noch stillschweigend, insbesondere ohne Gewähr für
+  Fehlerfreiheit, Vollständigkeit der Treffer, Eignung für einen bestimmten Zweck oder die
+  Nichtverletzung von Rechten Dritter.
+- **Haftungsausschluss:** Die Nutzung erfolgt **auf eigenes Risiko**. Soweit gesetzlich zulässig, wird
+  keine Haftung für Schäden übernommen, insbesondere nicht für Entscheidungen auf Grund unvollständiger
+  Treffer oder für Ausfälle. Unberührt bleibt die Haftung für Vorsatz und grobe Fahrlässigkeit sowie
+  nach zwingenden gesetzlichen Vorschriften.
+- Es gilt die [MIT-Lizenz](../../LICENSE); bei Abweichungen geht der englische Lizenztext vor.
+- Privates Projekt, in der Freizeit entwickelt und ohne geschäftliches Ziel; kein offizielles
+  ioBroker-Projekt. Alle genannten Produkt- und Firmennamen sowie Logos sind Marken™ oder eingetragene®
+  Marken ihrer jeweiligen Inhaber. Ihre Nennung bedeutet keine Verbindung zu ihnen und keine
+  Unterstützung durch sie.
+
+## Lizenz
+
+MIT-Lizenz – Copyright (c) 2026 smolo-de <smolo-dev@mail.de>. Der vollständige Text steht in [LICENSE](../../LICENSE).

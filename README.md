@@ -58,6 +58,21 @@ On start the adapter reads all objects and the text files of the adapters into m
 - **Read the files again every … minutes** – 0: only on start and by hand
 - **Skip files larger than … KB**
 
+## Disclaimer
+
+- Object Radar only reads objects and files; it changes nothing in your ioBroker installation.
+  Results can still be incomplete – check before you delete or rename anything.
+- **No warranty:** the software is provided "as is", without warranty of any kind, express or
+  implied, including but not limited to the warranties of merchantability, fitness for a particular
+  purpose and non-infringement.
+- **No liability:** you use it at your own risk. To the extent permitted by law, the authors are not
+  liable for any damage, in particular for decisions based on incomplete results or for downtime.
+  Liability that cannot be excluded by law (e.g. for intent or gross negligence) remains unaffected.
+- The [MIT License](LICENSE) applies.
+- This personal project is developed in spare time and has no business goal; it is not an official
+  ioBroker project. All product and company names or logos are trademarks™ or registered® trademarks
+  of their respective holders. Use of them does not imply any affiliation with or endorsement by them.
+
 ## Changelog
 
 <!--

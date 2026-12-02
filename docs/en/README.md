@@ -184,3 +184,7 @@ Not found are:
 **A script was changed but the search shows the old state?** Changes of objects come in automatically. Files are only read in the set interval – or at once with **Read again**.
 
 **How much memory does it need?** It keeps all searchable objects and the text files in memory. For very large systems a smaller file limit or switching off the file search helps.
+
+## Disclaimer and license
+
+See [Disclaimer](../../README.md#disclaimer) – MIT License, Copyright (c) 2026 smolo-de <smolo-dev@mail.de>, full text in [LICENSE](../../LICENSE).
