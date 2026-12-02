@@ -20,22 +20,19 @@ permissions:
     contents: read
 
 jobs:
-    # Quick checks: types (backend + admin tab), lint, known vulnerabilities of the dependencies
+    # Quick checks: types (backend + admin tab), lint, package files - official ioBroker action
     check-and-lint:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v5
-            - uses: actions/setup-node@v5
+            - uses: ioBroker/testing-action-check@v2
               with:
                   node-version: 22.x
-                  cache: npm
-            - run: npm ci
-            - run: npm run check
-            - run: npm run lint
+                  type-checking: true
+                  lint: true
             # production dependencies only - the admin tab is bundled, its packages are dev dependencies
             - run: npm audit --omit=dev --audit-level=high
 
-    # Unit tests, package checks and the integration test of @iobroker/testing
+    # Unit tests and the integration test of @iobroker/testing - official ioBroker action
     adapter-tests:
         needs: check-and-lint
         runs-on: ${{ matrix.os }}
@@ -51,16 +48,11 @@ jobs:
                     - os: macos-latest
                       node-version: 26.x
         steps:
-            - uses: actions/checkout@v5
-            - uses: actions/setup-node@v5
+            - uses: ioBroker/testing-action-adapter@v1
               with:
                   node-version: ${{ matrix.node-version }}
-                  cache: npm
-            - run: npm ci
-            - run: npm run build
-            - run: npm run test:ts
-            - run: npm run test:package
-            - run: npm run test:integration
+                  os: ${{ matrix.os }}
+                  build: true
 
     # Release on a version tag (vX.Y.Z). Needs trusted publishing at npm:
     # https://docs.npmjs.com/trusted-publishers
