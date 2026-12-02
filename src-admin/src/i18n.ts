@@ -1,0 +1,280 @@
+/* Texts of the tab (de/en) */
+
+const de = {
+    appName: 'Object Radar',
+    search: 'Objekt-ID',
+    searchHelp:
+        'ID eingeben oder auswählen – gesucht wird in Skripten, Aliasen, Räumen, Szenen, VIS, Lovelace, Adapter-Einstellungen und Dateien',
+    find: 'Suchen',
+    possible: 'Auch mögliche Treffer',
+    possibleHelp:
+        "Zusätzlich Stellen, an denen ein übergeordneter Pfad zusammengebaut wird ('hm-rpc.0.' + name), mit Platzhalter (zigbee.0.*) oder als Muster (/^zigbee\\.0\\./) – vielleicht ist das Objekt gemeint",
+    rescan: 'Neu einlesen',
+    rescanHelp: 'Objekte und Dateien neu einlesen (Änderungen an Objekten kommen sonst automatisch)',
+    status: '{objects} Objekte · {places} durchsuchbare Objekte · {files} Dateien · Dateien gelesen {time}',
+    scanning: 'liest ein …',
+    notExists: 'Diese ID gibt es nicht (mehr) – gesucht wird trotzdem',
+    noHits: 'Keine Verwendung gefunden',
+    hits: '{n} Fundstellen',
+    possibleHits: 'Mögliche Treffer ({n})',
+    possibleVia: 'über {path}',
+    open: 'Öffnen',
+    recent: 'Zuletzt gesucht',
+    times: '{n}×',
+    line: 'Zeile {n}',
+    hint: 'Nicht gefunden werden IDs, die erst zur Laufzeit entstehen und keinen Pfad enthalten, sowie Daten außerhalb von ioBroker (z. B. Node-RED-Flows auf der Platte, Grafana).',
+    kind_custom: 'Einstellungen am Objekt',
+    kind_script: 'Skripte',
+    kind_alias: 'Aliase',
+    kind_enum: 'Räume / Funktionen',
+    kind_scene: 'Szenen',
+    kind_vis: 'VIS',
+    kind_lovelace: 'Lovelace',
+    kind_chart: 'Diagramme',
+    kind_instance: 'Adapter-Einstellungen',
+    kind_object: 'Sonstige Objekte',
+    kind_file: 'Dateien',
+    tree: 'Objekte',
+    treeHelp: 'Objekt anklicken, um seine Verwendung zu suchen',
+    treeEmpty: 'Keine Objekte',
+    treeMore: '… nur die ersten {n} angezeigt',
+    language: 'Sprache',
+    onlyKind: 'Nur diese Art zeigen – erneut klicken: alle',
+    allKinds: 'alle zeigen',
+    backups: 'Ältere Skriptversionen ({n})',
+    forever: 'unbegrenzt',
+    unitYear: '{n} Jahr(e)',
+    unitMonth: '{n} Monat(e)',
+    unitWeek: '{n} Woche(n)',
+    unitDay: '{n} Tag(e)',
+    unitHour: '{n} Stunde(n)',
+    setEntity: 'Entity {entity}',
+    setChangesOnly: 'nur Änderungen',
+    setAllValues: 'alle Werte',
+    setDebounce: 'Entprellung {n} s',
+    setMinDelta: 'min. Änderung {n}',
+    setRetention: 'Aufbewahrung {time}',
+    setAliasId: 'Alias-ID {id}',
+    pathAliasSource: 'Alias-Quelle',
+    pathAliasRead: 'Alias: lesen',
+    pathAliasWrite: 'Alias: schreiben',
+    pathMember: 'Mitglied',
+    pathSceneMember: 'Szenen-Mitglied',
+    pathCard: 'Karte',
+    root: 'Anzeigen ab',
+    allObjects: 'Alle Objekte',
+    upLevel: 'Eine Ebene höher anzeigen',
+    filter: 'Name oder ID enthält',
+    filterClear: 'Eingabe löschen',
+    onlyFavorites: 'Nur die Favoriten zeigen (mit allem darunter) – erneut klicken: alles',
+    noFavorites: 'Noch keine Favoriten – ☆ an einem Ordner oder Gerät anklicken',
+    favorite: 'Favorit an/aus',
+    asRoot: 'Nur diesen Zweig anzeigen',
+    ackTrue: 'bestätigt (ack)',
+    ackFalse: 'nicht bestätigt',
+    noValue: 'kein Wert',
+    filterMatches: '{n} passende Objekte darunter',
+    viaEntity: 'als Entity {entity}',
+    value: 'Wert ist / enthält',
+    valueHelp: 'Datenpunkte nach ihrem Wert filtern: Teil des Werts (z. B. true, Abend) oder Vergleich: >20, <=5, =0',
+    clearFavorites: 'Alle Favoriten entfernen',
+    preview: 'Vorschau',
+    showLines: 'Fundstelle im Text ({n})',
+    openNewTab: 'In neuem Tab öffnen',
+    openHelp: 'Im Admin öffnen (Strg-Klick oder Mittelklick: neuer Tab)',
+    close: 'Schließen',
+    previewMissing: 'Das Objekt gibt es nicht mehr',
+    expandAll: 'Alles aufklappen',
+    collapseAll: 'Alles zuklappen',
+    menuSearch: 'Verwendung suchen',
+    menuExpand: 'Alles darunter aufklappen',
+    menuCollapse: 'Alles darunter zuklappen',
+    copyId: 'ID kopieren',
+    lovelacePage: 'Seite „{page}“',
+    lovelaceCard: 'Karte {type}',
+    lovelaceOpen: 'Seite in Lovelace öffnen',
+    splitHelp: 'Ziehen: Breite ändern · Doppelklick: zurücksetzen',
+    adMissing: 'Adapter nicht installiert',
+    adDisabled: 'Instanz abgeschaltet',
+    adSettingOff: 'Einstellung abgeschaltet',
+    adRunning: 'läuft',
+    adNotRunning: 'aktiviert, läuft aber nicht',
+    adOpenSettings: 'Klick: Einstellungen am Objekt öffnen',
+    tooMany: 'Zu viele Objekte zum Aufklappen (mehr als {n}) – erst mit „Anzeigen ab“ oder Filter eingrenzen',
+    clearFavoritesAsk: 'Alle {n} Favoriten entfernen?',
+};
+
+type Texts = typeof de;
+
+const en: Texts = {
+    appName: 'Object Radar',
+    search: 'Object ID',
+    searchHelp:
+        'Enter or choose an ID – searched in scripts, aliases, rooms, scenes, VIS, Lovelace, adapter settings and files',
+    find: 'Search',
+    possible: 'Possible hits too',
+    possibleHelp:
+        "Also places where a parent path is built ('hm-rpc.0.' + name), with a wildcard (zigbee.0.*) or as a pattern (/^zigbee\\.0\\./) – maybe they mean the object",
+    rescan: 'Read again',
+    rescanHelp: 'Read objects and files again (changes of objects come in automatically)',
+    status: '{objects} objects · {places} searchable objects · {files} files · files read {time}',
+    scanning: 'reading …',
+    notExists: 'This ID does not exist (any more) – searched anyway',
+    noHits: 'No use found',
+    hits: '{n} places',
+    possibleHits: 'Possible hits ({n})',
+    possibleVia: 'via {path}',
+    open: 'Open',
+    recent: 'Recent searches',
+    times: '{n}×',
+    line: 'line {n}',
+    hint: 'Not found: IDs that are only built at runtime without a path, and data outside ioBroker (e.g. Node-RED flows on disk, Grafana).',
+    kind_custom: 'Settings at the object',
+    kind_script: 'Scripts',
+    kind_alias: 'Aliases',
+    kind_enum: 'Rooms / functions',
+    kind_scene: 'Scenes',
+    kind_vis: 'VIS',
+    kind_lovelace: 'Lovelace',
+    kind_chart: 'Charts',
+    kind_instance: 'Adapter settings',
+    kind_object: 'Other objects',
+    kind_file: 'Files',
+    tree: 'Objects',
+    treeHelp: 'Click an object to search where it is used',
+    treeEmpty: 'No objects',
+    treeMore: '… only the first {n} shown',
+    language: 'Language',
+    onlyKind: 'Show only this kind – click again: all',
+    allKinds: 'show all',
+    backups: 'Older script versions ({n})',
+    forever: 'forever',
+    unitYear: '{n} year(s)',
+    unitMonth: '{n} month(s)',
+    unitWeek: '{n} week(s)',
+    unitDay: '{n} day(s)',
+    unitHour: '{n} hour(s)',
+    setEntity: 'Entity {entity}',
+    setChangesOnly: 'changes only',
+    setAllValues: 'all values',
+    setDebounce: 'debounce {n} s',
+    setMinDelta: 'min. change {n}',
+    setRetention: 'keep {time}',
+    setAliasId: 'alias ID {id}',
+    pathAliasSource: 'Alias source',
+    pathAliasRead: 'Alias: read',
+    pathAliasWrite: 'Alias: write',
+    pathMember: 'Member',
+    pathSceneMember: 'Scene member',
+    pathCard: 'Card',
+    root: 'Show from',
+    allObjects: 'All objects',
+    upLevel: 'Show one level up',
+    filter: 'Name or ID contains',
+    filterClear: 'Clear input',
+    onlyFavorites: 'Show only the favorites (with everything below) – click again: everything',
+    noFavorites: 'No favorites yet – click ☆ at a folder or device',
+    favorite: 'Favorite on/off',
+    asRoot: 'Show only this branch',
+    ackTrue: 'acknowledged (ack)',
+    ackFalse: 'not acknowledged',
+    noValue: 'no value',
+    filterMatches: '{n} matching objects below',
+    viaEntity: 'as entity {entity}',
+    value: 'Value is / contains',
+    valueHelp: 'Filter states by their value: part of the value (e.g. true, evening) or a comparison: >20, <=5, =0',
+    clearFavorites: 'Remove all favorites',
+    preview: 'Preview',
+    showLines: 'Place in the text ({n})',
+    openNewTab: 'Open in a new tab',
+    openHelp: 'Open in the admin (Ctrl click or middle click: new tab)',
+    close: 'Close',
+    previewMissing: 'The object does not exist any more',
+    expandAll: 'Expand all',
+    collapseAll: 'Collapse all',
+    menuSearch: 'Search where it is used',
+    menuExpand: 'Expand everything below',
+    menuCollapse: 'Collapse everything below',
+    copyId: 'Copy ID',
+    lovelacePage: 'Page “{page}”',
+    lovelaceCard: 'Card {type}',
+    lovelaceOpen: 'Open the page in Lovelace',
+    splitHelp: 'Drag: change the width · double click: reset',
+    adMissing: 'adapter not installed',
+    adDisabled: 'instance switched off',
+    adSettingOff: 'setting switched off',
+    adRunning: 'running',
+    adNotRunning: 'enabled, but not running',
+    adOpenSettings: 'Click: open the settings at the object',
+    tooMany: 'Too many objects to expand (more than {n}) – narrow it down with “Show from” or a filter first',
+    clearFavoritesAsk: 'Remove all {n} favorites?',
+};
+
+/** Key of a text */
+export type TextKey = keyof Texts;
+
+/** Languages of the tab */
+export type Language = 'de' | 'en';
+
+const LANG_KEY = 'objectradar.lang';
+
+/** Language chosen by hand in the tab, if any */
+export function storedLanguage(): Language | undefined {
+    try {
+        const l = localStorage.getItem(LANG_KEY);
+        return l === 'de' || l === 'en' ? l : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
+let current: Language = storedLanguage() ?? ((navigator.language || 'en').slice(0, 2) === 'de' ? 'de' : 'en');
+
+/** Current language */
+export function language(): Language {
+    return current;
+}
+
+/**
+ * Sets the language
+ *
+ * @param lang - language
+ * @param remember - store as choice of the user
+ */
+export function setLanguage(lang: Language, remember = false): void {
+    current = lang;
+    if (remember) {
+        try {
+            localStorage.setItem(LANG_KEY, lang);
+        } catch {
+            // no storage
+        }
+    }
+}
+
+/**
+ * Name of an object in the current language
+ *
+ * @param name - common.name
+ */
+export function translated(name: unknown): string | undefined {
+    if (typeof name === 'string') {
+        return name;
+    }
+    if (name && typeof name === 'object') {
+        const n = name as Record<string, string>;
+        return n[current] ?? n.en ?? n.de ?? Object.values(n)[0];
+    }
+    return undefined;
+}
+
+/**
+ * Text in the current language
+ *
+ * @param key - text
+ * @param args - placeholders
+ */
+export function t(key: TextKey, args: Record<string, string | number> = {}): string {
+    const text = (current === 'de' ? de : en)[key];
+    return text.replace(/\{(\w+)\}/g, (_, k: string) => String(args[k] ?? `{${k}}`));
+}

@@ -1,0 +1,186 @@
+<img src="../../admin/objectradar.svg" width="80" alt="Object Radar">
+
+# Object Radar – Dokumentation
+
+**Wo wird dieses Objekt verwendet?** Object Radar zeigt jede Stelle in ioBroker, die eine Objekt-ID nutzt – bevor du ein Gerät löschst, einen Datenpunkt umbenennst oder wenn du einen Fehler suchst. Der Adapter liest nur, er ändert nichts.
+
+[English version](../en/README.md)
+
+> **Hinweis:** Object Radar ist ein privates Projekt, entwickelt in meiner Freizeit. Es ist kein offizielles ioBroker-Produkt und gehört nicht zur ioBroker GmbH. Nutzung auf eigene Gefahr – ohne Gewährleistung und ohne zugesicherten Support. Fragen und Fehlermeldungen gerne als [GitHub-Issue](https://github.com/smolo-de/ioBroker.objectradar/issues).
+
+## Inhalt
+
+- [Installation und Start](#installation-und-start)
+- [Aufbau des Tabs](#aufbau-des-tabs)
+- [Objektbaum](#objektbaum)
+- [Suche](#suche)
+- [Ergebnis lesen](#ergebnis-lesen)
+- [Vorschau und Öffnen](#vorschau-und-öffnen)
+- [Wo gesucht wird](#wo-gesucht-wird)
+- [Mögliche Treffer](#mögliche-treffer)
+- [Grenzen](#grenzen)
+- [Einstellungen](#einstellungen)
+- [Häufige Fragen](#häufige-fragen)
+
+## Installation und Start
+
+1. Adapter installieren und eine Instanz anlegen.
+2. Im Admin links den Menüpunkt **Object Radar** öffnen.
+3. Beim Start liest der Adapter alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objekte gelesen: 12345 Objekte, 678 durchsuchbar` und `Ready`.
+
+### Installationswege
+
+**1. Aus dem Admin (empfohlen)** – Admin → **Adapter** → nach „Object Radar“ suchen → installieren. Solange der Adapter nur im Repository „latest“ (Beta) steht, muss dieses in den Systemeinstellungen gewählt sein.
+
+**2. Von npm** – Admin → **Adapter** → **Installieren aus eigener URL** (GitHub-Symbol) → Reiter **npm** → `iobroker.objectradar`.
+
+**3. Auf der Kommandozeile**:
+
+```bash
+iobroker add objectradar
+```
+
+**Aktualisieren:** im Admin unter **Adapter**, sobald eine neue Version angezeigt wird. Die Einstellungen der Instanz bleiben erhalten.
+
+## Aufbau des Tabs
+
+| Bereich | Inhalt                                                                                       |
+| ------- | -------------------------------------------------------------------------------------------- |
+| Links   | Objektbaum mit „Anzeigen ab“, Filter, Wertsuche und Favoriten                                |
+| Oben    | Suchfeld für die Objekt-ID, „Suchen“, „Auch mögliche Treffer“, „Neu einlesen“, Sprache DE/EN |
+| Mitte   | Ergebnis: Objektkarte, Chips je Trefferart, Treffer nach Art gruppiert                       |
+| Unten   | Stand: Anzahl Objekte und Dateien, Zeit des letzten Einlesens                                |
+
+Der Tab merkt sich seinen Stand im Browser: letzte Suche, aufgeklappte Ordner, Filter, gewählte Trefferart und Scrollpositionen. Wechselst du in einen anderen Admin-Tab und zurück, ist alles wieder da.
+
+![Der Tab nach der Suche von 0_userdata.0.Wohnzimmer.Licht](../img/de/overview.png)
+
+Links der Objektbaum, rechts das Ergebnis. Oben die Objektkarte mit Name, Wert, Raum und Funktion, darunter ein Chip je Trefferart. Die Treffer folgen nach Art gruppiert: hier die Lovelace-Einstellung am Objekt, ein Alias, ein Skript mit markierten Zeilen, Raum und Funktion, eine Szene. Den Balken zwischen Baum und Ergebnis kannst du ziehen, ein Doppelklick setzt die Breite zurück.
+
+## Objektbaum
+
+- **Klick auf ein Objekt** sucht seine Verwendung. Es ist immer genau ein Objekt ausgewählt.
+- **Klick auf einen reinen Pfadteil** (ohne eigenes Objekt) klappt ihn nur auf.
+- **Anzeigen ab**: zeigt den Baum ab einem Pfad, z. B. `zigbee.0`. **↑** geht eine Ebene höher, leer = alle Objekte.
+- **Name oder ID enthält**: filtert nach einem Teil der ID oder des Namens (alle Sprachen). Ordner ohne Treffer fallen weg, die Zahl am Ordner zeigt die Treffer darunter.
+- **Wert ist / enthält**: filtert Datenpunkte nach ihrem aktuellen Wert:
+
+    | Eingabe        | findet                         |
+    | -------------- | ------------------------------ |
+    | `true`         | Werte, die `true` enthalten    |
+    | `Abend`        | Texte mit „Abend“              |
+    | `>20` / `<5`   | Zahlen größer 20 / kleiner 5   |
+    | `>=20` / `<=5` | größer gleich / kleiner gleich |
+    | `=0`           | genau `0`                      |
+
+    ![„Wert ist / enthält“: >20 – nur Datenpunkte über 20](../img/de/tree-value.png)
+
+    Filter und Wert lassen sich kombinieren. Mit ✕ oder Esc wird die Eingabe gelöscht.
+
+- **Favoriten**: ☆ an einem Ordner oder Gerät merkt ihn vor. ★ oben zeigt nur die Favoriten mit allem darunter; 🗑 entfernt alle Favoriten.
+- **Alles zuklappen / aufklappen**: die Ordner-Symbole in der Titelzeile. Aufklappen lädt den ganzen Zweig auf einmal (bis 3000 Knoten – sonst erst eingrenzen).
+- **Rechtsklick** auf einen Knoten: Verwendung suchen, alles darunter auf-/zuklappen, nur diesen Zweig anzeigen, Favorit, ID kopieren.
+- Rechts in jeder Zeile: Wert mit Einheit und ein Punkt – grün = bestätigt (ack), gelb umrandet = nicht bestätigt, leer = kein Wert.
+
+![„Name oder ID enthält“: Wohn](../img/de/tree-filter.png)
+
+Mit Filter bleiben nur Zweige mit Treffern stehen. Übergeordnete Ordner sind blasser, die passenden Einträge normal dargestellt.
+
+![Rechtsklick auf einen Knoten](../img/de/context-menu.png)
+
+Das Kontextmenü (Rechtsklick im Baum) bietet: Verwendung suchen, alles darunter auf- oder zuklappen, nur diesen Zweig anzeigen, Favorit an/aus und ID kopieren.
+
+## Suche
+
+- ID eintippen (mit Vorschlägen) und **Suchen** oder Enter – oder im Baum klicken.
+- **Auch mögliche Treffer**: sucht zusätzlich nach zusammengebauten IDs, Platzhaltern und Mustern (siehe unten).
+- **Neu einlesen**: liest Objekte und Dateien neu. Änderungen an Objekten kommen sonst automatisch; Dateien werden im eingestellten Abstand gelesen.
+- Ein Link mit `?id=<Objekt-ID>` auf den Tab startet die Suche direkt.
+
+## Ergebnis lesen
+
+**Objektkarte**: Name, aktueller Wert, ID, Typ, Räume und Funktionen. Ein Raum zählt auch, wenn er das Gerät oder den Kanal über dem Datenpunkt enthält.
+
+**Chips**: je Trefferart einer mit Anzahl. Ein Klick zeigt nur diese Art, erneut klicken zeigt alle.
+
+**Treffer**: nach Art gruppiert, jede Art mit eigener Farbe.
+
+| Art                                               | Darstellung                                                                                                                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Einstellungen am Objekt                           | in Klartext, z. B. „nur Änderungen · Entprellung 1 s · Aufbewahrung 1 Jahr(e)“ oder „Entity climate.Wohnzimmer_Heizung“                                                                                            |
+| Aliase, Räume, Szenen, Lovelace, sonstige Objekte | Fundort statt JSON: „Alias: lesen“, „Mitglied“, „Szenen-Mitglied · setIfTrue: 21“, „Karte · type: thermostat“. Den genauen Pfad zeigt der Tooltip. Darunter aufklappbar „Fundstelle im Text“ (bei Lovelace offen). |
+| Skripte, Dateien                                  | Zeilennummer und Code, die ID gelb markiert                                                                                                                                                                        |
+
+Ältere Skriptversionen (Sicherungen des JavaScript-Adapters) sind zu „Ältere Skriptversionen (n)“ zusammengeklappt.
+
+![Treffer nach Art gruppiert](../img/de/results.png)
+
+Jede Art hat eine eigene Farbe. Skripte zeigen die Zeilen mit der ID, gelb markiert. Bei Lovelace stehen Seite und Karte (Seite „Wohnzimmer“ › Karte entities) und die Textstelle. Am Ende stehen ältere Skriptversionen zugeklappt.
+
+## Vorschau und Öffnen
+
+Rechts an jedem Treffer:
+
+| Symbol | Wirkung                                                                                                                                                            |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 👁      | **Vorschau** im Overlay: Objekt als JSON, Skript-Quelltext oder Datei, mit Zeilennummern; Zeilen mit der ID sind hinterlegt, die Ansicht springt zur ersten Stelle |
+| ⧉      | im Admin in einem **neuen Browser-Tab** öffnen – die Suche bleibt stehen                                                                                           |
+| ↗      | im Admin öffnen (Strg-Klick oder Mittelklick: neuer Tab)                                                                                                           |
+
+![Vorschau eines Skripts](../img/de/preview.png)
+
+Die Vorschau zeigt den ganzen Quelltext mit Zeilennummern. Zeilen mit der ID sind hinterlegt. Unten öffnest du das Skript im Admin oder in einem neuen Tab.
+
+## Wo gesucht wird
+
+| Ort                     | Was                                                                                                                                                  |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellungen am Objekt | `common.custom` – History, InfluxDB, SQL, Lovelace, … (abgeschaltete Einträge werden ausgelassen)                                                    |
+| Skripte                 | JavaScript, TypeScript und Blockly (`script.js.*`)                                                                                                   |
+| Aliase                  | `common.alias.id`, auch getrennte Lese- und Schreib-ID                                                                                               |
+| Räume / Funktionen      | Mitglieder von `enum.*`                                                                                                                              |
+| Szenen                  | `scene.*`                                                                                                                                            |
+| Lovelace                | Konfiguration und Dateien – auch über die **Entity** des Objekts (`switch.Wohnzimmer_Licht`), wenn sie in den Lovelace-Einstellungen am Objekt steht |
+| VIS / VIS-2             | Projektdateien                                                                                                                                       |
+| Adapter-Einstellungen   | `native` aller Instanzen (telegram, alexa, …)                                                                                                        |
+| Sonstige Objekte        | alle übrigen Objekte mit `common` und `native` (Diagramme, Vorlagen, …)                                                                              |
+| Dateien                 | Textdateien im Dateispeicher aller Adapter                                                                                                           |
+
+Eine ID wird nur als Ganzes gefunden: `x.0.a.1` wird nicht in `x.0.a.10` gefunden.
+
+## Mögliche Treffer
+
+Mit **Auch mögliche Treffer** kommen Stellen dazu, die das Objekt vielleicht meinen:
+
+- zusammengebaute IDs: `'hm-rpc.0.' + name`, `` `zigbee.0.${x}` ``
+- Platzhalter: `$('zigbee.0.*')`
+- Muster: `on({ id: /^zigbee\.0\./ })`
+
+Sie stehen gesondert unter „Mögliche Treffer“ mit dem Hinweis, über welchen Pfad sie passen.
+
+## Grenzen
+
+Nicht gefunden werden:
+
+- IDs, die erst zur Laufzeit entstehen und keinen Teil des Pfads enthalten
+- Lovelace-Entities, die Lovelace nur automatisch ableitet (ohne Lovelace-Einstellungen am Objekt)
+- Daten außerhalb von ioBroker, z. B. Node-RED-Flows auf der Platte oder Grafana
+- Dateien, die größer als die eingestellte Grenze sind
+
+## Einstellungen
+
+| Einstellung                          | Standard | Bedeutung                                      |
+| ------------------------------------ | -------- | ---------------------------------------------- |
+| Dateien der Adapter durchsuchen      | an       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
+| Dateien neu lesen alle … Minuten     | 60       | 0 = nur beim Start und von Hand                |
+| Dateien überspringen größer als … KB | 5120     | sehr große Dateien auslassen                   |
+
+## Häufige Fragen
+
+**Ändert Object Radar etwas?** Nein. Der Adapter liest nur.
+
+**Wer darf den Adapter fragen?** Nur der Admin. Andere Absender bekommen eine Absage.
+
+**Ein Skript wurde geändert, die Suche zeigt noch den alten Stand?** Änderungen an Objekten kommen automatisch. Dateien werden erst im eingestellten Abstand gelesen – oder sofort mit **Neu einlesen**.
+
+**Wie viel Speicher braucht der Adapter?** Er hält alle durchsuchbaren Objekte und die Textdateien im Speicher. Bei sehr großen Installationen hilft eine kleinere Dateigrenze oder das Abschalten der Dateisuche.

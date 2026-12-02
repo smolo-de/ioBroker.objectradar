@@ -1,0 +1,143 @@
+{
+    "common": {
+        "name": "objectradar",
+        "version": "0.2.1",
+        "news": {
+            "0.2.1": {
+                "en": "Security: passwords, tokens and keys of other adapters are hidden in hits; database views (_design) are no longer shown; settings page in all languages",
+                "de": "Sicherheit: Kennwörter, Tokens und Schlüssel anderer Adapter werden in Treffern ausgeblendet; Datenbank-Views (_design) werden nicht mehr angezeigt; Einstellungsseite in allen Sprachen",
+                "ru": "Безопасность: пароли, токены и ключи других адаптеров скрываются в результатах; представления базы данных (_design) больше не отображаются; страница настроек на всех языках",
+                "pt": "Segurança: palavras-passe, tokens e chaves de outros adaptadores são ocultados nos resultados; vistas da base de dados (_design) deixam de ser mostradas; página de definições em todas as línguas",
+                "nl": "Beveiliging: wachtwoorden, tokens en sleutels van andere adapters worden in treffers verborgen; databaseweergaven (_design) worden niet meer getoond; instellingenpagina in alle talen",
+                "fr": "Sécurité : les mots de passe, jetons et clés des autres adaptateurs sont masqués dans les résultats ; les vues de la base de données (_design) ne sont plus affichées ; page de paramètres dans toutes les langues",
+                "it": "Sicurezza: password, token e chiavi di altri adattatori vengono nascosti nei risultati; le viste del database (_design) non vengono più mostrate; pagina delle impostazioni in tutte le lingue",
+                "es": "Seguridad: las contraseñas, tokens y claves de otros adaptadores se ocultan en los resultados; las vistas de la base de datos (_design) ya no se muestran; página de ajustes en todos los idiomas",
+                "pl": "Bezpieczeństwo: hasła, tokeny i klucze innych adapterów są ukrywane w wynikach; widoki bazy danych (_design) nie są już pokazywane; strona ustawień we wszystkich językach",
+                "uk": "Безпека: паролі, токени та ключі інших адаптерів приховуються в результатах; подання бази даних (_design) більше не показуються; сторінка налаштувань усіма мовами",
+                "zh-cn": "安全：结果中隐藏其他适配器的密码、令牌和密钥；不再显示数据库视图（_design）；设置页面支持所有语言"
+            },
+            "0.2.0": {
+                "en": "Open scripts, rooms and scenes directly; Lovelace hits show page and cards and open the Lovelace page; adapter icons in the tree; splitter; icons for preview and open",
+                "de": "Skripte, Räume und Szenen direkt öffnen; Lovelace-Treffer zeigen Seite und Karten und öffnen die Lovelace-Seite; Adapter-Symbole im Baum; Trennbalken; Symbole für Vorschau und Öffnen",
+                "ru": "Прямое открытие скриптов, комнат и сцен; результаты Lovelace показывают страницу и карточки и открывают страницу Lovelace; значки адаптеров в дереве; разделитель; значки для просмотра и открытия",
+                "pt": "Abrir scripts, divisões e cenas diretamente; resultados do Lovelace mostram página e cartões e abrem a página do Lovelace; ícones dos adaptadores na árvore; divisor; ícones para pré-visualizar e abrir",
+                "nl": "Scripts, kamers en scènes direct openen; Lovelace-treffers tonen pagina en kaarten en openen de Lovelace-pagina; adapterpictogrammen in de boom; scheidingsbalk; pictogrammen voor voorbeeld en openen",
+                "fr": "Ouvrir directement les scripts, pièces et scènes ; les résultats Lovelace affichent la page et les cartes et ouvrent la page Lovelace ; icônes des adaptateurs dans l'arborescence ; séparateur ; icônes pour l'aperçu et l'ouverture",
+                "it": "Apertura diretta di script, stanze e scene; i risultati Lovelace mostrano pagina e schede e aprono la pagina Lovelace; icone degli adattatori nell'albero; divisore; icone per anteprima e apertura",
+                "es": "Abrir scripts, habitaciones y escenas directamente; los resultados de Lovelace muestran página y tarjetas y abren la página de Lovelace; iconos de adaptadores en el árbol; divisor; iconos para vista previa y abrir",
+                "pl": "Bezpośrednie otwieranie skryptów, pokoi i scen; wyniki Lovelace pokazują stronę i karty oraz otwierają stronę Lovelace; ikony adapterów w drzewie; separator; ikony podglądu i otwierania",
+                "uk": "Пряме відкриття скриптів, кімнат і сцен; результати Lovelace показують сторінку й картки та відкривають сторінку Lovelace; значки адаптерів у дереві; роздільник; значки для перегляду й відкриття",
+                "zh-cn": "直接打开脚本、房间和场景；Lovelace 结果显示页面和卡片并打开 Lovelace 页面；树中的适配器图标；分隔条；预览和打开图标"
+            },
+            "0.1.0": {
+                "en": "Object tree with filter, value search and favorites; new result view with preview; settings at the object (history, Lovelace); fix: scripts, rooms and scenes are searched again",
+                "de": "Objektbaum mit Filter, Wertsuche und Favoriten; neue Ergebnisansicht mit Vorschau; Einstellungen am Objekt (History, Lovelace); Fix: Skripte, Räume und Szenen werden wieder durchsucht",
+                "ru": "Дерево объектов с фильтром, поиском по значению и избранным; новый вид результатов с предпросмотром; настройки у объекта (history, Lovelace); исправлено: снова ищутся скрипты, комнаты и сцены",
+                "pt": "Árvore de objetos com filtro, pesquisa por valor e favoritos; nova vista de resultados com pré-visualização; definições no objeto (history, Lovelace); correção: scripts, divisões e cenas voltam a ser pesquisados",
+                "nl": "Objectboom met filter, zoeken op waarde en favorieten; nieuwe resultaatweergave met voorbeeld; instellingen bij het object (history, Lovelace); fix: scripts, kamers en scènes worden weer doorzocht",
+                "fr": "Arborescence d'objets avec filtre, recherche par valeur et favoris ; nouvelle vue des résultats avec aperçu ; paramètres de l'objet (history, Lovelace) ; correctif : les scripts, pièces et scènes sont de nouveau recherchés",
+                "it": "Albero degli oggetti con filtro, ricerca per valore e preferiti; nuova vista dei risultati con anteprima; impostazioni sull'oggetto (history, Lovelace); correzione: script, stanze e scene vengono di nuovo cercati",
+                "es": "Árbol de objetos con filtro, búsqueda por valor y favoritos; nueva vista de resultados con vista previa; ajustes en el objeto (history, Lovelace); corrección: se vuelven a buscar scripts, habitaciones y escenas",
+                "pl": "Drzewo obiektów z filtrem, wyszukiwaniem wartości i ulubionymi; nowy widok wyników z podglądem; ustawienia przy obiekcie (history, Lovelace); poprawka: skrypty, pokoje i sceny są znów przeszukiwane",
+                "uk": "Дерево об'єктів з фільтром, пошуком за значенням і обраним; новий вигляд результатів з попереднім переглядом; налаштування в об'єкті (history, Lovelace); виправлено: знову шукаються скрипти, кімнати та сцени",
+                "zh-cn": "带过滤、按值搜索和收藏的对象树；带预览的新结果视图；对象上的设置（history、Lovelace）；修复：重新搜索脚本、房间和场景"
+            },
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "Object Radar",
+            "de": "Object Radar",
+            "ru": "Радар объектов",
+            "pt": "Radar de objetos",
+            "nl": "Objectradar",
+            "fr": "Radar d'objets",
+            "it": "Radar degli oggetti",
+            "es": "Radar de objetos",
+            "pl": "Radar obiektów",
+            "uk": "Радар об'єктів",
+            "zh-cn": "对象雷达"
+        },
+        "desc": {
+            "en": "Finds where an object is used: scripts, aliases, rooms, scenes, VIS, Lovelace, history and adapter settings, files",
+            "de": "Findet, wo ein Objekt verwendet wird: Skripte, Aliase, Räume, Szenen, VIS, Lovelace, History- und Adapter-Einstellungen, Dateien",
+            "ru": "Находит, где используется объект: скрипты, VIS, Lovelace, настройки адаптеров, псевдонимы, комнаты и файлы",
+            "pt": "Encontra onde um objeto é usado: scripts, VIS, Lovelace, configurações de adaptadores, aliases, salas e arquivos",
+            "nl": "Vindt waar een object wordt gebruikt: scripts, VIS, Lovelace, adapterinstellingen, aliassen, kamers en bestanden",
+            "fr": "Trouve où un objet est utilisé : scripts, VIS, Lovelace, paramètres des adaptateurs, alias, pièces et fichiers",
+            "it": "Trova dove viene usato un oggetto: script, VIS, Lovelace, impostazioni degli adattatori, alias, stanze e file",
+            "es": "Encuentra dónde se usa un objeto: scripts, VIS, Lovelace, ajustes de adaptadores, alias, habitaciones y archivos",
+            "pl": "Znajduje, gdzie używany jest obiekt: skrypty, VIS, Lovelace, ustawienia adapterów, aliasy, pokoje i pliki",
+            "uk": "Знаходить, де використовується об'єкт: скрипти, VIS, Lovelace, налаштування адаптерів, псевдоніми, кімнати та файли",
+            "zh-cn": "查找对象的使用位置：脚本、VIS、Lovelace、适配器设置、别名、房间和文件"
+        },
+        "authors": ["smolo-de <smolo-dev@mail.de>"],
+        "keywords": ["references", "where-used", "search", "scripts", "vis", "objects"],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "objectradar.svg",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/smolo-de/ioBroker.objectradar/main/admin/objectradar.svg",
+        "readme": "https://github.com/smolo-de/ioBroker.objectradar/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "utility",
+        "compact": true,
+        "connectionType": "local",
+        "dataSource": "assumption",
+        "adminUI": {
+            "config": "json",
+            "tab": "html"
+        },
+        "eraseOnUpload": true,
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ],
+        "messagebox": true,
+        "adminTab": {
+            "singleton": false,
+            "name": {
+                "en": "Object Radar",
+                "de": "Object Radar",
+                "ru": "Object Radar",
+                "pt": "Object Radar",
+                "nl": "Object Radar",
+                "fr": "Object Radar",
+                "it": "Object Radar",
+                "es": "Object Radar",
+                "pl": "Object Radar",
+                "uk": "Object Radar",
+                "zh-cn": "Object Radar"
+            }
+        }
+    },
+    "native": {
+        "scanFiles": true,
+        "fileRescanMinutes": 60,
+        "maxFileKb": 5120
+    },
+    "objects": [],
+    "instanceObjects": []
+}
