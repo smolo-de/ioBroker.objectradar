@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "news": {
+            "0.2.2": {
+                "en": "Maintenance: published on GitHub and npm; documentation with screenshots; npm releases via trusted publishing",
+                "de": "Wartung: auf GitHub und npm veröffentlicht; Dokumentation mit Screenshots; npm-Releases über Trusted Publishing",
+                "ru": "Обслуживание: опубликовано на GitHub и npm; документация со скриншотами; выпуски npm через trusted publishing",
+                "pt": "Manutenção: publicado no GitHub e npm; documentação com capturas de ecrã; lançamentos npm via trusted publishing",
+                "nl": "Onderhoud: gepubliceerd op GitHub en npm; documentatie met schermafbeeldingen; npm-releases via trusted publishing",
+                "fr": "Maintenance : publié sur GitHub et npm ; documentation avec captures d'écran ; versions npm via trusted publishing",
+                "it": "Manutenzione: pubblicato su GitHub e npm; documentazione con screenshot; rilasci npm tramite trusted publishing",
+                "es": "Mantenimiento: publicado en GitHub y npm; documentación con capturas de pantalla; versiones de npm mediante trusted publishing",
+                "pl": "Konserwacja: opublikowano na GitHub i npm; dokumentacja ze zrzutami ekranu; wydania npm przez trusted publishing",
+                "uk": "Обслуговування: опубліковано на GitHub і npm; документація зі знімками екрана; випуски npm через trusted publishing",
+                "zh-cn": "维护：已发布到 GitHub 和 npm；文档附带截图；npm 版本通过受信任发布（trusted publishing）"
+            },
             "0.2.1": {
                 "en": "Security: passwords, tokens and keys of other adapters are hidden in hits; database views (_design) are no longer shown; settings page in all languages",
                 "de": "Sicherheit: Kennwörter, Tokens und Schlüssel anderer Adapter werden in Treffern ausgeblendet; Datenbank-Views (_design) werden nicht mehr angezeigt; Einstellungsseite in allen Sprachen",

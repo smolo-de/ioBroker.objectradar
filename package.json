@@ -1,6 +1,6 @@
 {
     "name": "iobroker.objectradar",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "Finds where an object is used: scripts, VIS, Lovelace, adapter settings, aliases, rooms, files",
     "author": {
         "name": "smolo-de",
