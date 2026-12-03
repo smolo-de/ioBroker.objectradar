@@ -77,10 +77,10 @@ On start the adapter reads all objects and the text files of the adapters into m
 
 <!--
     Placeholder for the next version (at the beginning of the line):
-    ### 0.2.4 (2026-12-03)
+    ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.2.4 (2026-12-03)
 
 - (smolo-de) Tree: switch between IDs (default) and names like in the Object Migrator
 - (smolo-de) ✕ in the search field clears the result and the selection in the tree and puts the cursor back into the field
