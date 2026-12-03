@@ -15,7 +15,7 @@ Rules: [ioBroker.repositories – requirements and best practices](https://githu
 
 - [ ] Same version in `package.json`, `package-lock.json` and `io-package.json`
 - [ ] `common.news` for the new version in all 11 languages (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn) – and only for versions that exist on npm
-- [ ] Changelog in `README.md` (English, newest first)
+- [ ] Changelog in `README.md` (English, newest first): short lines, only the latest versions – older ones move to `CHANGELOG_OLD.md`
 - [ ] Texts of the settings page in `admin/i18n/<lang>.json` (no inline translations, `"i18n": true`)
 - [ ] `common.docs` points to `doc/en/README.md` and `doc/de/README.md`
 - [ ] `type`, `connectionType`, `dataSource`, `authors`, `licenseInformation`, `titleLang`, `desc` set
@@ -44,4 +44,5 @@ Rules: [ioBroker.repositories – requirements and best practices](https://githu
 ## 6. Release
 
 - [ ] Commit `Release X.Y.Z`, push `main`, then push the tag `vX.Y.Z`
+- [ ] GitHub release text with the sections **✨ New features**, **🔧 Changes**, **🐛 Bug fixes** (write `none` if empty): `gh release edit vX.Y.Z --notes-file …`
 - [ ] Deploy job green; `npm view iobroker.objectradar version` shows the new version; GitHub release exists

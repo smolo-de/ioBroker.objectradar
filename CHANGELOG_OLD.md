@@ -1,0 +1,36 @@
+# Older changes
+
+Detailed release notes: https://github.com/smolo-de/ioBroker.objectradar/releases
+
+### 0.2.2 (2026-12-02)
+
+- (smolo-de) Published on GitHub and npm; contact address and license information for the public release
+- (smolo-de) Documentation (DE/EN) with screenshots and explanations of the UI; badges and disclaimer in the README
+- (smolo-de) CI: actions for Node 24, tests on Linux and Windows, npm releases via trusted publishing (no token)
+
+### 0.2.1 (2026-12-01)
+
+- (smolo-de) Security: passwords, tokens and keys in the settings of other adapters are hidden before they are searched or shown
+- (smolo-de) The views of the objects database (`_design/…`) are no longer shown in tree and search
+- (smolo-de) Settings page in all languages; workflows and dependabot after the current ioBroker rules
+
+### 0.2.0 (2026-12-01)
+
+- (smolo-de) Open scripts, rooms and scenes directly in their admin tab (the selection is set in the browser storage of the tab)
+- (smolo-de) Lovelace hits show the page and the cards on the way and open the page in Lovelace
+- (smolo-de) Tree: icons of adapters with settings at the object, adapter icons at adapter folders and instances
+- (smolo-de) Splitter between tree and result; icons for preview, new tab and open
+- (smolo-de) Name "Object Radar" in all languages of the admin menu
+
+### 0.1.0 (2026-11-30)
+
+- (smolo-de) Object tree on the left with "show from", filter by name/ID and by value, favorites, expand/collapse all and a context menu
+- (smolo-de) Result view: card of the object, chips per kind, settings in plain words, place inside objects as a path
+- (smolo-de) New kind of hit: settings at the object (history, Lovelace, …); Lovelace cards are found by the entity of the object
+- (smolo-de) Preview overlay and "open in a new tab"
+- (smolo-de) German and English; the tab keeps its state when you come back
+- (smolo-de) Fix: scripts, rooms, scenes, instances and Lovelace were not searched (only states were read)
+
+### 0.0.1
+
+- (smolo-de) initial release
