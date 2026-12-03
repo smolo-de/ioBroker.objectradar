@@ -115,6 +115,32 @@ function FolderIcon(props: SvgIconProps): React.JSX.Element {
 }
 
 /**
+ * Tree shows the IDs: label/tag
+ *
+ * @param props - icon props
+ */
+function IdIcon(props: SvgIconProps): React.JSX.Element {
+    return (
+        <SvgIcon {...props}>
+            <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" />
+        </SvgIcon>
+    );
+}
+
+/**
+ * Tree shows the names: text
+ *
+ * @param props - icon props
+ */
+function NameIcon(props: SvgIconProps): React.JSX.Element {
+    return (
+        <SvgIcon {...props}>
+            <path d="M5 4v3h5.5v12h3V7H19V4z" />
+        </SvgIcon>
+    );
+}
+
+/**
  * Open folder like in the object browser of the admin
  *
  * @param props - icon props
@@ -266,6 +292,8 @@ export function Tree(props: {
     const [filterInput, setFilterInput] = useStored('tree.filter', '');
     const [filter, setFilter] = React.useState(() => readStored('tree.filter', '').trim());
     const [valueInput, setValueInput] = useStored('tree.value', '');
+    // IDs (default) or names as the main text of a row - the other one grey behind it
+    const [showIds, setShowIds] = useStored('tree.showIds', true);
     const [value, setValue] = React.useState(() => readStored('tree.value', '').trim());
     const [favorites, setFavorites] = React.useState<string[]>(() => read(FAV_KEY, []));
     const [onlyFav, setOnlyFav] = React.useState<boolean>(() => read(ONLY_FAV_KEY, false));
@@ -574,9 +602,11 @@ export function Tree(props: {
                     </span>
                     <span className="or-tree-icon">{rowIcon(node)}</span>
                     <span className={node.hasChildren ? 'or-tree-name or-tree-strong' : 'or-tree-name'}>
-                        {name && name !== node.label ? name : node.label}
+                        {showIds || !name ? node.label : name}
                     </span>
-                    {name && name !== node.label && <span className="or-tree-label">{node.label}</span>}
+                    {name && name !== node.label && (
+                        <span className="or-tree-label">{showIds ? name : node.label}</span>
+                    )}
                     {node.hasChildren && !opened && node.count > 0 && (
                         <span
                             className="or-tree-count"
@@ -734,6 +764,15 @@ export function Tree(props: {
                     <b>{t('tree')}</b>
                     {loadingCount > 0 && <span className="or-tree-busy"> …</span>}
                     <span className="or-tree-spacer" />
+                    <Tooltip title={showIds ? t('showNamesHelp') : t('showIdsHelp')}>
+                        <IconButton
+                            size="small"
+                            color="primary"
+                            onClick={() => setShowIds(!showIds)}
+                        >
+                            {showIds ? <IdIcon fontSize="small" /> : <NameIcon fontSize="small" />}
+                        </IconButton>
+                    </Tooltip>
                     <Tooltip title={t('collapseAll')}>
                         <IconButton
                             size="small"

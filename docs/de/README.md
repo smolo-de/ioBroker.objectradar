@@ -81,6 +81,7 @@ Links der Objektbaum, rechts das Ergebnis. Oben die Objektkarte mit Name, Wert, 
     Filter und Wert lassen sich kombinieren. Mit ✕ oder Esc wird die Eingabe gelöscht.
 
 - **Favoriten**: ☆ an einem Ordner oder Gerät merkt ihn vor. ★ oben zeigt nur die Favoriten mit allem darunter; 🗑 entfernt alle Favoriten.
+- **ID / Name**: das Etikett-Symbol in der Titelzeile schaltet um, ob eine Zeile die ID (Standard) oder den Namen zeigt – der andere Wert steht grau dahinter.
 - **Alles zuklappen / aufklappen**: die Ordner-Symbole in der Titelzeile. Aufklappen lädt den ganzen Zweig auf einmal (bis 3000 Knoten – sonst erst eingrenzen).
 - **Rechtsklick** auf einen Knoten: Verwendung suchen, alles darunter auf-/zuklappen, nur diesen Zweig anzeigen, Favorit, ID kopieren.
 - Rechts in jeder Zeile: Wert mit Einheit und ein Punkt – grün = bestätigt (ack), gelb umrandet = nicht bestätigt, leer = kein Wert.
