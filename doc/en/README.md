@@ -47,12 +47,14 @@ As soon as the adapter is in the repository, `iobroker add objectradar` is enoug
 
 ## The tab
 
-| Area   | Content                                                                              |
-| ------ | ------------------------------------------------------------------------------------ |
-| Left   | object tree with "show from", filter, value search and favorites                     |
-| Top    | field for the object ID, "Search", "Possible hits too", "Read again", language DE/EN |
-| Middle | result: card of the object, chips per kind, hits grouped by kind                     |
-| Bottom | numbers of objects and files, time of the last reading                               |
+| Area   | Content                                                              |
+| ------ | -------------------------------------------------------------------- |
+| Left   | object tree with "show from", filter, value search and favorites     |
+| Top    | field for the object ID, "Search", "Possible hits too", "Read again" |
+| Middle | result: card of the object, chips per kind, hits grouped by kind     |
+| Bottom | numbers of objects and files, time of the last reading               |
+
+The tab uses the language set in the ioBroker system settings (all ioBroker languages).
 
 The tab keeps its state in the browser: last search, open folders, filters, chosen kind and scroll positions. Switch to another admin tab and back – everything is still there.
 

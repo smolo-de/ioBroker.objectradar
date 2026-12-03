@@ -17,13 +17,13 @@ Rules: [ioBroker.repositories – requirements and best practices](https://githu
 - [ ] `common.news` for the new version in all 11 languages (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn) – and only for versions that exist on npm
 - [ ] Changelog in `README.md` (English, newest first)
 - [ ] Texts of the settings page in `admin/i18n/<lang>.json` (no inline translations, `"i18n": true`)
-- [ ] `common.docs` points to `docs/en/README.md` and `docs/de/README.md`
+- [ ] `common.docs` points to `doc/en/README.md` and `doc/de/README.md`
 - [ ] `type`, `connectionType`, `dataSource`, `authors`, `licenseInformation`, `titleLang`, `desc` set
 
 ## 3. Documentation
 
 - [ ] `README.md` in English: description, link to the documentation in every language, changelog, license – no install section
-- [ ] `docs/en` and `docs/de` match the features of the version; screenshots up to date when the UI changed
+- [ ] `doc/en` and `doc/de` match the features of the version; screenshots up to date when the UI changed
 
 ## 4. Privacy
 

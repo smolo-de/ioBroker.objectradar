@@ -47,12 +47,14 @@ Sobald der Adapter im Repository steht, reicht `iobroker add objectradar`.
 
 ## Aufbau des Tabs
 
-| Bereich | Inhalt                                                                                       |
-| ------- | -------------------------------------------------------------------------------------------- |
-| Links   | Objektbaum mit „Anzeigen ab“, Filter, Wertsuche und Favoriten                                |
-| Oben    | Suchfeld für die Objekt-ID, „Suchen“, „Auch mögliche Treffer“, „Neu einlesen“, Sprache DE/EN |
-| Mitte   | Ergebnis: Objektkarte, Chips je Trefferart, Treffer nach Art gruppiert                       |
-| Unten   | Stand: Anzahl Objekte und Dateien, Zeit des letzten Einlesens                                |
+| Bereich | Inhalt                                                                        |
+| ------- | ----------------------------------------------------------------------------- |
+| Links   | Objektbaum mit „Anzeigen ab“, Filter, Wertsuche und Favoriten                 |
+| Oben    | Suchfeld für die Objekt-ID, „Suchen“, „Auch mögliche Treffer“, „Neu einlesen“ |
+| Mitte   | Ergebnis: Objektkarte, Chips je Trefferart, Treffer nach Art gruppiert        |
+| Unten   | Stand: Anzahl Objekte und Dateien, Zeit des letzten Einlesens                 |
+
+Der Tab spricht die Sprache, die in den Systemeinstellungen von ioBroker eingestellt ist (alle ioBroker-Sprachen).
 
 Der Tab merkt sich seinen Stand im Browser: letzte Suche, aufgeklappte Ordner, Filter, gewählte Trefferart und Scrollpositionen. Wechselst du in einen anderen Admin-Tab und zurück, ist alles wieder da.
 

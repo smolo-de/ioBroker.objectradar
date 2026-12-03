@@ -13,9 +13,9 @@
 
 **Where is this object used?** Object Radar looks up every place in ioBroker that uses an object ID – before you delete a device, rename a value or when you look for an error. It only reads, nothing is changed.
 
-Documentation: [Deutsch](docs/de/README.md) · [English](docs/en/README.md) · Forum: [test thread](https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4)
+Documentation: [Deutsch](doc/de/README.md) · [English](doc/en/README.md) · Forum: [test thread](https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4)
 
-![Object Radar](docs/img/en/overview.png)
+![Object Radar](doc/img/en/overview.png)
 
 ## Features
 
@@ -79,6 +79,13 @@ On start the adapter reads all objects and the text files of the adapters into m
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (smolo-de) The tab speaks the language of the ioBroker system settings, in all 11 ioBroker languages (no own language switch)
+- (smolo-de) Log messages in English; reading the files again no longer can end in an unhandled error
+- (smolo-de) Settings are checked in code (interval of reading the files, maximum file size)
+- (smolo-de) Documentation moved to `doc/` (ioBroker convention); `titleLang` "Object Radar" in all languages
 
 ### 0.2.4 (2026-12-03)
 
