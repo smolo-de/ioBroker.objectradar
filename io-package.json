@@ -88,6 +88,7 @@
         "tier": 3,
         "mode": "daemon",
         "type": "utility",
+        "nogit": true,
         "compact": true,
         "connectionType": "local",
         "dataSource": "assumption",
