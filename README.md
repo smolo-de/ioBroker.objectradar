@@ -13,7 +13,7 @@
 
 **Where is this object used?** Object Radar looks up every place in ioBroker that uses an object ID – before you delete a device, rename a value or when you look for an error. It only reads, nothing is changed.
 
-Documentation: [Deutsch](docs/de/README.md) · [English](docs/en/README.md)
+Documentation: [Deutsch](docs/de/README.md) · [English](docs/en/README.md) · Forum: [test thread](https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4)
 
 ![Object Radar](docs/img/en/overview.png)
 

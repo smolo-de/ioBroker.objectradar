@@ -4,7 +4,7 @@
 
 **Where is this object used?** Object Radar shows every place in ioBroker that uses an object ID – before you delete a device, rename a value or when you look for an error. The adapter only reads, nothing is changed.
 
-[Deutsche Version](../de/README.md)
+[Deutsche Version](../de/README.md) · [Test thread in the ioBroker forum](https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4)
 
 > **Disclaimer:** Object Radar is a private project, developed in my spare time. It is not an official ioBroker product and not affiliated with the ioBroker GmbH. Use it at your own risk – there is no warranty and no guaranteed support. Questions and bug reports are welcome as [GitHub issues](https://github.com/smolo-de/ioBroker.objectradar/issues).
 

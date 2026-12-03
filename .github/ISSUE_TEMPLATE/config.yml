@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+    - name: Object Radar test thread (ioBroker forum)
+      url: https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4
+      about: Questions, feedback and experiences with Object Radar.
     - name: ioBroker Community
       url: https://forum.iobroker.net/
       about: Please ask and answer questions here.
