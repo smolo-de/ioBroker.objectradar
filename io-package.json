@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.2.4",
+        "version": "0.2.5",
         "news": {
+            "0.2.5": {
+                "en": "Tab uses the system language (11 languages); log messages in English; settings checked in code; documentation in doc/",
+                "de": "Tab nutzt die Systemsprache (11 Sprachen); Log-Meldungen auf Englisch; Einstellungen im Code geprüft; Dokumentation in doc/",
+                "ru": "Вкладка использует язык системы (11 языков); сообщения журнала на английском; настройки проверяются в коде; документация в doc/",
+                "pt": "A aba usa o idioma do sistema (11 idiomas); mensagens de log em inglês; configurações verificadas no código; documentação em doc/",
+                "nl": "Tabblad gebruikt de systeemtaal (11 talen); logberichten in het Engels; instellingen in code gecontroleerd; documentatie in doc/",
+                "fr": "L'onglet utilise la langue du système (11 langues) ; messages de journal en anglais ; paramètres vérifiés dans le code ; documentation dans doc/",
+                "it": "La scheda usa la lingua di sistema (11 lingue); messaggi di log in inglese; impostazioni verificate nel codice; documentazione in doc/",
+                "es": "La pestaña usa el idioma del sistema (11 idiomas); mensajes de registro en inglés; ajustes comprobados en el código; documentación en doc/",
+                "pl": "Karta używa języka systemu (11 języków); komunikaty dziennika po angielsku; ustawienia sprawdzane w kodzie; dokumentacja w doc/",
+                "uk": "Вкладка використовує мову системи (11 мов); повідомлення журналу англійською; налаштування перевіряються в коді; документація в doc/",
+                "zh-cn": "选项卡使用系统语言（11 种语言）；日志消息为英文；设置在代码中校验；文档位于 doc/"
+            },
             "0.2.4": {
                 "en": "Tree: switch between IDs (default) and names; ✕ in the search field clears result and selection; hint to run the instance only when needed",
                 "de": "Baum: Umschalten zwischen IDs (Standard) und Namen; ✕ im Suchfeld leert Ergebnis und Auswahl; Hinweis, die Instanz nur bei Bedarf laufen zu lassen",
@@ -82,8 +95,17 @@
             "uk": "Знаходить, де використовується об'єкт: скрипти, VIS, Lovelace, налаштування адаптерів, псевдоніми, кімнати та файли",
             "zh-cn": "查找对象的使用位置：脚本、VIS、Lovelace、适配器设置、别名、房间和文件"
         },
-        "authors": ["smolo-de <smolo-dev@mail.de>"],
-        "keywords": ["references", "where-used", "search", "scripts", "vis", "objects"],
+        "authors": [
+            "smolo-de <smolo-dev@mail.de>"
+        ],
+        "keywords": [
+            "references",
+            "where-used",
+            "search",
+            "scripts",
+            "vis",
+            "objects"
+        ],
         "licenseInformation": {
             "type": "free",
             "license": "MIT"
