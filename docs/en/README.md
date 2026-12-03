@@ -97,6 +97,7 @@ The context menu (right click in the tree) offers: search where it is used, expa
 ## Search
 
 - Type an ID (with suggestions) and press **Search** or Enter – or click in the tree.
+- **✕** in the search field clears field and result, removes the selection in the tree and puts the cursor back into the search field.
 - **Possible hits too**: also looks for built IDs, wildcards and patterns (see below).
 - **Read again**: reads objects and files again. Changes of objects come in automatically; files are read in the set interval.
 - A link to the tab with `?id=<object ID>` starts the search at once.

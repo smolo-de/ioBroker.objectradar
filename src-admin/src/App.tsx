@@ -53,6 +53,7 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
     const [possible, setPossible] = useStored('possible', false);
     const [restored, setRestored] = React.useState(!startId);
     const appRef = React.useRef<HTMLDivElement>(null);
+    const searchRef = React.useRef<HTMLInputElement>(null);
     const [treeWidth, setTreeWidth] = useStored('tree.width', 440);
     const [result, setResult] = React.useState<Result>();
     const [status, setStatus] = React.useState<Status>();
@@ -123,6 +124,16 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
         } finally {
             setBusy(false);
         }
+    };
+
+    // ✕ in the search field: empty field, no result, nothing selected in the tree - also after coming back
+    const clearSearch = (): void => {
+        setInput('');
+        setResult(undefined);
+        setError(undefined);
+        writeStored('lastId', '');
+        appRef.current?.scrollTo({ top: 0 });
+        searchRef.current?.focus();
     };
 
     // coming back to the tab: the last search again, then its scroll position
@@ -198,9 +209,11 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                         options={options}
                         filterOptions={o => o}
                         inputValue={input}
-                        onInputChange={(_, v) => setInput(v)}
+                        onInputChange={(_, v, reason) => (reason === 'clear' ? clearSearch() : setInput(v))}
                         onChange={(_, v) => {
-                            if (typeof v === 'string' && v) {
+                            if (v === null) {
+                                clearSearch();
+                            } else if (typeof v === 'string' && v) {
                                 setInput(v);
                                 void search(v);
                             }
@@ -208,6 +221,7 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                         renderInput={params => (
                             <TextField
                                 {...params}
+                                inputRef={searchRef}
                                 size="small"
                                 label={t('search')}
                                 placeholder="hm-rpc.0.ABC123.1.STATE"

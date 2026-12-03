@@ -83,6 +83,7 @@ On start the adapter reads all objects and the text files of the adapters into m
 ### **WORK IN PROGRESS**
 
 - (smolo-de) Tree: switch between IDs (default) and names like in the Object Migrator
+- (smolo-de) ✕ in the search field clears the result and the selection in the tree and puts the cursor back into the field
 - (smolo-de) Settings and docs: hint to run the instance only when needed
 - (smolo-de) Texts of the settings page in the short i18n format; `common.nogit`
 

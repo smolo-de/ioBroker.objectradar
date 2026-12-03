@@ -97,6 +97,7 @@ Das Kontextmenü (Rechtsklick im Baum) bietet: Verwendung suchen, alles darunter
 ## Suche
 
 - ID eintippen (mit Vorschlägen) und **Suchen** oder Enter – oder im Baum klicken.
+- **✕** im Suchfeld leert Feld und Ergebnis, hebt die Auswahl im Baum auf und setzt den Cursor zurück ins Suchfeld.
 - **Auch mögliche Treffer**: sucht zusätzlich nach zusammengebauten IDs, Platzhaltern und Mustern (siehe unten).
 - **Neu einlesen**: liest Objekte und Dateien neu. Änderungen an Objekten kommen sonst automatisch; Dateien werden im eingestellten Abstand gelesen.
 - Ein Link mit `?id=<Objekt-ID>` auf den Tab startet die Suche direkt.
