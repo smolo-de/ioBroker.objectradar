@@ -77,7 +77,7 @@ On start the adapter reads all objects and the text files of the adapters into m
 
 <!--
     Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
+    ### 0.2.4 (2026-12-03)
 -->
 
 ### **WORK IN PROGRESS**
@@ -86,6 +86,7 @@ On start the adapter reads all objects and the text files of the adapters into m
 - (smolo-de) ✕ in the search field clears the result and the selection in the tree and puts the cursor back into the field
 - (smolo-de) Settings and docs: hint to run the instance only when needed
 - (smolo-de) Texts of the settings page in the short i18n format; `common.nogit`
+- (smolo-de) Screenshots updated
 
 ### 0.2.3 (2026-12-03)
 

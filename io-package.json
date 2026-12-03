@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.2.3",
+        "version": "0.2.4",
         "news": {
+            "0.2.4": {
+                "en": "Tree: switch between IDs (default) and names; ✕ in the search field clears result and selection; hint to run the instance only when needed",
+                "de": "Baum: Umschalten zwischen IDs (Standard) und Namen; ✕ im Suchfeld leert Ergebnis und Auswahl; Hinweis, die Instanz nur bei Bedarf laufen zu lassen",
+                "ru": "Дерево: переключение между ID (по умолчанию) и именами; ✕ в поле поиска очищает результат и выбор; подсказка запускать экземпляр только при необходимости",
+                "pt": "Árvore: alternar entre IDs (padrão) e nomes; ✕ no campo de pesquisa limpa o resultado e a seleção; dica para executar a instância só quando necessário",
+                "nl": "Boom: wisselen tussen ID's (standaard) en namen; ✕ in het zoekveld wist resultaat en selectie; tip om de instantie alleen te laten draaien wanneer nodig",
+                "fr": "Arbre : basculer entre les ID (par défaut) et les noms ; ✕ dans le champ de recherche efface le résultat et la sélection ; conseil de n'exécuter l'instance qu'en cas de besoin",
+                "it": "Albero: passaggio tra ID (predefinito) e nomi; ✕ nel campo di ricerca cancella risultato e selezione; suggerimento di eseguire l'istanza solo quando serve",
+                "es": "Árbol: cambio entre ID (predeterminado) y nombres; ✕ en el campo de búsqueda borra el resultado y la selección; consejo de ejecutar la instancia solo cuando se necesite",
+                "pl": "Drzewo: przełączanie między ID (domyślnie) a nazwami; ✕ w polu wyszukiwania czyści wynik i zaznaczenie; wskazówka, by uruchamiać instancję tylko w razie potrzeby",
+                "uk": "Дерево: перемикання між ID (за замовчуванням) та назвами; ✕ у полі пошуку очищає результат і вибір; порада запускати екземпляр лише за потреби",
+                "zh-cn": "树：在 ID（默认）和名称之间切换；搜索框中的 ✕ 清除结果和选择；提示仅在需要时运行实例"
+            },
             "0.2.3": {
                 "en": "Texts of the settings page in translation files; documentation linked in the admin; tests on macOS again",
                 "de": "Texte der Einstellungsseite in Übersetzungsdateien; Dokumentation im Admin verlinkt; Tests wieder auch unter macOS",
