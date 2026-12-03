@@ -2,6 +2,20 @@
     "i18n": true,
     "type": "panel",
     "items": {
+        "hintUsage": {
+            "type": "staticText",
+            "text": "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.",
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 12,
+            "lg": 12,
+            "xl": 12,
+            "style": {
+                "fontStyle": "italic",
+                "marginBottom": 16
+            }
+        },
         "scanFiles": {
             "type": "checkbox",
             "label": "Search the files of the adapters too (VIS projects, Lovelace, templates …)",

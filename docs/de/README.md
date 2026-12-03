@@ -169,6 +169,8 @@ Nicht gefunden werden:
 
 ## Einstellungen
 
+> **Tipp:** Object Radar hält alle Objekte im Speicher und liest die Dateien regelmäßig ein. Starte die Instanz nur, wenn du sie brauchst – etwa vor dem Aufräumen oder bei einer Fehlersuche – und stoppe sie danach wieder. Das spart Arbeitsspeicher und CPU. Nach dem Start liest der Adapter alles neu ein, das dauert je nach System einige Sekunden.
+
 | Einstellung                          | Standard | Bedeutung                                      |
 | ------------------------------------ | -------- | ---------------------------------------------- |
 | Dateien der Adapter durchsuchen      | an       | Textdateien (VIS, Lovelace, …) mit durchsuchen |

@@ -1,4 +1,5 @@
 {
+    "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.": "Suggerimento: Object Radar mantiene tutti gli oggetti in memoria e legge regolarmente i file. Avvia l'istanza solo quando ti serve e fermala dopo – così risparmi memoria e CPU.",
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "Cerca anche nei file degli adattatori (progetti VIS, Lovelace, modelli …)",
     "Read the files again every … minutes (0 = only on start and by hand)": "Rileggi i file ogni … minuti (0 = solo all'avvio e manualmente)",
     "Skip files larger than … KB": "Salta i file più grandi di … KB"

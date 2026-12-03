@@ -169,6 +169,8 @@ Not found are:
 
 ## Settings
 
+> **Tip:** Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it – for example before cleaning up or while looking for an error – and stop it afterwards. This saves memory and CPU. After the start the adapter reads everything again, which takes a few seconds depending on the system.
+
 | Setting                              | Default | Meaning                                   |
 | ------------------------------------ | ------- | ----------------------------------------- |
 | Search the files of the adapters     | on      | also search text files (VIS, Lovelace, …) |

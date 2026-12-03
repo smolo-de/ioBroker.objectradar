@@ -1,4 +1,5 @@
 {
+    "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.": "提示：Object Radar 会将所有对象保存在内存中并定期读取文件。仅在需要时启动实例，用完后停止——这样可以节省内存和 CPU。",
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "同时搜索适配器的文件（VIS 项目、Lovelace、模板……）",
     "Read the files again every … minutes (0 = only on start and by hand)": "每隔……分钟重新读取文件（0 = 仅在启动时和手动）",
     "Skip files larger than … KB": "跳过大于……KB 的文件"
