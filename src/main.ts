@@ -4,6 +4,7 @@
  * other objects and the files of the adapters. Read only - nothing is changed.
  */
 
+import { maxFileKb, rescanMinutes } from './lib/config';
 import * as utils from '@iobroker/adapter-core';
 import { isAllowedSender } from './lib/access';
 import { findPaths, lovelaceTrail } from './lib/paths';
@@ -103,16 +104,19 @@ class ObjectRadar extends utils.Adapter {
 
     private async onReady(): Promise<void> {
         const cfg = this.config as unknown as { scanFiles?: boolean; fileRescanMinutes?: number };
+        const minutes = rescanMinutes(cfg.fileRescanMinutes);
         this.log.info(
-            `Start: Dateien ${cfg.scanFiles !== false ? `an (alle ${cfg.fileRescanMinutes ?? 60} min)` : 'aus'}`,
+            `Start: files ${cfg.scanFiles !== false ? `on (${minutes > 0 ? `every ${minutes} min` : 'only on start and by hand'})` : 'off'}`,
         );
         await this.subscribeForeignObjectsAsync('*');
         await this.scanObjects();
         if (cfg.scanFiles !== false) {
             await this.scanFiles();
-            const minutes = Number(cfg.fileRescanMinutes ?? 60);
             if (minutes > 0) {
-                this.fileTimer = this.setInterval(() => void this.scanFiles(), minutes * 60_000);
+                this.fileTimer = this.setInterval(
+                    () => void this.scanFiles().catch(e => this.log.error(`Reading the files failed: ${String(e)}`)),
+                    minutes * 60_000,
+                );
             }
         }
         this.log.info('Ready');
@@ -193,7 +197,7 @@ class ObjectRadar extends utils.Adapter {
         }
         this.scannedAt.objects = Date.now();
         this.log.info(
-            `Objekte gelesen: ${this.ids.size} Objekte, ${this.objectPlaces.size} durchsuchbar (${Date.now() - started} ms)`,
+            `Objects read: ${this.ids.size} objects, ${this.objectPlaces.size} searchable (${Date.now() - started} ms)`,
         );
     }
 
@@ -204,7 +208,7 @@ class ObjectRadar extends utils.Adapter {
         }
         this.scanning = true;
         const started = Date.now();
-        const maxBytes = Number((this.config as unknown as { maxFileKb?: number }).maxFileKb ?? 5120) * 1024;
+        const maxBytes = maxFileKb((this.config as unknown as { maxFileKb?: number }).maxFileKb) * 1024;
         const places = new Map<string, Place>();
         let skipped = 0;
         try {
@@ -255,7 +259,7 @@ class ObjectRadar extends utils.Adapter {
             this.filePlaces = places;
             this.scannedAt.files = Date.now();
             this.log.info(
-                `Dateien gelesen: ${places.size}${skipped ? `, ${skipped} zu groß übersprungen` : ''} (${Date.now() - started} ms)`,
+                `Files read: ${places.size}${skipped ? `, ${skipped} skipped as too large` : ''} (${Date.now() - started} ms)`,
             );
         } finally {
             this.scanning = false;

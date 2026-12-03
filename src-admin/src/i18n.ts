@@ -1,4 +1,14 @@
-/* Texts of the tab (de/en) */
+/* Texts of the tab: de and en here, the other languages of ioBroker in i18n/<lang>.json */
+
+import es from './i18n/es.json';
+import fr from './i18n/fr.json';
+import it from './i18n/it.json';
+import nl from './i18n/nl.json';
+import pl from './i18n/pl.json';
+import pt from './i18n/pt.json';
+import ru from './i18n/ru.json';
+import uk from './i18n/uk.json';
+import zhCn from './i18n/zh-cn.json';
 
 const de = {
     appName: 'Object Radar',
@@ -15,13 +25,11 @@ const de = {
     scanning: 'liest ein …',
     notExists: 'Diese ID gibt es nicht (mehr) – gesucht wird trotzdem',
     noHits: 'Keine Verwendung gefunden',
-    hits: '{n} Fundstellen',
     possibleHits: 'Mögliche Treffer ({n})',
     possibleVia: 'über {path}',
     open: 'Öffnen',
     recent: 'Zuletzt gesucht',
     times: '{n}×',
-    line: 'Zeile {n}',
     hint: 'Nicht gefunden werden IDs, die erst zur Laufzeit entstehen und keinen Pfad enthalten, sowie Daten außerhalb von ioBroker (z. B. Node-RED-Flows auf der Platte, Grafana).',
     kind_custom: 'Einstellungen am Objekt',
     kind_script: 'Skripte',
@@ -35,10 +43,8 @@ const de = {
     kind_object: 'Sonstige Objekte',
     kind_file: 'Dateien',
     tree: 'Objekte',
-    treeHelp: 'Objekt anklicken, um seine Verwendung zu suchen',
     treeEmpty: 'Keine Objekte',
     treeMore: '… nur die ersten {n} angezeigt',
-    language: 'Sprache',
     onlyKind: 'Nur diese Art zeigen – erneut klicken: alle',
     allKinds: 'alle zeigen',
     backups: 'Ältere Skriptversionen ({n})',
@@ -123,13 +129,11 @@ const en: Texts = {
     scanning: 'reading …',
     notExists: 'This ID does not exist (any more) – searched anyway',
     noHits: 'No use found',
-    hits: '{n} places',
     possibleHits: 'Possible hits ({n})',
     possibleVia: 'via {path}',
     open: 'Open',
     recent: 'Recent searches',
     times: '{n}×',
-    line: 'line {n}',
     hint: 'Not found: IDs that are only built at runtime without a path, and data outside ioBroker (e.g. Node-RED flows on disk, Grafana).',
     kind_custom: 'Settings at the object',
     kind_script: 'Scripts',
@@ -143,10 +147,8 @@ const en: Texts = {
     kind_object: 'Other objects',
     kind_file: 'Files',
     tree: 'Objects',
-    treeHelp: 'Click an object to search where it is used',
     treeEmpty: 'No objects',
     treeMore: '… only the first {n} shown',
-    language: 'Language',
     onlyKind: 'Show only this kind – click again: all',
     allKinds: 'show all',
     backups: 'Older script versions ({n})',
@@ -217,22 +219,24 @@ const en: Texts = {
 /** Key of a text */
 export type TextKey = keyof Texts;
 
-/** Languages of the tab */
-export type Language = 'de' | 'en';
+/** Languages of ioBroker - the tab follows the language of the system (system.config) */
+export const LANGUAGES = ['en', 'de', 'ru', 'pt', 'nl', 'fr', 'it', 'es', 'pl', 'uk', 'zh-cn'] as const;
 
-const LANG_KEY = 'objectradar.lang';
+/** Language of the tab */
+export type Language = (typeof LANGUAGES)[number];
 
-/** Language chosen by hand in the tab, if any */
-export function storedLanguage(): Language | undefined {
-    try {
-        const l = localStorage.getItem(LANG_KEY);
-        return l === 'de' || l === 'en' ? l : undefined;
-    } catch {
-        return undefined;
-    }
+const TABLES: Record<Language, Partial<Texts>> = { en, de, ru, pt, nl, fr, it, es, pl, uk, 'zh-cn': zhCn };
+
+/**
+ * Language of the system as a language of the tab - unknown ones become English
+ *
+ * @param lang - common.language of system.config
+ */
+export function toLanguage(lang: unknown): Language {
+    return (LANGUAGES as readonly string[]).includes(lang as string) ? (lang as Language) : 'en';
 }
 
-let current: Language = storedLanguage() ?? ((navigator.language || 'en').slice(0, 2) === 'de' ? 'de' : 'en');
+let current: Language = 'en';
 
 /** Current language */
 export function language(): Language {
@@ -240,20 +244,12 @@ export function language(): Language {
 }
 
 /**
- * Sets the language
+ * Sets the language (the one of the system)
  *
  * @param lang - language
- * @param remember - store as choice of the user
  */
-export function setLanguage(lang: Language, remember = false): void {
+export function setLanguage(lang: Language): void {
     current = lang;
-    if (remember) {
-        try {
-            localStorage.setItem(LANG_KEY, lang);
-        } catch {
-            // no storage
-        }
-    }
 }
 
 /**
@@ -279,6 +275,6 @@ export function translated(name: unknown): string | undefined {
  * @param args - placeholders
  */
 export function t(key: TextKey, args: Record<string, string | number> = {}): string {
-    const text = (current === 'de' ? de : en)[key];
+    const text = TABLES[current][key] ?? en[key];
     return text.replace(/\{(\w+)\}/g, (_, k: string) => String(args[k] ?? `{${k}}`));
 }

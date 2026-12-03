@@ -6,13 +6,11 @@ import {
     FormControlLabel,
     LinearProgress,
     TextField,
-    ToggleButton,
-    ToggleButtonGroup,
     Tooltip,
 } from '@mui/material';
 import React from 'react';
 import type { Connection } from './connection';
-import { language, setLanguage, storedLanguage, t, type Language } from './i18n';
+import { language, setLanguage, t, toLanguage, type Language } from './i18n';
 import { readStored, useStored, useStoredScroll, writeStored } from './persist';
 import { Results, type Result } from './Results';
 import { Tree } from './Tree';
@@ -63,23 +61,15 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
     const [lang, setLang] = React.useState<Language>(language);
     const [reload, setReload] = React.useState(0);
 
-    const changeLanguage = (l: Language, remember: boolean): void => {
-        setLanguage(l, remember);
-        setLang(l);
-    };
-
     React.useEffect(() => {
         void socket
             .connect()
             .then(async () => {
-                // language of the system, unless chosen in the tab
-                if (!storedLanguage()) {
-                    const cfg = await socket.getObject('system.config').catch(() => null);
-                    const l = (cfg?.common as { language?: string } | undefined)?.language;
-                    if (l) {
-                        changeLanguage(l === 'de' ? 'de' : 'en', false);
-                    }
-                }
+                // the tab speaks the language of the system (no own language switch)
+                const cfg = await socket.getObject('system.config').catch(() => null);
+                const l = toLanguage((cfg?.common as { language?: string } | undefined)?.language);
+                setLanguage(l);
+                setLang(l);
                 return socket.send<Status>('status');
             })
             .then(setStatus)
@@ -271,16 +261,6 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                             </Button>
                         </span>
                     </Tooltip>
-                    <ToggleButtonGroup
-                        size="small"
-                        exclusive
-                        value={lang}
-                        aria-label={t('language')}
-                        onChange={(_, v: Language | null) => v && changeLanguage(v, true)}
-                    >
-                        <ToggleButton value="de">DE</ToggleButton>
-                        <ToggleButton value="en">EN</ToggleButton>
-                    </ToggleButtonGroup>
                 </div>
                 {busy && <LinearProgress />}
                 {error && <Alert severity="error">{error}</Alert>}
