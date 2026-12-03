@@ -80,6 +80,12 @@ On start the adapter reads all objects and the text files of the adapters into m
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (smolo-de) Tree: switch between IDs (default) and names like in the Object Migrator
+- (smolo-de) Settings and docs: hint to run the instance only when needed
+- (smolo-de) Texts of the settings page in the short i18n format; `common.nogit`
+
 ### 0.2.3 (2026-12-03)
 
 - (smolo-de) Texts of the settings page in translation files (`admin/i18n`) instead of inline translations

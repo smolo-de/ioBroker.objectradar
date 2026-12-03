@@ -81,6 +81,7 @@ The object tree is on the left, the result on the right. At the top is the objec
     Filter and value can be combined. ✕ or Escape clears the input.
 
 - **Favorites**: ☆ at a folder or device marks it. ★ at the top shows only the favorites with everything below; 🗑 removes all favorites.
+- **ID / name**: the tag icon in the title row switches between the ID (default) and the name as the main text of a row – the other one is shown grey behind it.
 - **Collapse all / expand all**: the folder icons in the title row. Expanding loads the whole branch at once (up to 3000 nodes – narrow it down otherwise).
 - **Right click** on a node: search where it is used, expand/collapse everything below, show only this branch, favorite, copy ID.
 - At the right of every row: value with unit and a dot – green = acknowledged (ack), yellow ring = not acknowledged, empty = no value.
