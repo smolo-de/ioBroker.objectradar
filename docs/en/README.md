@@ -37,8 +37,11 @@
 **3. On the command line**:
 
 ```bash
-iobroker add objectradar
+iobroker url iobroker.objectradar   # install the package from npm
+iobroker add objectradar           # create an instance
 ```
+
+As soon as the adapter is in the repository, `iobroker add objectradar` is enough.
 
 **Update:** in the admin under **Adapters** as soon as a new version is shown. The settings of the instance are kept.
 

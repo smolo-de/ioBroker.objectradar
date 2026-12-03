@@ -37,8 +37,11 @@
 **3. Auf der Kommandozeile**:
 
 ```bash
-iobroker add objectradar
+iobroker url iobroker.objectradar   # Paket von npm installieren
+iobroker add objectradar           # Instanz anlegen
 ```
+
+Sobald der Adapter im Repository steht, reicht `iobroker add objectradar`.
 
 **Aktualisieren:** im Admin unter **Adapter**, sobald eine neue Version angezeigt wird. Die Einstellungen der Instanz bleiben erhalten.
 
