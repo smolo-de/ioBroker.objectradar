@@ -13,6 +13,7 @@ the official ioBroker documentation and the community guide, plus the rules of t
 | [Publishing adapters](https://www.iobroker.com/docs/dev/adapterpublish.md)                                                                                                                                                                                                                    | requirements for the latest and stable repository, npm, versions, categories |
 | [ioBroker.repositories README](https://github.com/ioBroker/ioBroker.repositories/blob/master/README.md)                                                                                                                                                                                       | the current repository requirements (they win over older pages)              |
 | [ioBroker AI developer guide](https://github.com/Jey-Cee/iobroker-ai-developer-guide)                                                                                                                                                                                                         | what AI assistants typically get wrong in adapters                           |
+| [Review skill of the ioBroker team](https://github.com/iobroker-bot-orga/myClaude/blob/main/Skills/review-adapter-for-io-broker/SKILL.md)                                                                                                                                                     | AI pre-review against the adapter checklist                                  |
 | [Adapter reference](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/adapterref.md), [object schema](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/objectsschema.md), [state roles](https://github.com/ioBroker/ioBroker/blob/master/doc/STATE_ROLES.md) | the API, objects and roles in detail                                         |
 
 ---
@@ -89,6 +90,7 @@ the official ioBroker documentation and the community guide, plus the rules of t
 - The AI writes logic, tests and documentation – not the project structure, `io-package.json` or the settings page from scratch.
 - AI code is always reviewed and understood before it is committed.
 - Give the AI this file and the sources above as context; AI knowledge of ioBroker is often outdated (Admin2, `role: "state"`, Node.js timers, `process.exit()`).
+- Pre-review with the [review skill of the ioBroker team](https://github.com/iobroker-bot-orga/myClaude/blob/main/Skills/review-adapter-for-io-broker/SKILL.md) before a request to the repository and before every release: in Claude Code with the prompt `Review adapter <GitHub URL>`, an object dump of a test system attached if possible. Fix the findings as far as they are right, comment on wrong ones, and attach the final report to the PR in ioBroker.repositories. A local copy lies in `.claude/skills/review-adapter-for-io-broker/` (not committed: `.claude/` is ignored) – update it from the link before use.
 
 ---
 

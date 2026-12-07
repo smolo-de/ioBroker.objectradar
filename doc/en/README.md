@@ -28,7 +28,13 @@
 
 1. Install the adapter and add an instance.
 2. Open **Object Radar** in the menu of the admin.
-3. Click **Read data from the system** in the middle of the tab: the adapter reads all objects and the text files of the adapters. The log then shows e.g. `Objects read: 12345 objects, 678 searchable`. On start the adapter reads nothing and only needs a little memory.
+3. Click **Read data from the system** in the middle of the tab: the adapter reads all objects and the text files of the adapters. The log then shows e.g. `Objects read in 2.1 s (25 blocks): 12345 objects (…); 678 searchable (…)`. On start the adapter reads nothing and only needs a little memory.
+
+    ![Start screen of the tab: nothing read yet](../img/en/start.png)
+
+    While reading, the tab shows what is being read; **Cancel** stops it.
+
+    ![Progress while reading](../img/en/loading.png)
 
 ### Ways to install
 

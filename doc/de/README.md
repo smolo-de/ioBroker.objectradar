@@ -28,7 +28,13 @@
 
 1. Adapter installieren und eine Instanz anlegen.
 2. Im Admin links den Menüpunkt **Object Radar** öffnen.
-3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read: 12345 objects, 678 searchable`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
+3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read in 2.1 s (25 blocks): 12345 objects (…); 678 searchable (…)`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
+
+    ![Startbild des Tabs: noch nichts eingelesen](../img/de/start.png)
+
+    Während des Einlesens zeigt der Tab, was gerade gelesen wird; **Abbrechen** stoppt es.
+
+    ![Fortschritt beim Einlesen](../img/de/loading.png)
 
 ### Installationswege
 

@@ -41,6 +41,7 @@ Rules: [GUIDELINES.md](GUIDELINES.md) and [ioBroker.repositories – requirement
     npx @iobroker/repochecker https://github.com/smolo-de/ioBroker.objectradar --local
     ```
 - [ ] Adapter checker on https://www.iobroker.dev/adapter-check without errors
+- [ ] AI pre-review with the review skill of the ioBroker team (see [GUIDELINES.md](GUIDELINES.md#10-working-with-ai-assistants)): `Review adapter https://github.com/smolo-de/ioBroker.objectradar`, findings fixed or commented, final report kept for the PR
 
 ## 6. Guidelines
 
