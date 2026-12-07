@@ -15,7 +15,7 @@ import {
 import React from 'react';
 import type { Connection } from './connection';
 import { t, translated } from './i18n';
-import { readStored, useStored, useStoredScroll } from './persist';
+import { readSession, readStored, useStored, useStoredScroll, writeSession } from './persist';
 
 /** Node of the object tree as the adapter sends it */
 interface TreeNode {
@@ -157,6 +157,14 @@ function FolderOpenIcon(props: SvgIconProps): React.JSX.Element {
 const MAX_CHILDREN = 5000;
 /** With a filter, levels are opened by themselves up to this many matching objects */
 const AUTO_OPEN = 300;
+/** The tree kept for this browser tab */
+interface TreeCache {
+    root: string;
+    filter: string;
+    value: string;
+    levels: [string, TreeNode[]][];
+}
+
 const FAV_KEY = 'objectradar.favorites';
 const ONLY_FAV_KEY = 'objectradar.favorites.only';
 const ROOT_KEY = 'objectradar.root';
@@ -298,7 +306,16 @@ export function Tree(props: {
     const [favorites, setFavorites] = React.useState<string[]>(() => read(FAV_KEY, []));
     const [onlyFav, setOnlyFav] = React.useState<boolean>(() => read(ONLY_FAV_KEY, false));
     const [favNodes, setFavNodes] = React.useState<TreeNode[]>([]);
-    const [children, setChildren] = React.useState<Map<string, TreeNode[]>>(new Map());
+    // coming back to the tab: the tree as it was, until the adapter has answered
+    const [children, setChildren] = React.useState<Map<string, TreeNode[]>>(() => {
+        const cached = readSession<TreeCache>('tree');
+        const r = read(ROOT_KEY, '');
+        const f = readStored('tree.filter', '').trim();
+        const v = readStored('tree.value', '').trim();
+        return cached && cached.root === r && cached.filter === f && cached.value === v
+            ? new Map(cached.levels)
+            : new Map();
+    });
     const [openList, setOpenList] = useStored<string[]>('tree.open', []);
     const open = React.useMemo(() => new Set(openList), [openList]);
     const setOpen = (fn: (prev: Set<string>) => Set<string>): void => setOpenList(prev => [...fn(new Set(prev))]);
@@ -308,9 +325,10 @@ export function Tree(props: {
     const setClosed = (next: Set<string> | ((prev: Set<string>) => Set<string>)): void =>
         setClosedList(prev => [...(typeof next === 'function' ? next(new Set(prev)) : next)]);
     const bodyRef = React.useRef<HTMLDivElement>(null);
-    const firstLoad = React.useRef(true);
     const [notice, setNotice] = React.useState<string>();
-    const [instances, setInstances] = React.useState<Record<string, Instance>>({});
+    const [instances, setInstances] = React.useState<Record<string, Instance>>(
+        () => readSession<Record<string, Instance>>('instances') ?? {},
+    );
     const [menu, setMenu] = React.useState<{ x: number; y: number; node: TreeNode }>();
     const [loadingCount, setLoadingCount] = React.useState(0);
     const loading = React.useRef(new Set<string>());
@@ -366,24 +384,74 @@ export function Tree(props: {
         return () => clearTimeout(timer);
     }, [filterInput, valueInput]);
 
-    // start again with a new root, filter or after reading the objects again
+    /**
+     * Fresh content for levels that are shown - one request, the old rows stay until it answers
+     *
+     * @param parents - paths of the levels
+     */
+    const refreshLevels = React.useCallback(
+        async (parents: string[]): Promise<void> => {
+            const gen = generation.current;
+            parents.forEach(p => loading.current.add(p));
+            setLoadingCount(n => n + 1);
+            try {
+                const levels = await socket.send<Record<string, TreeNode[]>>('levels', { parents, filter, value });
+                if (gen === generation.current) {
+                    // levels that are not asked for any more are loaded again when they are opened
+                    setChildren(() => new Map(parents.map(p => [p, levels[p] ?? []])));
+                }
+            } catch {
+                if (gen === generation.current) {
+                    setChildren(prev => (prev.has(root) ? prev : new Map(prev).set(root, [])));
+                }
+            } finally {
+                parents.forEach(p => loading.current.delete(p));
+                setLoadingCount(n => n - 1);
+            }
+        },
+        [socket, filter, value, root],
+    );
+
+    // start again with a new root or filter; on return to the tab and after reading the objects again
+    // only refresh what is shown (no empty tree in between)
+    const shownKey = React.useRef<string | undefined>(undefined);
     React.useEffect(() => {
+        const key = `${root}
+${filter}
+${value}`;
         generation.current++;
         loading.current.clear();
-        setChildren(new Map());
-        // on return to the tab: keep what was closed by hand
-        if (!firstLoad.current) {
+        if (shownKey.current !== undefined && shownKey.current !== key) {
+            setChildren(new Map());
+            // on return to the tab: keep what was closed by hand
             setClosed(new Set());
+            shownKey.current = key;
+            void load(root);
+            return;
         }
-        firstLoad.current = false;
-        void load(root);
-    }, [load, root, props.reload]);
+        shownKey.current = key;
+        const prefix = root ? `${root}.` : '';
+        const shown = [...children.keys(), ...openList].filter(p => p === root || p.startsWith(prefix));
+        void refreshLevels([root, ...new Set(shown.filter(p => p !== root))].slice(0, 300));
+    }, [load, refreshLevels, root, props.reload]);
+
+    // keep the tree for coming back to the tab
+    React.useEffect(() => {
+        const timer = setTimeout(
+            () => writeSession('tree', { root, filter, value, levels: [...children.entries()] } satisfies TreeCache),
+            500,
+        );
+        return () => clearTimeout(timer);
+    }, [children, root, filter, value]);
 
     // adapter instances for the icons
     React.useEffect(() => {
         socket
             .send<Record<string, Instance>>('instances')
-            .then(setInstances)
+            .then(list => {
+                setInstances(list);
+                writeSession('instances', list);
+            })
             .catch(() => setInstances({}));
     }, [socket, props.reload]);
 

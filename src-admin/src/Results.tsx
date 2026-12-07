@@ -13,6 +13,7 @@ import {
 import React from 'react';
 import type { Hit, PlaceKind } from '../../src/lib/search';
 import type { Connection } from './connection';
+import { gapParts, type FileGaps } from './gaps';
 import { t, translated, type TextKey } from './i18n';
 import { useStored } from './persist';
 
@@ -33,6 +34,20 @@ export interface Result {
     exists: boolean;
     object?: ObjectSummary;
     hits: Hit[];
+    /** the data was being read again during the search - files are missing */
+    reading?: boolean;
+    /** what the last reading of the files could not read */
+    fileGaps?: FileGaps;
+}
+
+/**
+ * Text of the gaps of the last reading, empty if everything was read
+ *
+ * @param gaps - gaps of the last reading
+ */
+export function gapsText(gaps: FileGaps | undefined): string {
+    const parts = gapParts(gaps).map(p => (p.n === undefined ? t(p.key) : t(p.key, { n: p.n.toLocaleString() })));
+    return parts.length ? t('gaps', { list: parts.join(' · ') }) : '';
 }
 
 export const ICONS: Record<PlaceKind, string> = {
@@ -883,7 +898,15 @@ export function Results(props: { result: Result; socket: Connection }): React.JS
                         )}
                     </div>
                     {!result.exists && <Alert severity="warning">{t('notExists')}</Alert>}
-                    {exact.length === 0 && maybe.length === 0 && <Alert severity="info">{t('noHits')}</Alert>}
+                    {result.reading && <Alert severity="warning">{t('readingNow')}</Alert>}
+                    {gapsText(result.fileGaps) && <Alert severity="warning">{gapsText(result.fileGaps)}</Alert>}
+                    {exact.length === 0 && maybe.length === 0 && (
+                        <Alert severity="info">
+                            <b>{t('noHits')}</b>
+                            <br />
+                            {t('noHitsUnsure', { possible: t('possible') })}
+                        </Alert>
+                    )}
                     <Groups
                         hits={shown(exact)}
                         id={result.id}

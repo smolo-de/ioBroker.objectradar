@@ -1,7 +1,10 @@
+/// <reference lib="dom" />
 /*
  * Minimal connection to the admin websocket (window.io from ../../lib/js/socket.io.js).
  * The tab only needs a few commands - all logic is in the adapter.
  */
+
+import { t } from './i18n';
 
 interface SocketClient {
     on(event: string, cb: (...args: any[]) => void): void;
@@ -23,7 +26,26 @@ interface AdapterAnswer<T> {
 }
 
 /** Error answer of the adapter */
-export class AdapterError extends Error {}
+export class AdapterError extends Error {
+    /**
+     * @param message - text of the error
+     * @param code - code of the adapter, e.g. NOT_LOADED
+     */
+    public constructor(
+        message: string,
+        public readonly code?: string,
+    ) {
+        super(message);
+    }
+}
+
+/** How long the tab waits, in ms */
+export interface Timeouts {
+    /** for the connection to the admin */
+    connect: number;
+    /** for the answer to one request - reading runs in the background, no request takes long */
+    request: number;
+}
 
 /** Connection to the admin */
 export class Connection {
@@ -33,8 +55,14 @@ export class Connection {
     private readonly waiting: (() => void)[] = [];
     public onConnectionChange?: (connected: boolean) => void;
 
-    /** @param instance - adapter instance, e.g. objectradar.0 */
-    public constructor(public readonly instance: string) {}
+    /**
+     * @param instance - adapter instance, e.g. objectradar.0
+     * @param timeouts - how long to wait
+     */
+    public constructor(
+        public readonly instance: string,
+        private readonly timeouts: Timeouts = { connect: 20_000, request: 60_000 },
+    ) {}
 
     /** Connects; resolves when the server is ready */
     public connect(): Promise<void> {
@@ -58,14 +86,37 @@ export class Connection {
         return this.ready();
     }
 
+    /** Resolves when connected - fails after the connect timeout instead of waiting forever */
     private ready(): Promise<void> {
-        return this.connected ? Promise.resolve() : new Promise(resolve => this.waiting.push(resolve));
+        if (this.connected) {
+            return Promise.resolve();
+        }
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(
+                () => reject(new AdapterError(t('noConnection'), 'NO_CONNECTION')),
+                this.timeouts.connect,
+            );
+            // a late connection after the timeout resolves nothing - the promise has failed already
+            this.waiting.push(() => {
+                clearTimeout(timer);
+                resolve();
+            });
+        });
     }
 
     private async call<T>(name: string, ...args: unknown[]): Promise<T> {
         await this.ready();
         return new Promise<T>((resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error(`timeout: ${name}`)), 15 * 60_000);
+            const timer = setTimeout(
+                () =>
+                    reject(
+                        new AdapterError(
+                            t('requestTimeout', { name, s: Math.round(this.timeouts.request / 1000) }),
+                            'TIMEOUT',
+                        ),
+                    ),
+                this.timeouts.request,
+            );
             this.socket!.emit(name, ...args, (...result: unknown[]) => {
                 clearTimeout(timer);
                 resolve(result as T);
@@ -116,10 +167,17 @@ export class Connection {
             throw new AdapterError(`${this.instance} does not answer - is the instance running?`);
         }
         if (!answer.ok) {
+            if (answer.error?.code === 'FORBIDDEN' || answer.error?.code === 'NO_USER') {
+                throw new AdapterError(
+                    t(answer.error.code === 'FORBIDDEN' ? 'forbidden' : 'noUser'),
+                    answer.error.code,
+                );
+            }
             // an answer of the admin itself (e.g. a timeout of sendTo) has no error message of ours
             throw new AdapterError(
                 answer.error?.message ??
                     `${command}: unexpected answer ${JSON.stringify(answer).slice(0, 300)} – see the log of ${this.instance}`,
+                answer.error?.code,
             );
         }
         return answer.data as T;
