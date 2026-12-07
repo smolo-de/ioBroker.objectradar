@@ -40,7 +40,7 @@ Documentation: [Deutsch](doc/de/README.md) · [English](doc/en/README.md) · For
 | VIS / VIS-2            | project files                                                                               |
 | Adapter settings       | `native` of all instances (telegram, alexa, …)                                              |
 | Other objects          | every other object with its `common` and `native` (charts, presets, …)                      |
-| Files                  | text files in the file storage of all adapters                                              |
+| Files                  | text files in the file storage of all adapters (not their UI in `<adapter>.admin`)          |
 
 An ID is only found as a whole: `x.0.a.1` is not found in `x.0.a.10`.
 
@@ -50,12 +50,12 @@ An ID is only found as a whole: `x.0.a.1` is not found in `x.0.a.10`.
 
 ## How it works
 
-On start the adapter reads all objects and the text files of the adapters into memory. Changes of objects come in automatically; the files are read again every 60 minutes (setting) or with "Read again". Only the admin may ask the adapter.
+The adapter reads nothing on start. Click **Read data from the system** in the middle of the tab: it reads all objects and the text files of the adapters into memory. While the data is there, changes of objects come in automatically; the files are read again with "Read again". The tab shows the progress (objects, files per adapter), and **Cancel** stops the reading in an emergency and drops what was read. 30 minutes after reading (setting; a click on the countdown extends it) or with "Drop" the data is dropped and the memory is free again – the instance can simply keep running. Only administrators may use the tab (requires admin 8.1.0 and js-controller 7.2.5 or newer), and passwords, tokens and keys are shown as `***`.
 
 ## Settings
 
 - **Search the files of the adapters** – on by default
-- **Read the files again every … minutes** – 0: only on start and by hand
+- **Drop the read data … minutes after reading** – 30 by default, 0: keep until the instance stops
 - **Skip files larger than … KB**
 
 ## Disclaimer
@@ -81,6 +81,24 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (smolo-de) Objects and files are only read when you click "Read data from the system" in the tab (with progress and "Cancel"), and dropped again a set time after reading (setting, 30 min, a click on the countdown extends it) or with "Drop" – no need to stop the instance any more to save memory
+- (smolo-de) A countdown in the bar shows when the data is dropped; a click extends it. "?" explains what the current state shows (live: objects and values; only after "Read again": files)
+- (smolo-de) The UI files of the adapters (`<adapter>.admin`) are no longer read – much less memory; after dropping, the memory is freed at once
+- (smolo-de) Coming back to the tab shows tree, result and bar at once (kept for the browser tab) and refreshes them quietly; all open levels of the tree come with one request; the buttons of the bar always stay in place
+- (smolo-de) The setting "Read the files again every … minutes" is replaced by "Drop the read data … minutes after reading"
+- (smolo-de) Security: only administrators may use the tab – the adapter checks the user logged in to the admin (it reads all objects, scripts and files as the system). Requires admin 8.1.0 and js-controller 7.2.5 or newer
+- (smolo-de) New setting: reading the files stops at a limit for all files together (200 MB, 0 = no limit); reading again frees the old files first instead of holding old and new at once
+- (smolo-de) Nothing is skipped silently: files too large (also when the folder does not tell the size), not readable or nested too deeply are counted and shown next to the result and in the status line; "No use found" says that this does not mean unused for sure; a search while reading again says that files are still missing
+- (smolo-de) Objects are read in blocks (one per adapter) instead of all at once – much lower memory peak on large systems; "Cancel" also works while the objects are read, and a search while reading again still uses the previous objects
+- (smolo-de) The objects of the hits are read at the same time (8 at once) instead of one after the other – faster results with many hits
+- (smolo-de) Fixed: after an update the tab could stay empty because a cached page asked for a file that no longer existed – the files of the tab now have fixed names and are loaded with the version
+- (smolo-de) Compact mode: no forced garbage collection after dropping (it would pause all adapters of the group)
+- (smolo-de) The tab no longer waits forever: 20 s for the connection to the admin, 60 s for an answer, with a clear message
+- (smolo-de) Only the own commands of the adapter are taken (not `toString` & co.)
+- (smolo-de) Security: passwords, tokens and keys are also masked in the lines shown from scripts and files, in URLs (`mqtt://user:***@host`) and in settings with numbered or compound names (`password1`, `accessTokenValue`)
 
 ### 0.2.5 (2026-12-03)
 

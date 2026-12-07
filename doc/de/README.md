@@ -24,9 +24,11 @@
 
 ## Installation und Start
 
+**Voraussetzungen:** js-controller ab 7.2.5 und Admin ab 8.1.0. Den Tab können nur Administratoren nutzen (siehe [Häufige Fragen](#häufige-fragen)).
+
 1. Adapter installieren und eine Instanz anlegen.
 2. Im Admin links den Menüpunkt **Object Radar** öffnen.
-3. Beim Start liest der Adapter alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objekte gelesen: 12345 Objekte, 678 durchsuchbar` und `Ready`.
+3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read: 12345 objects, 678 searchable`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
 
 ### Installationswege
 
@@ -47,12 +49,12 @@ Sobald der Adapter im Repository steht, reicht `iobroker add objectradar`.
 
 ## Aufbau des Tabs
 
-| Bereich | Inhalt                                                                        |
-| ------- | ----------------------------------------------------------------------------- |
-| Links   | Objektbaum mit „Anzeigen ab“, Filter, Wertsuche und Favoriten                 |
-| Oben    | Suchfeld für die Objekt-ID, „Suchen“, „Auch mögliche Treffer“, „Neu einlesen“ |
-| Mitte   | Ergebnis: Objektkarte, Chips je Trefferart, Treffer nach Art gruppiert        |
-| Unten   | Stand: Anzahl Objekte und Dateien, Zeit des letzten Einlesens                 |
+| Bereich | Inhalt                                                                                     |
+| ------- | ------------------------------------------------------------------------------------------ |
+| Links   | Objektbaum mit „Anzeigen ab“, Filter, Wertsuche und Favoriten                              |
+| Oben    | Suchfeld für die Objekt-ID, „Suchen“, „Auch mögliche Treffer“, „Neu einlesen“, „Verwerfen“ |
+| Mitte   | Ergebnis: Objektkarte, Chips je Trefferart, Treffer nach Art gruppiert                     |
+| Unten   | Stand: Anzahl Objekte und Dateien, Zeit des letzten Einlesens                              |
 
 Der Tab spricht die Sprache, die in den Systemeinstellungen von ioBroker eingestellt ist (alle ioBroker-Sprachen).
 
@@ -101,7 +103,11 @@ Das Kontextmenü (Rechtsklick im Baum) bietet: Verwendung suchen, alles darunter
 - ID eintippen (mit Vorschlägen) und **Suchen** oder Enter – oder im Baum klicken.
 - **✕** im Suchfeld leert Feld und Ergebnis, hebt die Auswahl im Baum auf und setzt den Cursor zurück ins Suchfeld.
 - **Auch mögliche Treffer**: sucht zusätzlich nach zusammengebauten IDs, Platzhaltern und Mustern (siehe unten).
-- **Neu einlesen**: liest Objekte und Dateien neu. Änderungen an Objekten kommen sonst automatisch; Dateien werden im eingestellten Abstand gelesen.
+- **Daten aus System auslesen** (vor der ersten Suche): liest Objekte und Dateien in den Speicher des Adapters. Der Tab zeigt den Fortschritt – erst die Objekte, dann die Dateien Adapter für Adapter – und die bisherige Zeit. **Abbrechen** stoppt das Einlesen bei der nächsten Datei und verwirft das bisher Gelesene (Notbremse, z. B. bei sehr großen Systemen).
+- **Neu einlesen**: liest Objekte und Dateien neu. Änderungen an Objekten kommen sonst automatisch; Dateien nur über diesen Button.
+- **⏱ Countdown**: Zeit, bis die Daten verworfen werden. Er startet mit dem Einlesen (auch mit **Neu einlesen**); Suchen, der Baum und das Wiederbetreten des Tabs ändern ihn nicht. Ein Klick auf den Countdown verlängert auf die volle Zeit. In den letzten 2 Minuten wird er orange.
+- **?**: zeigt, wann Objekte und Dateien eingelesen wurden, was sofort sichtbar ist (Objekte, Werte) und was erst nach **Neu einlesen** (Dateien).
+- **Verwerfen**: gibt den Speicher sofort frei. Ohne Klick werden die Daten die eingestellte Zeit nach dem Einlesen verworfen; der Tab zeigt dann wieder **Daten aus System auslesen**.
 - Ein Link mit `?id=<Objekt-ID>` auf den Tab startet die Suche direkt.
 
 ## Ergebnis lesen
@@ -151,7 +157,7 @@ Die Vorschau zeigt den ganzen Quelltext mit Zeilennummern. Zeilen mit der ID sin
 | VIS / VIS-2             | Projektdateien                                                                                                                                       |
 | Adapter-Einstellungen   | `native` aller Instanzen (telegram, alexa, …)                                                                                                        |
 | Sonstige Objekte        | alle übrigen Objekte mit `common` und `native` (Diagramme, Vorlagen, …)                                                                              |
-| Dateien                 | Textdateien im Dateispeicher aller Adapter                                                                                                           |
+| Dateien                 | Textdateien im Dateispeicher aller Adapter (ohne ihre Oberfläche in `<adapter>.admin`)                                                               |
 
 Eine ID wird nur als Ganzes gefunden: `x.0.a.1` wird nicht in `x.0.a.10` gefunden.
 
@@ -172,27 +178,35 @@ Nicht gefunden werden:
 - IDs, die erst zur Laufzeit entstehen und keinen Teil des Pfads enthalten
 - Lovelace-Entities, die Lovelace nur automatisch ableitet (ohne Lovelace-Einstellungen am Objekt)
 - Daten außerhalb von ioBroker, z. B. Node-RED-Flows auf der Platte oder Grafana
-- Dateien, die größer als die eingestellte Grenze sind
+- Dateien, die größer als die eingestellte Grenze sind, Dateien und Ordner, die sich nicht lesen lassen, Ordner, die tiefer als 6 Ebenen verschachtelt sind, und alle Dateien nach Erreichen der Grenze für alle Dateien zusammen
+- Objekte vom Typ State, Channel, Device und Folder werden nicht als Fundort durchsucht – sie nennen fast nur sich selbst (Aliase und die Einstellungen am gesuchten Objekt schon)
+
+Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“). **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
 
 ## Einstellungen
 
-> **Tipp:** Object Radar hält alle Objekte im Speicher und liest die Dateien regelmäßig ein. Starte die Instanz nur, wenn du sie brauchst – etwa vor dem Aufräumen oder bei einer Fehlersuche – und stoppe sie danach wieder. Das spart Arbeitsspeicher und CPU. Nach dem Start liest der Adapter alles neu ein, das dauert je nach System einige Sekunden.
+> **Tipp:** Object Radar liest Objekte und Dateien erst ein, wenn du im Tab **Daten aus System auslesen** klickst, und verwirft sie die eingestellte Zeit nach dem Einlesen wieder (ein Klick auf den Countdown verlängert). Die Instanz kann einfach weiterlaufen – stoppen, um Speicher zu sparen, ist nicht mehr nötig. Das Einlesen dauert je nach System einige Sekunden.
 
-| Einstellung                          | Standard | Bedeutung                                      |
-| ------------------------------------ | -------- | ---------------------------------------------- |
-| Dateien der Adapter durchsuchen      | an       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
-| Dateien neu lesen alle … Minuten     | 60       | 0 = nur beim Start und von Hand                |
-| Dateien überspringen größer als … KB | 5120     | sehr große Dateien auslassen                   |
+| Einstellung                                          | Standard | Bedeutung                                      |
+| ---------------------------------------------------- | -------- | ---------------------------------------------- |
+| Dateien der Adapter durchsuchen                      | an       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
+| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30       | 0 = behalten, bis die Instanz stoppt           |
+| Dateien überspringen größer als … KB                 | 5120     | sehr große Dateien auslassen                   |
+| Einlesen der Dateien bei … MB beenden                | 200      | Grenze für alle Dateien zusammen, 0 = keine    |
 
 ## Häufige Fragen
 
 **Ändert Object Radar etwas?** Nein. Der Adapter liest nur.
 
-**Wer darf den Adapter fragen?** Nur der Admin. Andere Absender bekommen eine Absage.
+**Wer darf den Tab nutzen?** Nur Administratoren, also `admin` und die Mitglieder der Gruppe **Administratoren** (`system.group.administrator`). Der Adapter liest alle Objekte, Skripte und Dateien mit den Rechten des Systems – ein Nutzer mit weniger Rechten würde über den Tab sonst mehr sehen, als der Admin ihm zeigt. Andere Nutzer sehen im Tab einen Hinweis, und im Log steht einmal eine Warnung. Anfragen nimmt der Adapter außerdem nur vom Admin an, nicht von Skripten oder anderen Adaptern.
 
-**Ein Skript wurde geändert, die Suche zeigt noch den alten Stand?** Änderungen an Objekten kommen automatisch. Dateien werden erst im eingestellten Abstand gelesen – oder sofort mit **Neu einlesen**.
+**Der Tab meldet, er könne nicht prüfen, wer angemeldet ist?** Admin oder js-controller sind zu alt und geben den angemeldeten Nutzer nicht weiter. Admin auf 8.1.0 oder neuer und js-controller auf 7.2.5 oder neuer aktualisieren.
 
-**Wie viel Speicher braucht der Adapter?** Er hält alle durchsuchbaren Objekte und die Textdateien im Speicher. Bei sehr großen Installationen hilft eine kleinere Dateigrenze oder das Abschalten der Dateisuche.
+**Zeigt Object Radar Passwörter an?** Nein. Passwörter, Tokens und Schlüssel werden durch `***` ersetzt: in den Einstellungen der Adapter (erkannt am Namen der Einstellung, z. B. `password`, `apiKey`, `accessTokenValue`, und an den Einstellungen, die ein Adapter selbst als geschützt markiert), in URLs (`mqtt://user:***@host`) und in den Zeilen, die aus Skripten und Dateien gezeigt werden (`password = "***"`, `Bearer ***`). Die Erkennung arbeitet mit Namen und Mustern – ein Geheimnis in einer Einstellung mit ganz anderem Namen kann sie übersehen. Die **Vorschau** zeigt Skripte und Dateien vollständig, sie lädt sie aber über den Admin mit deinen eigenen Rechten.
+
+**Ein Skript wurde geändert, die Suche zeigt noch den alten Stand?** Änderungen an Objekten kommen automatisch. Dateien werden nur mit **Daten aus System auslesen** oder **Neu einlesen** gelesen.
+
+**Wie viel Speicher braucht der Adapter?** Nur solange eingelesen ist: Dann hält er alle durchsuchbaren Objekte und die Textdateien im Speicher, bis **Verwerfen** oder die eingestellte Zeit nach dem Einlesen. Bei sehr großen Installationen hilft eine kleinere Dateigrenze oder das Abschalten der Dateisuche.
 
 ## Haftungs- und Gewährleistungsausschluss
 

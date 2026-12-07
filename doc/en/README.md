@@ -24,9 +24,11 @@
 
 ## Install and start
 
+**Requirements:** js-controller 7.2.5 and admin 8.1.0 or newer. Only administrators can use the tab (see [FAQ](#faq)).
+
 1. Install the adapter and add an instance.
 2. Open **Object Radar** in the menu of the admin.
-3. On start the adapter reads all objects and the text files of the adapters. The log then shows e.g. `Objekte gelesen: 12345 Objekte, 678 durchsuchbar` and `Ready`.
+3. Click **Read data from the system** in the middle of the tab: the adapter reads all objects and the text files of the adapters. The log then shows e.g. `Objects read: 12345 objects, 678 searchable`. On start the adapter reads nothing and only needs a little memory.
 
 ### Ways to install
 
@@ -47,12 +49,12 @@ As soon as the adapter is in the repository, `iobroker add objectradar` is enoug
 
 ## The tab
 
-| Area   | Content                                                              |
-| ------ | -------------------------------------------------------------------- |
-| Left   | object tree with "show from", filter, value search and favorites     |
-| Top    | field for the object ID, "Search", "Possible hits too", "Read again" |
-| Middle | result: card of the object, chips per kind, hits grouped by kind     |
-| Bottom | numbers of objects and files, time of the last reading               |
+| Area   | Content                                                                      |
+| ------ | ---------------------------------------------------------------------------- |
+| Left   | object tree with "show from", filter, value search and favorites             |
+| Top    | field for the object ID, "Search", "Possible hits too", "Read again", "Drop" |
+| Middle | result: card of the object, chips per kind, hits grouped by kind             |
+| Bottom | numbers of objects and files, time of the last reading                       |
 
 The tab uses the language set in the ioBroker system settings (all ioBroker languages).
 
@@ -101,7 +103,11 @@ The context menu (right click in the tree) offers: search where it is used, expa
 - Type an ID (with suggestions) and press **Search** or Enter – or click in the tree.
 - **✕** in the search field clears field and result, removes the selection in the tree and puts the cursor back into the search field.
 - **Possible hits too**: also looks for built IDs, wildcards and patterns (see below).
-- **Read again**: reads objects and files again. Changes of objects come in automatically; files are read in the set interval.
+- **Read data from the system** (before the first search): reads objects and files into the memory of the adapter. The tab shows the progress – objects, then the files adapter by adapter – and the time so far. **Cancel** stops the reading at the next file and drops what was read (emergency stop, e.g. on a very large system).
+- **Read again**: reads objects and files again. Changes of objects come in automatically; files only with this button.
+- **⏱ countdown**: time until the data is dropped. It starts with reading (also with **Read again**); searching, the tree and coming back to the tab do not change it. A click on the countdown extends it to the full time. It turns orange in the last 2 minutes.
+- **?**: shows when objects and files were read, what is visible at once (objects, values) and what only after **Read again** (files).
+- **Drop**: frees the memory at once. Without it the data is dropped the set time after reading; the tab then shows **Read data from the system** again.
 - A link to the tab with `?id=<object ID>` starts the search at once.
 
 ## Reading the result
@@ -151,7 +157,7 @@ The preview shows the whole source with line numbers. Lines with the ID are high
 | VIS / VIS-2            | project files                                                                                                                                     |
 | Adapter settings       | `native` of all instances (telegram, alexa, …)                                                                                                    |
 | Other objects          | every other object with its `common` and `native` (charts, presets, …)                                                                            |
-| Files                  | text files in the file storage of all adapters                                                                                                    |
+| Files                  | text files in the file storage of all adapters (not their UI in `<adapter>.admin`)                                                                |
 
 An ID is only found as a whole: `x.0.a.1` is not found in `x.0.a.10`.
 
@@ -172,27 +178,35 @@ Not found are:
 - IDs that are only built at runtime without any part of the path
 - Lovelace entities that Lovelace only creates automatically (without Lovelace settings at the object)
 - data outside ioBroker, e.g. Node-RED flows on disk or Grafana
-- files larger than the set limit
+- files larger than the set limit, files and folders that cannot be read, folders nested deeper than 6 levels, and all files after the limit for all files together is reached
+- objects of type state, channel, device and folder are not searched as places – they almost only name themselves (aliases and the settings at the searched object are)
+
+What was skipped while reading is shown by the tab next to the result and in the status line ("Not everything was searched: …"). **So no hit does not mean for sure that an object is unused** – before deleting, also turn on **Possible hits too**.
 
 ## Settings
 
-> **Tip:** Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it – for example before cleaning up or while looking for an error – and stop it afterwards. This saves memory and CPU. After the start the adapter reads everything again, which takes a few seconds depending on the system.
+> **Tip:** Object Radar only reads objects and files when you click **Read data from the system** in the tab, and drops them again the set time after reading (a click on the countdown extends it). The instance can simply keep running – there is no need to stop it to save memory. Reading takes a few seconds depending on the system.
 
-| Setting                              | Default | Meaning                                   |
-| ------------------------------------ | ------- | ----------------------------------------- |
-| Search the files of the adapters     | on      | also search text files (VIS, Lovelace, …) |
-| Read the files again every … minutes | 60      | 0 = only on start and by hand             |
-| Skip files larger than … KB          | 5120    | leave out very large files                |
+| Setting                                    | Default | Meaning                                   |
+| ------------------------------------------ | ------- | ----------------------------------------- |
+| Search the files of the adapters           | on      | also search text files (VIS, Lovelace, …) |
+| Drop the read data … minutes after reading | 30      | 0 = keep until the instance stops         |
+| Skip files larger than … KB                | 5120    | leave out very large files                |
+| Stop reading files at … MB                 | 200     | limit for all files together, 0 = none    |
 
 ## FAQ
 
 **Does Object Radar change anything?** No. The adapter only reads.
 
-**Who may ask the adapter?** Only the admin. Other senders are refused.
+**Who may use the tab?** Only administrators: `admin` and the members of the group **Administrators** (`system.group.administrator`). The adapter reads all objects, scripts and files with the rights of the system – otherwise a user with fewer rights would see more through the tab than the admin shows them. Other users see a notice in the tab, and the log shows a warning once. The adapter also only takes requests from the admin, not from scripts or other adapters.
 
-**A script was changed but the search shows the old state?** Changes of objects come in automatically. Files are only read in the set interval – or at once with **Read again**.
+**The tab says it cannot check who is logged in?** Admin or js-controller are too old and do not pass on the logged-in user. Update admin to 8.1.0 or newer and js-controller to 7.2.5 or newer.
 
-**How much memory does it need?** It keeps all searchable objects and the text files in memory. For very large systems a smaller file limit or switching off the file search helps.
+**Does Object Radar show passwords?** No. Passwords, tokens and keys are replaced by `***`: in the settings of adapters (recognized by the name of the setting, e.g. `password`, `apiKey`, `accessTokenValue`, and by the settings an adapter marks as protected itself), in URLs (`mqtt://user:***@host`) and in the lines shown from scripts and files (`password = "***"`, `Bearer ***`). Recognition works by names and patterns – a secret in a setting with a completely different name can be missed. The **preview** shows scripts and files in full, but loads them through the admin with your own rights.
+
+**A script was changed but the search shows the old state?** Changes of objects come in automatically. Files are only read with **Read data from the system** or **Read again**.
+
+**How much memory does it need?** Only while the data is read: then it keeps all searchable objects and the text files in memory, until **Drop** or the set time after reading. For very large systems a smaller file limit or switching off the file search helps.
 
 ## Disclaimer and license
 
