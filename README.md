@@ -83,6 +83,10 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.1 (2026-12-07)
+
+- (smolo-de) No changes for users: JSON schemas for VS Code, Dependabot updates at a random time (suggestions of the repository checker)
+
 ### 0.3.0 (2026-12-07)
 
 - (smolo-de) **Requires admin 8.1.0 and js-controller 7.2.5 or newer** (both in the stable repository) – needed to check the user logged in to the admin
