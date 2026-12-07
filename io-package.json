@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "news": {
+            "0.3.1": {
+                "en": "No changes for users: JSON schemas for VS Code, Dependabot at a random time (repository checker suggestions)",
+                "de": "Keine Änderungen für Nutzer: JSON-Schemas für VS Code, Dependabot zu einer zufälligen Zeit (Vorschläge des Repository-Checkers)",
+                "ru": "Без изменений для пользователей: JSON-схемы для VS Code, Dependabot в случайное время (рекомендации проверки репозитория)",
+                "pt": "Sem alterações para os usuários: esquemas JSON para o VS Code, Dependabot em horário aleatório (sugestões do verificador de repositório)",
+                "nl": "Geen wijzigingen voor gebruikers: JSON-schema’s voor VS Code, Dependabot op een willekeurig tijdstip (suggesties van de repository-checker)",
+                "fr": "Aucun changement pour les utilisateurs : schémas JSON pour VS Code, Dependabot à une heure aléatoire (suggestions du vérificateur de dépôt)",
+                "it": "Nessuna modifica per gli utenti: schemi JSON per VS Code, Dependabot a un orario casuale (suggerimenti del controllo del repository)",
+                "es": "Sin cambios para los usuarios: esquemas JSON para VS Code, Dependabot a una hora aleatoria (sugerencias del verificador de repositorio)",
+                "pl": "Brak zmian dla użytkowników: schematy JSON dla VS Code, Dependabot o losowej porze (sugestie narzędzia sprawdzającego repozytorium)",
+                "uk": "Без змін для користувачів: JSON-схеми для VS Code, Dependabot у випадковий час (рекомендації перевірки репозиторію)",
+                "zh-cn": "对用户无变化：为 VS Code 添加 JSON 架构，Dependabot 在随机时间运行（仓库检查器的建议）"
+            },
             "0.3.0": {
                 "en": "Reads objects and files only on demand and drops them after a set time; only administrators may use the tab (requires admin 8.1.0 and js-controller 7.2.5); secrets masked in scripts, files and URLs; limits and notices for what could not be read; objects read in blocks",
                 "de": "Liest Objekte und Dateien nur auf Anforderung und verwirft sie nach einstellbarer Zeit; nur Administratoren dürfen den Tab nutzen (benötigt Admin 8.1.0 und js-controller 7.2.5); Geheimnisse in Skripten, Dateien und URLs maskiert; Grenzen und Hinweise auf nicht Gelesenes; Objekte in Blöcken gelesen",
