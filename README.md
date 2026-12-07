@@ -85,7 +85,7 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 
 ### 0.3.1 (2026-12-07)
 
-- (smolo-de) No changes for users: JSON schemas for VS Code, Dependabot updates at a random time (suggestions of the repository checker)
+- (smolo-de) No changes for users: JSON schemas for VS Code, Dependabot updates at a random time (suggestions of the repository checker); automatic merge of Dependabot updates works again
 
 ### 0.3.0 (2026-12-07)
 

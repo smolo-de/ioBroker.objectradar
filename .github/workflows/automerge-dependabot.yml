@@ -1,8 +1,10 @@
 # Merges dependabot pull requests by the rules in .github/auto-merge.yml once all checks pass
 name: Automerge Dependabot
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target in public repositories
+# by default since 2026-12-02. For Dependabot pull requests the token gets the permissions below.
 on:
-    pull_request_target:
+    pull_request:
 
 permissions:
     contents: write
@@ -14,6 +16,8 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
             - uses: iobroker-bot-orga/action-automerge-dependabot@v1
               with:
                   github-token: ${{ secrets.GITHUB_TOKEN }}
