@@ -3,7 +3,7 @@
  * is only found as a whole ID - `x.1` is not found in `x.10` or `ax.1`.
  */
 
-import { redactObject } from './redact';
+import { redactObject, redactText } from './redact';
 
 /** Kind of a place that can contain IDs */
 export type PlaceKind =
@@ -105,28 +105,38 @@ export function dynamicPositions(text: string, parent: string): number[] {
     return [...new Set(list)].sort((a, b) => a - b);
 }
 
+/** Marks the found position while the line is masked - a character no text contains */
+const MARK = '';
+
 /**
- * The line around a position, shortened
+ * The line around a position, secrets masked, shortened
  *
  * @param text - text
  * @param pos - position
+ * @param keep - the searched ID or parent path (stays visible)
  */
-function snippet(text: string, pos: number): { line: number; text: string } {
+export function snippet(text: string, pos: number, keep: string): { line: number; text: string } {
     const start = text.lastIndexOf('\n', pos) + 1;
     let end = text.indexOf('\n', pos);
     end = end === -1 ? text.length : end;
-    let from = start;
-    let to = end;
+    // the whole line first: a secret cut in half would no longer be recognized
+    const marked = redactText(`${text.slice(start, pos)}${MARK}${text.slice(pos, end)}`, keep);
+    let at = marked.indexOf(MARK);
+    // the mark was inside a masked value: the place of the use is about where it was
+    const full = at === -1 ? marked : marked.slice(0, at) + marked.slice(at + 1);
+    at = at === -1 ? Math.min(pos - start, full.length) : at;
+    let from = 0;
+    let to = full.length;
     if (to - from > SNIPPET_LEN) {
-        from = Math.max(start, pos - SNIPPET_LEN / 2);
-        to = Math.min(end, from + SNIPPET_LEN);
+        from = Math.max(0, at - SNIPPET_LEN / 2);
+        to = Math.min(full.length, from + SNIPPET_LEN);
     }
     let line = 1;
     for (let i = text.indexOf('\n'); i !== -1 && i < pos; i = text.indexOf('\n', i + 1)) {
         line++;
     }
-    const cut = text.slice(from, to).trim();
-    return { line, text: `${from > start ? '…' : ''}${cut}${to < end ? '…' : ''}` };
+    const cut = full.slice(from, to).trim();
+    return { line, text: `${from > 0 ? '…' : ''}${cut}${to < full.length ? '…' : ''}` };
 }
 
 /**
@@ -166,7 +176,7 @@ export function findUses(id: string, places: Iterable<Place>, options: { possibl
                     location: place.location,
                     name: place.name,
                     count: pos.length,
-                    snippets: pos.slice(0, MAX_SNIPPETS).map(p => snippet(place.text, p)),
+                    snippets: pos.slice(0, MAX_SNIPPETS).map(p => snippet(place.text, p, id)),
                 });
                 continue;
             }
@@ -182,7 +192,7 @@ export function findUses(id: string, places: Iterable<Place>, options: { possibl
                     location: place.location,
                     name: place.name,
                     count: pos.length,
-                    snippets: pos.slice(0, MAX_SNIPPETS).map(p => snippet(place.text, p)),
+                    snippets: pos.slice(0, MAX_SNIPPETS).map(p => snippet(place.text, p, parent)),
                     possible: parent,
                 });
                 break;
