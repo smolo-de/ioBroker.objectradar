@@ -785,7 +785,14 @@ ${value}`;
         if (node.type !== 'state') {
             item('fav', favorites.includes(node.id) ? '★' : '☆', t('favorite'), () => toggleFavorite(node.id));
         }
-        item('copy', '⧉', t('copyId'), () => void navigator.clipboard?.writeText(node.id));
+        item(
+            'copy',
+            '⧉',
+            t('copyId'),
+            () =>
+                // the browser may refuse the clipboard - nothing to do then
+                void navigator.clipboard?.writeText(node.id).catch(() => undefined),
+        );
         return items;
     };
 

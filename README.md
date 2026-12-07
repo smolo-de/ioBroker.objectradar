@@ -56,7 +56,8 @@ The adapter reads nothing on start. Click **Read data from the system** in the m
 
 - **Search the files of the adapters** – on by default
 - **Drop the read data … minutes after reading** – 30 by default, 0: keep until the instance stops
-- **Skip files larger than … KB**
+- **Skip files larger than … KB** – 5120 by default
+- **Stop reading files at … MB for all files together** – 200 by default, 0: no limit
 
 ## Disclaimer
 
@@ -85,21 +86,11 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 ### 0.3.0 (2026-12-07)
 
 - (smolo-de) **Requires admin 8.1.0 and js-controller 7.2.5 or newer** (both in the stable repository) – needed to check the user logged in to the admin
-- (smolo-de) Objects and files are only read when you click "Read data from the system" in the tab (with progress and "Cancel"), and dropped again a set time after reading (setting, 30 min, a click on the countdown extends it) or with "Drop" – no need to stop the instance any more to save memory
-- (smolo-de) A countdown in the bar shows when the data is dropped; a click extends it. "?" explains what the current state shows (live: objects and values; only after "Read again": files)
-- (smolo-de) The UI files of the adapters (`<adapter>.admin`) are no longer read – much less memory; after dropping, the memory is freed at once
-- (smolo-de) Coming back to the tab shows tree, result and bar at once (kept for the browser tab) and refreshes them quietly; all open levels of the tree come with one request; the buttons of the bar always stay in place
-- (smolo-de) The setting "Read the files again every … minutes" is replaced by "Drop the read data … minutes after reading"
-- (smolo-de) Security: only administrators may use the tab – the adapter checks the user logged in to the admin (it reads all objects, scripts and files as the system)
-- (smolo-de) New setting: reading the files stops at a limit for all files together (200 MB, 0 = no limit); reading again frees the old files first instead of holding old and new at once
-- (smolo-de) Nothing is skipped silently: files too large (also when the folder does not tell the size), not readable or nested too deeply are counted and shown next to the result and in the status line; "No use found" says that this does not mean unused for sure; a search while reading again says that files are still missing
-- (smolo-de) Objects are read in blocks (one per adapter) instead of all at once – much lower memory peak on large systems; "Cancel" also works while the objects are read, and a search while reading again still uses the previous objects
-- (smolo-de) The objects of the hits are read at the same time (8 at once) instead of one after the other – faster results with many hits
-- (smolo-de) Fixed: after an update the tab could stay empty because a cached page asked for a file that no longer existed – the files of the tab now have fixed names and are loaded with the version
-- (smolo-de) Compact mode: no forced garbage collection after dropping (it would pause all adapters of the group)
-- (smolo-de) The tab no longer waits forever: 20 s for the connection to the admin, 60 s for an answer, with a clear message
-- (smolo-de) Only the own commands of the adapter are taken (not `toString` & co.)
-- (smolo-de) Security: passwords, tokens and keys are also masked in the lines shown from scripts and files, in URLs (`mqtt://user:***@host`) and in settings with numbered or compound names (`password1`, `accessTokenValue`)
+- (smolo-de) Objects and files are only read on demand ("Read data from the system" in the tab, with progress and "Cancel") and dropped again a set time after reading (30 min, a click on the countdown extends it; replaces the setting "Read the files again every … minutes") or with "Drop"
+- (smolo-de) Less memory: objects read in blocks, UI files of the adapters no longer read, a limit for all files together (200 MB); no forced garbage collection in compact mode
+- (smolo-de) Security: only administrators may use the tab; passwords, tokens and keys are also masked in shown lines, URLs and compound setting names; only the own commands of the adapter are taken
+- (smolo-de) Nothing is skipped silently: files too large, unreadable or nested too deeply are shown next to the result; the tab no longer waits forever (20 s connection, 60 s answer)
+- (smolo-de) Fixed: after an update the tab could stay empty because of a cached page (the files of the tab now have fixed names)
 
 ### 0.2.5 (2026-12-03)
 

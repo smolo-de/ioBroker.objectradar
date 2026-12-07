@@ -58,7 +58,7 @@
     "setEntity": "Entidade {entity}",
     "setChangesOnly": "apenas alterações",
     "setAllValues": "todos os valores",
-    "setDebounce": "debounce {n} s",
+    "setDebounce": "filtro de repique {n} s",
     "setMinDelta": "alteração mín. {n}",
     "setRetention": "manter {time}",
     "setAliasId": "ID do alias {id}",

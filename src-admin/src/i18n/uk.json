@@ -58,7 +58,7 @@
     "setEntity": "Сутність {entity}",
     "setChangesOnly": "лише зміни",
     "setAllValues": "усі значення",
-    "setDebounce": "антидребезг {n} с",
+    "setDebounce": "антибрязкіт {n} с",
     "setMinDelta": "мін. зміна {n}",
     "setRetention": "зберігати {time}",
     "setAliasId": "ID аліасу {id}",

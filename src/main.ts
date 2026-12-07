@@ -97,6 +97,11 @@ function valueMatches(state: ioBroker.State | null | undefined, q: ValueQuery): 
  * Runs the garbage collection of V8 at once. Node only offers it with --expose-gc; the flag can be set
  * at runtime, and a new context then has gc (a start parameter does not go with compact mode).
  *
+ * Why: after dropping, the read data (often hundreds of MB) would otherwise stay in the heap until V8
+ * collects on its own, sometimes many minutes later. Only the built-in gc of V8 runs - no outside code.
+ * Node calls changing flags after the start undefined behaviour: if it fails, the error is caught and
+ * the memory is simply freed by the next normal collection. Never used in compact mode (shared process).
+ *
  * @returns false if it is not possible
  */
 function collectGarbage(): boolean {

@@ -98,15 +98,15 @@
         "desc": {
             "en": "Finds where an object is used: scripts, aliases, rooms, scenes, VIS, Lovelace, history and adapter settings, files",
             "de": "Findet, wo ein Objekt verwendet wird: Skripte, Aliase, Räume, Szenen, VIS, Lovelace, History- und Adapter-Einstellungen, Dateien",
-            "ru": "Находит, где используется объект: скрипты, VIS, Lovelace, настройки адаптеров, псевдонимы, комнаты и файлы",
-            "pt": "Encontra onde um objeto é usado: scripts, VIS, Lovelace, configurações de adaptadores, aliases, salas e arquivos",
-            "nl": "Vindt waar een object wordt gebruikt: scripts, VIS, Lovelace, adapterinstellingen, aliassen, kamers en bestanden",
-            "fr": "Trouve où un objet est utilisé : scripts, VIS, Lovelace, paramètres des adaptateurs, alias, pièces et fichiers",
-            "it": "Trova dove viene usato un oggetto: script, VIS, Lovelace, impostazioni degli adattatori, alias, stanze e file",
-            "es": "Encuentra dónde se usa un objeto: scripts, VIS, Lovelace, ajustes de adaptadores, alias, habitaciones y archivos",
-            "pl": "Znajduje, gdzie używany jest obiekt: skrypty, VIS, Lovelace, ustawienia adapterów, aliasy, pokoje i pliki",
-            "uk": "Знаходить, де використовується об'єкт: скрипти, VIS, Lovelace, налаштування адаптерів, псевдоніми, кімнати та файли",
-            "zh-cn": "查找对象的使用位置：脚本、VIS、Lovelace、适配器设置、别名、房间和文件"
+            "ru": "Находит, где используется объект: скрипты, псевдонимы, комнаты, сцены, VIS, Lovelace, настройки History и адаптеров, файлы",
+            "pt": "Encontra onde um objeto é usado: scripts, aliases, salas, cenas, VIS, Lovelace, configurações de histórico e de adaptadores, arquivos",
+            "nl": "Vindt waar een object wordt gebruikt: scripts, aliassen, kamers, scènes, VIS, Lovelace, history- en adapterinstellingen, bestanden",
+            "fr": "Trouve où un objet est utilisé : scripts, alias, pièces, scènes, VIS, Lovelace, paramètres d’historique et des adaptateurs, fichiers",
+            "it": "Trova dove viene usato un oggetto: script, alias, stanze, scene, VIS, Lovelace, impostazioni di history e degli adattatori, file",
+            "es": "Encuentra dónde se usa un objeto: scripts, alias, habitaciones, escenas, VIS, Lovelace, ajustes de historial y de adaptadores, archivos",
+            "pl": "Znajduje, gdzie używany jest obiekt: skrypty, aliasy, pokoje, sceny, VIS, Lovelace, ustawienia historii i adapterów, pliki",
+            "uk": "Знаходить, де використовується об'єкт: скрипти, псевдоніми, кімнати, сцени, VIS, Lovelace, налаштування History та адаптерів, файли",
+            "zh-cn": "查找对象的使用位置：脚本、别名、房间、场景、VIS、Lovelace、历史记录和适配器设置、文件"
         },
         "authors": [
             "smolo-de <smolo-dev@mail.de>"

@@ -58,7 +58,7 @@
     "setEntity": "Entiteit {entity}",
     "setChangesOnly": "alleen wijzigingen",
     "setAllValues": "alle waarden",
-    "setDebounce": "debounce {n} s",
+    "setDebounce": "ontdendering {n} s",
     "setMinDelta": "min. wijziging {n}",
     "setRetention": "bewaren {time}",
     "setAliasId": "alias-ID {id}",
