@@ -1,6 +1,7 @@
 {
-    "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.": "提示：Object Radar 会将所有对象保存在内存中并定期读取文件。仅在需要时启动实例，用完后停止——这样可以节省内存和 CPU。",
+    "Object Radar reads objects and files only when you start reading in its tab, and drops them again the time below after reading (a click on the countdown in the tab extends it). The instance can keep running.": "Object Radar 仅在您于其标签页中开始读取时才读取对象和文件，并在读取后经过下方设置的时间将其释放（点击标签页中的倒计时可延长）。实例可以一直运行。",
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "同时搜索适配器的文件（VIS 项目、Lovelace、模板……）",
-    "Read the files again every … minutes (0 = only on start and by hand)": "每隔……分钟重新读取文件（0 = 仅在启动时和手动）",
-    "Skip files larger than … KB": "跳过大于……KB 的文件"
+    "Drop the read data … minutes after reading (0 = keep until the instance stops)": "读取后 … 分钟释放已读取的数据（0 = 保留直到实例停止）",
+    "Skip files larger than … KB": "跳过大于……KB 的文件",
+    "Stop reading files at … MB for all files together (0 = no limit)": "所有文件合计达到 … MB 时停止读取文件（0 = 无限制）"
 }

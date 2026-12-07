@@ -4,7 +4,7 @@
     "items": {
         "hintUsage": {
             "type": "staticText",
-            "text": "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.",
+            "text": "Object Radar reads objects and files only when you start reading in its tab, and drops them again the time below after reading (a click on the countdown in the tab extends it). The instance can keep running.",
             "newLine": true,
             "xs": 12,
             "sm": 12,
@@ -26,9 +26,9 @@
             "lg": 12,
             "xl": 12
         },
-        "fileRescanMinutes": {
+        "keepMinutes": {
             "type": "number",
-            "label": "Read the files again every … minutes (0 = only on start and by hand)",
+            "label": "Drop the read data … minutes after reading (0 = keep until the instance stops)",
             "min": 0,
             "newLine": true,
             "xs": 12,
@@ -41,6 +41,17 @@
             "type": "number",
             "label": "Skip files larger than … KB",
             "min": 1,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
+        "maxTotalMb": {
+            "type": "number",
+            "label": "Stop reading files at … MB for all files together (0 = no limit)",
+            "min": 0,
             "newLine": true,
             "xs": 12,
             "sm": 12,
