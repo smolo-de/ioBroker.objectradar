@@ -2,9 +2,10 @@ version: 2
 updates:
     - package-ecosystem: npm
       directory: '/'
+      # once a month at a random time - spreads the load on GitHub (repochecker S8906)
       schedule:
-          interval: monthly
-          time: '00:05'
+          interval: cron
+          cronjob: '2 3 22 * *'
           timezone: Europe/Berlin
       # wait a week before a new version is taken - less risk from hijacked packages
       cooldown:
@@ -25,8 +26,8 @@ updates:
     - package-ecosystem: github-actions
       directory: '/'
       schedule:
-          interval: monthly
-          time: '00:05'
+          interval: cron
+          cronjob: '7 1 23 * *'
           timezone: Europe/Berlin
       cooldown:
           default-days: 7
