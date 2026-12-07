@@ -36,6 +36,43 @@ export function writeStored(key: string, value: unknown): void {
     }
 }
 
+/** Largest value kept for the session (characters of JSON) - the storage of the browser is small */
+const MAX_SESSION_CHARS = 3_000_000;
+
+/**
+ * Reads a value of this browser tab: content shown at once when coming back to the tab, until the
+ * adapter has answered
+ *
+ * @param key - key without prefix
+ */
+export function readSession<T>(key: string): T | undefined {
+    try {
+        const v = sessionStorage.getItem(PREFIX + key);
+        return v === null ? undefined : (JSON.parse(v) as T);
+    } catch {
+        return undefined;
+    }
+}
+
+/**
+ * Keeps a value for this browser tab (too large: removed)
+ *
+ * @param key - key without prefix
+ * @param value - value (JSON), undefined removes it
+ */
+export function writeSession(key: string, value: unknown): void {
+    try {
+        const text = value === undefined ? undefined : JSON.stringify(value);
+        if (text === undefined || text.length > MAX_SESSION_CHARS) {
+            sessionStorage.removeItem(PREFIX + key);
+        } else {
+            sessionStorage.setItem(PREFIX + key, text);
+        }
+    } catch {
+        // no storage or full
+    }
+}
+
 /**
  * useState that is kept in the browser
  *

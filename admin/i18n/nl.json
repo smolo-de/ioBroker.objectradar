@@ -1,6 +1,7 @@
 {
-    "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.": "Tip: Object Radar houdt alle objecten in het geheugen en leest de bestanden regelmatig. Start de instantie alleen wanneer je hem nodig hebt en stop hem daarna weer – dat bespaart geheugen en CPU.",
+    "Object Radar reads objects and files only when you start reading in its tab, and drops them again the time below after reading (a click on the countdown in the tab extends it). The instance can keep running.": "Object Radar leest objecten en bestanden pas in wanneer je het inlezen in het tabblad start, en verwijdert ze de hieronder ingestelde tijd na het inlezen weer (een klik op het aftellen in het tabblad verlengt). De instantie kan gewoon blijven draaien.",
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "Ook de bestanden van de adapters doorzoeken (VIS-projecten, Lovelace, sjablonen …)",
-    "Read the files again every … minutes (0 = only on start and by hand)": "Bestanden elke … minuten opnieuw inlezen (0 = alleen bij start en handmatig)",
-    "Skip files larger than … KB": "Bestanden groter dan … KB overslaan"
+    "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Ingelezen gegevens … minuten na het inlezen verwijderen (0 = bewaren tot de instantie stopt)",
+    "Skip files larger than … KB": "Bestanden groter dan … KB overslaan",
+    "Stop reading files at … MB for all files together (0 = no limit)": "Stoppen met het lezen van bestanden bij … MB voor alle bestanden samen (0 = geen limiet)"
 }

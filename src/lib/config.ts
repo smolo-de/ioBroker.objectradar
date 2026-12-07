@@ -3,23 +3,26 @@
  * enough (the native part can be changed by hand or by a script).
  */
 
-/** Largest delay setInterval accepts: 2^31-1 ms, in whole minutes */
-export const MAX_RESCAN_MINUTES = Math.floor(2_147_483_647 / 60_000);
+/** Largest delay setTimeout accepts: 2^31-1 ms, in whole minutes */
+export const MAX_KEEP_MINUTES = Math.floor(2_147_483_647 / 60_000);
 
 /** Largest file that is read, in KB (100 MB) */
 export const MAX_FILE_KB = 100 * 1024;
 
+/** Largest limit for all files together, in MB (4 GB) */
+export const MAX_TOTAL_MB = 4096;
+
 /**
- * Minutes between two readings of the files: 0 = only on start and by hand
+ * Minutes after reading after which the read data is dropped: 0 = keep until the instance stops
  *
- * @param value - fileRescanMinutes of the settings
+ * @param value - keepMinutes of the settings
  */
-export function rescanMinutes(value: unknown): number {
-    const n = Number(value ?? 60);
+export function keepMinutes(value: unknown): number {
+    const n = Number(value ?? 30);
     if (!Number.isFinite(n) || n < 0) {
-        return 60;
+        return 30;
     }
-    return Math.min(Math.floor(n), MAX_RESCAN_MINUTES);
+    return Math.min(Math.floor(n), MAX_KEEP_MINUTES);
 }
 
 /**
@@ -33,4 +36,17 @@ export function maxFileKb(value: unknown): number {
         return 5120;
     }
     return Math.min(Math.floor(n), MAX_FILE_KB);
+}
+
+/**
+ * All files read together may hold at most this much, in MB: 0 = no limit
+ *
+ * @param value - maxTotalMb of the settings
+ */
+export function maxTotalMb(value: unknown): number {
+    const n = Number(value ?? 200);
+    if (!Number.isFinite(n) || n < 0) {
+        return 200;
+    }
+    return Math.min(Math.floor(n), MAX_TOTAL_MB);
 }

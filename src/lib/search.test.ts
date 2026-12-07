@@ -1,5 +1,6 @@
 import { expect } from 'chai';
-import { dynamicPositions, findUses, idPositions, kindOfObject, parentPaths, type Place } from './search';
+import { REDACTED } from './redact';
+import { dynamicPositions, findUses, idPositions, kindOfObject, parentPaths, snippet, type Place } from './search';
 
 describe('search', () => {
     it('finds an ID only as a whole ID', () => {
@@ -41,5 +42,44 @@ describe('search', () => {
         expect(kindOfObject('hm-rpc.0.a', 'state')).to.equal(undefined);
         expect(kindOfObject('scene.0.a', 'state')).to.equal('scene');
         expect(kindOfObject('lovelace.0.configuration', 'config')).to.equal('lovelace');
+    });
+
+    it('masks secrets in the shown lines - also when the line is shortened', () => {
+        const id = 'zigbee.0.lamp.state';
+        const line = `request({ url: 'http://user:geheim@host', token: "abc${'x'.repeat(300)}" }); on('${id}', cb);`;
+        const [hit] = findUses(id, [
+            {
+                kind: 'script',
+                location: 'script.js.a',
+                text: `// test
+${line}`,
+            },
+        ]);
+        expect(hit.snippets[0].line).to.equal(2);
+        expect(hit.snippets[0].text).to.contain(id);
+        expect(hit.snippets[0].text).not.to.contain('geheim');
+        expect(hit.snippets[0].text).not.to.contain('abcx');
+        const text = `const apiKey = "${'k'.repeat(200)}"; // ${id}`;
+        expect(snippet(text, text.indexOf(id), id).text).to.contain(`apiKey = "${REDACTED}"`);
+    });
+
+    // point 5 of the review: by design a path is only a possible hit from adapter.instance.device on -
+    // `'zigbee.0.' + x` would be a possible hit for every object of the instance
+    it('possible hits start at the device, not at the instance', () => {
+        const id = 'zigbee.0.lamp.state';
+        const places: Place[] = [
+            { kind: 'script', location: 'script.js.instance', text: "on('zigbee.0.' + name, cb);" },
+            { kind: 'script', location: 'script.js.device', text: "on('zigbee.0.lamp.' + dp, cb);" },
+            { kind: 'script', location: 'script.js.pattern', text: "$('zigbee.0.lamp.*').each(cb);" },
+            { kind: 'script', location: 'script.js.regex', text: 'on({ id: /^zigbee\\.0\\.lamp\\./ }, cb);' },
+        ];
+        const hits = findUses(id, places, { possible: true });
+        expect(hits.map(h => h.location).sort()).to.deep.equal([
+            'script.js.device',
+            'script.js.pattern',
+            'script.js.regex',
+        ]);
+        expect(hits.every(h => h.possible === 'zigbee.0.lamp')).to.equal(true);
+        expect(findUses(id, places)).to.deep.equal([]);
     });
 });

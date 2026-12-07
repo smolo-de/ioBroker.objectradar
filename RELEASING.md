@@ -2,7 +2,7 @@
 
 Every point must be fulfilled before a version tag (`vX.Y.Z`) is pushed. The tag starts the release: tests, npm (trusted publishing) and the GitHub release.
 
-Rules: [ioBroker.repositories – requirements and best practices](https://github.com/ioBroker/ioBroker.repositories#requirements-for-an-adapter-to-get-added-to-the-beta-latest-repository)
+Rules: [GUIDELINES.md](GUIDELINES.md) and [ioBroker.repositories – requirements and best practices](https://github.com/ioBroker/ioBroker.repositories#requirements-for-an-adapter-to-get-added-to-the-beta-latest-repository)
 
 ## 1. Code and tests
 
@@ -40,8 +40,17 @@ Rules: [ioBroker.repositories – requirements and best practices](https://githu
     ```bash
     npx @iobroker/repochecker https://github.com/smolo-de/ioBroker.objectradar --local
     ```
+- [ ] Adapter checker on https://www.iobroker.dev/adapter-check without errors
+- [ ] AI pre-review with the review skill of the ioBroker team (see [GUIDELINES.md](GUIDELINES.md#10-working-with-ai-assistants)): `Review adapter https://github.com/smolo-de/ioBroker.objectradar`, findings fixed or commented, final report kept for the PR
 
-## 6. Release
+## 6. Guidelines
+
+- [ ] Sources of [GUIDELINES.md](GUIDELINES.md) read again (ioBroker docs, repository requirements, AI developer guide) – new or changed rules added to `GUIDELINES.md`
+- [ ] Every point of `GUIDELINES.md` checked against the version, deviations fixed or named in the release
+- [ ] Compact mode tested: start → run → stop → restart in compact mode
+- [ ] npm: the `iobroker` organization is an owner of the package (`npm owner ls iobroker.objectradar`)
+
+## 7. Release
 
 - [ ] Commit `Release X.Y.Z`, push `main`, then push the tag `vX.Y.Z`
 - [ ] GitHub release text with the sections **✨ New features**, **🔧 Changes**, **🐛 Bug fixes** (write `none` if empty): `gh release edit vX.Y.Z --notes-file …`

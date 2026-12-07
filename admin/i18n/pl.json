@@ -1,6 +1,7 @@
 {
-    "Tip: Object Radar keeps all objects in memory and reads the files regularly. Start the instance only when you need it and stop it afterwards – this saves memory and CPU.": "Wskazówka: Object Radar trzyma wszystkie obiekty w pamięci i regularnie czyta pliki. Uruchamiaj instancję tylko wtedy, gdy jej potrzebujesz, i zatrzymuj ją potem – oszczędza to pamięć i CPU.",
+    "Object Radar reads objects and files only when you start reading in its tab, and drops them again the time below after reading (a click on the countdown in the tab extends it). The instance can keep running.": "Object Radar wczytuje obiekty i pliki dopiero po uruchomieniu wczytywania w swojej karcie i odrzuca je po ustawionym niżej czasie od wczytania (kliknięcie odliczania w karcie przedłuża). Instancja może dalej działać.",
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "Przeszukuj także pliki adapterów (projekty VIS, Lovelace, szablony …)",
-    "Read the files again every … minutes (0 = only on start and by hand)": "Wczytuj pliki ponownie co … minut (0 = tylko przy starcie i ręcznie)",
-    "Skip files larger than … KB": "Pomijaj pliki większe niż … KB"
+    "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Odrzuć wczytane dane … minut po wczytaniu (0 = zachowaj do zatrzymania instancji)",
+    "Skip files larger than … KB": "Pomijaj pliki większe niż … KB",
+    "Stop reading files at … MB for all files together (0 = no limit)": "Zakończ odczyt plików przy … MB dla wszystkich plików razem (0 = bez limitu)"
 }

@@ -4,22 +4,47 @@
  * other objects and the files of the adapters. Read only - nothing is changed.
  */
 
-import { maxFileKb, rescanMinutes } from './lib/config';
+import { keepMinutes, maxFileKb, maxTotalMb } from './lib/config';
+import { MAX_DEPTH, readFiles, userStorages, type FileGaps } from './lib/files';
+import { mapLimit } from './lib/limit';
+import { countBy, duration, formatCounts, size, storageOf } from './lib/summary';
 import * as utils from '@iobroker/adapter-core';
-import { isAllowedSender } from './lib/access';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
+import { ADMIN_GROUP, isAllowedSender, isCommand, userRefusal } from './lib/access';
 import { findPaths, lovelaceTrail } from './lib/paths';
 import { redactObject, redactSecrets } from './lib/redact';
-import { findUses, kindOfObject, textOfObject, type Hit, type Place, type PlaceKind } from './lib/search';
+import { FIXED_ROOTS, idRanges, MAX_ID, ObjectIndex, readInRanges, type ObjectInfo } from './lib/objects';
+import { findUses, type Hit, type Place } from './lib/search';
 
 type Handler = (message: any) => Promise<unknown>;
 
-/** Type and name of an object for the tree */
-interface ObjectInfo {
-    type: string;
-    name?: ioBroker.StringOrTranslated;
-    unit?: string;
-    /** settings of adapters at the object (history, lovelace, …) */
-    custom?: Record<string, unknown>;
+/** Reading was cancelled in the tab */
+class CancelledError extends Error {
+    public constructor() {
+        super('Reading cancelled');
+    }
+}
+
+/** How far the reading is - for the progress in the tab */
+interface Progress {
+    phase: 'objects' | 'files';
+    startedAt: number;
+    /** storage of the adapter whose files are read now, e.g. vis-2.0 */
+    storage?: string;
+    /** number of the storage, from 1 */
+    storageIndex: number;
+    storageCount: number;
+    filesRead: number;
+    skipped: number;
+}
+
+/** The tab asks for data that has not been read (yet or any more) */
+class NotLoadedError extends Error {
+    public readonly code = 'NOT_LOADED';
+    public constructor() {
+        super('Nothing read yet - start reading in the tab');
+    }
 }
 
 /** Value search: `>20`, `<=5`, `=true` or a part of the value */
@@ -68,136 +93,288 @@ function valueMatches(state: ioBroker.State | null | undefined, q: ValueQuery): 
     return q.op === '>' ? a > b : q.op === '<' ? a < b : q.op === '>=' ? a >= b : a <= b;
 }
 
-/** File types that can contain IDs */
-const TEXT_FILE = /\.(json|js|ts|html?|ya?ml|txt|xml|md|csv|cfg|conf)$/i;
-/** Max depth of a folder in the files of an adapter */
-const MAX_DEPTH = 6;
+/**
+ * Runs the garbage collection of V8 at once. Node only offers it with --expose-gc; the flag can be set
+ * at runtime, and a new context then has gc (a start parameter does not go with compact mode).
+ *
+ * Why: after dropping, the read data (often hundreds of MB) would otherwise stay in the heap until V8
+ * collects on its own, sometimes many minutes later. Only the built-in gc of V8 runs - no outside code.
+ * Node calls changing flags after the start undefined behaviour: if it fails, the error is caught and
+ * the memory is simply freed by the next normal collection. Never used in compact mode (shared process).
+ *
+ * @returns false if it is not possible
+ */
+function collectGarbage(): boolean {
+    try {
+        let gc = (globalThis as { gc?: () => void }).gc;
+        if (!gc) {
+            setFlagsFromString('--expose-gc');
+            gc = runInNewContext('gc') as () => void;
+        }
+        gc();
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+/** Objects of hits read at the same time */
+const HIT_OBJECTS_AT_ONCE = 8;
 /** Max entries of the ID completion */
 const MAX_IDS = 50;
 /** Max children of a tree node */
 const MAX_CHILDREN = 5000;
+/** Max levels of the tree in one request */
+const MAX_LEVELS = 300;
 /** Max nodes when a whole branch is opened */
 const MAX_SUBTREE = 3000;
 
 class ObjectRadar extends utils.Adapter {
-    /** Places from objects, by object ID */
-    private readonly objectPlaces = new Map<string, Place>();
+    /** Objects in memory: IDs, places and rooms/functions */
+    private index = new ObjectIndex('');
+    /** changes of objects while they are read - applied to the new index when it is done */
+    private pendingChanges?: Map<string, ioBroker.Object | null | undefined>;
     /** Places from files, by `<storage>/<path>` */
     private filePlaces = new Map<string, Place>();
-    /** All object IDs with type and name (completion, tree, "does it exist") */
-    private readonly ids = new Map<string, ObjectInfo>();
-    /** Rooms and functions with their members */
-    private readonly enumMembers = new Map<string, { name?: ioBroker.StringOrTranslated; members: string[] }>();
+    /** what the last reading of the files could not read */
+    private fileGaps?: FileGaps;
     private scannedAt = { objects: 0, files: 0 };
     private scanning = false;
-    private fileTimer?: ioBroker.Interval;
+    /** objects (and files) are in memory */
+    private loaded = false;
+    /** reading runs in the background - the tab asks for the progress */
+    private loading?: Promise<void>;
+    private progress?: Progress;
+    /** "Cancel" in the tab: stops at the next file */
+    private cancelRequested = false;
+    /** why the last reading failed - shown in the tab */
+    private lastError?: string;
+    /** drops the data the set time after reading (or after a click on the countdown) */
+    private dropTimer?: ioBroker.Timeout;
+    /** when the data is dropped - for the countdown in the tab */
+    private dropAt?: number;
     /** all states for the value search, read again after a few seconds */
     private statesCache?: { at: number; states: Record<string, ioBroker.State | null | undefined> };
+    /** members of the administrator group, read again after a few seconds */
+    private adminCache?: { at: number; members: string[] };
+    /** the admin did not name the user of a message - warned once */
+    private warnedNoUser = false;
+    /** users that were refused - warned once each (the tab asks every few seconds) */
+    private readonly refused = new Set<string>();
+
+    /** runs in compact mode: the process is shared with other adapters */
+    private readonly compact: boolean;
 
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'objectradar' });
+        // js-controller starts an adapter in compact mode through the export below, with compact: true
+        this.compact = !!options.compact;
         this.on('ready', this.onReady.bind(this));
         this.on('objectChange', this.onObjectChange.bind(this));
         this.on('message', this.onMessage.bind(this));
         this.on('unload', this.onUnload.bind(this));
     }
 
-    private async onReady(): Promise<void> {
-        const cfg = this.config as unknown as { scanFiles?: boolean; fileRescanMinutes?: number };
-        const minutes = rescanMinutes(cfg.fileRescanMinutes);
+    private get settings(): { scanFiles: boolean; keepMinutes: number } {
+        const cfg = this.config as unknown as { scanFiles?: boolean; keepMinutes?: unknown };
+        return { scanFiles: cfg.scanFiles !== false, keepMinutes: keepMinutes(cfg.keepMinutes) };
+    }
+
+    private onReady(): void {
+        const { scanFiles, keepMinutes } = this.settings;
         this.log.info(
-            `Start: files ${cfg.scanFiles !== false ? `on (${minutes > 0 ? `every ${minutes} min` : 'only on start and by hand'})` : 'off'}`,
+            `Ready - reading starts in the tab (files ${scanFiles ? 'on' : 'off'}, dropped ${keepMinutes > 0 ? `${keepMinutes} min after reading` : 'never'})`,
         );
-        await this.subscribeForeignObjectsAsync('*');
-        await this.scanObjects();
-        if (cfg.scanFiles !== false) {
-            await this.scanFiles();
-            if (minutes > 0) {
-                this.fileTimer = this.setInterval(
-                    () => void this.scanFiles().catch(e => this.log.error(`Reading the files failed: ${String(e)}`)),
-                    minutes * 60_000,
-                );
-            }
-        }
-        this.log.info('Ready');
     }
 
     private onUnload(callback: () => void): void {
-        if (this.fileTimer) {
-            this.clearInterval(this.fileTimer);
+        if (this.dropTimer) {
+            this.clearTimeout(this.dropTimer);
+        }
+        // a reading in progress stops at the next file instead of running on after the stop
+        if (this.loading) {
+            this.cancelRequested = true;
         }
         callback();
     }
 
     /**
-     * Name of an object for the list
+     * Starts reading objects and files in the background; the objects are kept up to date until they
+     * are dropped. Does nothing while a reading runs.
      *
-     * @param obj - object
+     * @param again - read again even if the data is there
      */
-    private static nameOf(obj: ioBroker.Object): string | undefined {
-        const n = (obj.common as { name?: unknown } | undefined)?.name;
-        if (typeof n === 'string') {
-            return n;
+    private startLoad(again: boolean): void {
+        if (this.loading || (this.loaded && !again)) {
+            return;
         }
-        return n && typeof n === 'object'
-            ? ((n as Record<string, string>).de ?? (n as Record<string, string>).en)
-            : undefined;
+        this.cancelRequested = false;
+        this.lastError = undefined;
+        this.progress = {
+            phase: 'objects',
+            startedAt: Date.now(),
+            storageIndex: 0,
+            storageCount: 0,
+            filesRead: 0,
+            skipped: 0,
+        };
+        const { scanFiles, keepMinutes } = this.settings;
+        this.log.info(
+            `${this.loaded ? 'Reading again' : 'Reading started'}: objects${scanFiles ? ' and files of the adapters' : ' (files off)'}`,
+        );
+        this.loading = (async () => {
+            try {
+                if (!this.loaded) {
+                    // before reading, so no change between reading and subscribing is lost
+                    await this.subscribeForeignObjectsAsync('*');
+                }
+                await this.scanObjects();
+                this.checkCancel();
+                if (this.settings.scanFiles) {
+                    await this.scanFiles();
+                }
+                this.loaded = true;
+                this.startDropTimer();
+                this.log.info(
+                    `Reading done in ${duration(Date.now() - (this.progress?.startedAt ?? Date.now()))}: ${this.index.ids.size} objects, ${this.index.places.size} searchable, ${this.filePlaces.size} files - ${keepMinutes > 0 ? `dropped in ${keepMinutes} min` : 'kept until the instance stops'}`,
+                );
+            } catch (e) {
+                if (e instanceof CancelledError) {
+                    this.log.info('Reading cancelled by hand - data dropped');
+                } else {
+                    this.lastError = e instanceof Error ? e.message : String(e);
+                    this.log.error(`Reading failed: ${this.lastError}`);
+                }
+                await this.drop(e instanceof CancelledError ? 'cancelled' : 'reading failed');
+            }
+        })().finally(() => {
+            this.loading = undefined;
+            this.progress = undefined;
+            this.cancelRequested = false;
+        });
+    }
+
+    /** Stops the reading when "Cancel" was clicked */
+    private checkCancel(): void {
+        if (this.cancelRequested) {
+            throw new CancelledError();
+        }
     }
 
     /**
-     * Keeps the place of an object up to date
+     * Frees the memory: objects, files, values, subscription
      *
-     * @param id - object ID
-     * @param obj - object, null if deleted
+     * @param reason - for the log
      */
-    private updateObject(id: string, obj: ioBroker.Object | null | undefined): void {
-        if (!obj) {
-            this.ids.delete(id);
-            this.objectPlaces.delete(id);
-            this.enumMembers.delete(id);
-            return;
+    private async drop(reason: string): Promise<void> {
+        if (this.dropTimer) {
+            this.clearTimeout(this.dropTimer);
+            this.dropTimer = undefined;
         }
-        if (obj.type === 'enum') {
-            const members = (obj.common as { members?: unknown }).members;
-            this.enumMembers.set(id, {
-                name: (obj.common as { name?: ioBroker.StringOrTranslated }).name,
-                members: Array.isArray(members) ? members.map(String) : [],
-            });
+        this.dropAt = undefined;
+        const was = this.loaded;
+        this.loaded = false;
+        this.index = new ObjectIndex('');
+        this.filePlaces = new Map();
+        this.fileGaps = undefined;
+        this.statesCache = undefined;
+        this.scannedAt = { objects: 0, files: 0 };
+        try {
+            await this.unsubscribeForeignObjectsAsync('*');
+        } catch {
+            // not subscribed
         }
-        const common = obj.common as
-            { name?: ioBroker.StringOrTranslated; unit?: string; custom?: Record<string, unknown> } | undefined;
-        const custom = common?.custom && Object.keys(common.custom).length ? common.custom : undefined;
-        this.ids.set(id, { type: obj.type, name: common?.name, unit: common?.unit, custom });
-        const kind = kindOfObject(id, obj.type);
-        // own settings are no use of an ID
-        if (!kind || id === `system.adapter.${this.namespace}`) {
-            this.objectPlaces.delete(id);
-            return;
+        // without this the memory is only freed whenever V8 likes - often minutes later. Not in compact
+        // mode: the process is shared, a forced collection would stop all adapters of the group
+        const freed = !this.compact && collectGarbage();
+        if (was) {
+            const heap = Math.round(process.memoryUsage().heapUsed / 1048576);
+            this.log.info(
+                this.compact
+                    ? `Data dropped (${reason}) - freed by the next garbage collection (compact mode)`
+                    : `Data dropped (${reason}) - heap now ${heap} MB${freed ? '' : ' (freed by the next garbage collection)'}`,
+            );
         }
-        this.objectPlaces.set(id, { kind, location: id, name: ObjectRadar.nameOf(obj), text: textOfObject(obj) });
+    }
+
+    /**
+     * Starts the time until the data is dropped - after reading and with a click on the countdown only;
+     * searching and the tree do not extend it (coming back to the tab must not reset it)
+     */
+    private startDropTimer(): void {
+        const minutes = this.settings.keepMinutes;
+        if (this.dropTimer) {
+            this.clearTimeout(this.dropTimer);
+            this.dropTimer = undefined;
+        }
+        this.dropAt = undefined;
+        if (minutes > 0) {
+            this.dropAt = Date.now() + minutes * 60_000;
+            this.dropTimer = this.setTimeout(() => {
+                this.dropTimer = undefined;
+                this.dropAt = undefined;
+                if (!this.loading) {
+                    void this.drop(`${minutes} min after reading`);
+                }
+            }, minutes * 60_000);
+        }
+    }
+
+    /** Data is there - else the tab has to start reading */
+    private need(): void {
+        if (!this.loaded) {
+            throw new NotLoadedError();
+        }
     }
 
     private onObjectChange(id: string, obj: ioBroker.Object | null | undefined): void {
-        this.updateObject(id, obj);
+        // events after dropping are of no use
+        if (this.loaded || this.loading) {
+            this.index.update(id, obj);
+            // objects are being read into a new index - it gets the change when it is done
+            this.pendingChanges?.set(id, obj);
+        }
     }
 
-    /** Reads all objects */
+    /**
+     * Reads all objects in blocks of ID ranges into a new index; the old one stays in use until the new
+     * one is done (searching while reading again), changes meanwhile are applied to both
+     */
     private async scanObjects(): Promise<void> {
         const started = Date.now();
-        // getForeignObjects('*') only returns states - the object list has all types
-        const all = await this.getObjectListAsync({ include_docs: true });
-        this.ids.clear();
-        this.objectPlaces.clear();
-        this.enumMembers.clear();
-        for (const row of all.rows) {
-            // _design/… are the views of the objects database, no objects of the user
-            if (!row.id.startsWith('_design/')) {
-                this.updateObject(row.id, row.doc);
+        if (this.progress) {
+            this.progress.phase = 'objects';
+        }
+        // the adapters decide where a block ends: one block per adapter, ranges in between included
+        const instances = await this.getObjectViewAsync('system', 'instance', {
+            startkey: 'system.adapter.',
+            endkey: `system.adapter.${MAX_ID}`,
+        });
+        const adapters = instances.rows.map(r => r.id.replace(/^system\.adapter\./, '').split('.')[0]);
+        const ranges = idRanges([...FIXED_ROOTS, ...adapters]);
+        const index = new ObjectIndex(`system.adapter.${this.namespace}`);
+        this.pendingChanges = new Map();
+        try {
+            // getForeignObjects('*') only returns states - the object list has all types
+            await readInRanges(
+                ranges,
+                async (startkey, endkey) =>
+                    (await this.getObjectListAsync({ startkey, endkey, include_docs: true })).rows,
+                (id, obj) => index.update(id, obj),
+                () => this.checkCancel(),
+            );
+            for (const [id, obj] of this.pendingChanges) {
+                index.update(id, obj);
             }
+            this.index = index;
+        } finally {
+            this.pendingChanges = undefined;
         }
         this.scannedAt.objects = Date.now();
+        const types = countBy([...index.ids.values()].map(info => info.type));
+        const kinds = countBy([...index.places.values()].map(place => place.kind));
         this.log.info(
-            `Objects read: ${this.ids.size} objects, ${this.objectPlaces.size} searchable (${Date.now() - started} ms)`,
+            `Objects read in ${duration(Date.now() - started)} (${ranges.length} blocks): ${index.ids.size} objects (${formatCounts(types)}); ${index.places.size} searchable (${formatCounts(kinds)})`,
         );
     }
 
@@ -208,59 +385,55 @@ class ObjectRadar extends utils.Adapter {
         }
         this.scanning = true;
         const started = Date.now();
-        const maxBytes = maxFileKb((this.config as unknown as { maxFileKb?: number }).maxFileKb) * 1024;
-        const places = new Map<string, Place>();
-        let skipped = 0;
+        const cfg = this.config as unknown as { maxFileKb?: unknown; maxTotalMb?: unknown };
+        // the old files go first - else old and new are in memory at the same time
+        this.filePlaces = new Map();
+        this.fileGaps = undefined;
         try {
             const metas = await this.getForeignObjectsAsync('*', 'meta');
-            for (const storage of Object.keys(metas)) {
-                // the admin and the web servers only hold their own UI
-                if (storage === this.namespace || /^(admin|web|objectradar)(\.|$)/.test(storage)) {
-                    continue;
-                }
-                const walk = async (dir: string, depth: number): Promise<void> => {
-                    let entries: { file: string; isDir: boolean; stats?: { size?: number } }[];
-                    try {
-                        entries = await this.readDirAsync(storage, dir);
-                    } catch {
-                        return;
-                    }
-                    for (const e of entries) {
-                        const path = dir ? `${dir}/${e.file}` : e.file;
-                        if (e.isDir) {
-                            if (depth < MAX_DEPTH && e.file !== 'node_modules') {
-                                await walk(path, depth + 1);
-                            }
-                            continue;
-                        }
-                        if (!TEXT_FILE.test(e.file)) {
-                            continue;
-                        }
-                        if ((e.stats?.size ?? 0) > maxBytes) {
-                            skipped++;
-                            continue;
-                        }
-                        try {
-                            const res = await this.readFileAsync(storage, path);
-                            const kind: PlaceKind = /^vis(-2)?\./.test(storage)
-                                ? 'vis'
-                                : /^lovelace\./.test(storage)
-                                  ? 'lovelace'
-                                  : 'file';
-                            const location = `${storage}/${path}`;
-                            places.set(location, { kind, location, text: res.file.toString() });
-                        } catch {
-                            // not readable
-                        }
-                    }
-                };
-                await walk('', 0);
+            const storages = userStorages(Object.keys(metas), this.namespace);
+            const progress = this.progress;
+            if (progress) {
+                progress.phase = 'files';
+                progress.storageCount = storages.length;
             }
+            this.log.info(`Reading the files of ${storages.length} adapters: ${storages.join(', ') || 'none'}`);
+            const { places, gaps, bytes } = await readFiles(storages, {
+                readDir: (storage, dir) => this.readDirAsync(storage, dir),
+                readFile: (storage, path) => this.readFileAsync(storage, path),
+                maxFileBytes: maxFileKb(cfg.maxFileKb) * 1024,
+                maxTotalBytes: maxTotalMb(cfg.maxTotalMb) * 1024 * 1024,
+                checkCancel: () => this.checkCancel(),
+                onStorage: (storage, index) => {
+                    if (progress) {
+                        progress.storage = storage;
+                        progress.storageIndex = index;
+                    }
+                },
+                onProgress: (filesRead, g) => {
+                    if (progress) {
+                        progress.filesRead = filesRead;
+                        progress.skipped = g.tooLarge;
+                    }
+                },
+            });
             this.filePlaces = places;
+            this.fileGaps = gaps;
             this.scannedAt.files = Date.now();
+            const notes = [
+                gaps.tooLarge && `${gaps.tooLarge} skipped as too large`,
+                gaps.unreadable && `${gaps.unreadable} not readable`,
+                gaps.tooDeep && `${gaps.tooDeep} folders deeper than ${MAX_DEPTH} levels not searched`,
+            ].filter(Boolean);
+            const perStorage = countBy([...places.keys()].map(storageOf));
             this.log.info(
-                `Files read: ${places.size}${skipped ? `, ${skipped} skipped as too large` : ''} (${Date.now() - started} ms)`,
+                `Files read in ${duration(Date.now() - started)}: ${places.size} files, ${size(bytes)} (${formatCounts(perStorage)})${notes.length ? ` - ${notes.join(', ')}` : ''}`,
             );
+            if (gaps.limitReached) {
+                this.log.warn(
+                    `Reading the files stopped at the limit of ${maxTotalMb(cfg.maxTotalMb)} MB for all files - the files after it are not searched (setting of the instance)`,
+                );
+            }
         } finally {
             this.scanning = false;
         }
@@ -275,13 +448,13 @@ class ObjectRadar extends utils.Adapter {
      */
     private customHits(id: string, places: Place[]): Hit[] {
         const hits: Hit[] = [];
-        for (const [instance, cfg] of Object.entries(this.ids.get(id)?.custom ?? {})) {
+        for (const [instance, cfg] of Object.entries(this.index.ids.get(id)?.custom ?? {})) {
             if (!cfg || typeof cfg !== 'object' || (cfg as { enabled?: unknown }).enabled === false) {
                 continue;
             }
             const safe = redactSecrets(cfg as Record<string, unknown>);
             const lines = JSON.stringify(safe, null, 1).split('\n').slice(1, -1);
-            const adapterName = this.ids.get(`system.adapter.${instance}`)?.name;
+            const adapterName = this.index.ids.get(`system.adapter.${instance}`)?.name;
             hits.push({
                 kind: 'custom',
                 location: instance,
@@ -309,12 +482,12 @@ class ObjectRadar extends utils.Adapter {
      * @param id - object ID
      */
     private async objectSummary(id: string): Promise<unknown> {
-        const info = this.ids.get(id);
+        const info = this.index.ids.get(id);
         if (!info) {
             return undefined;
         }
         const enums: { id: string; name?: ioBroker.StringOrTranslated }[] = [];
-        for (const [enumId, e] of this.enumMembers) {
+        for (const [enumId, e] of this.index.enums) {
             // a room often holds the device or channel, not the state itself
             if (e.members.some(m => m === id || id.startsWith(`${m}.`))) {
                 enums.push({ id: enumId, name: e.name });
@@ -399,7 +572,7 @@ class ObjectRadar extends utils.Adapter {
         extra: { count: number; hasChildren: boolean }[],
         match: (id: string) => boolean,
     ): Promise<unknown[]> {
-        const stateIds = ids.filter(id => this.ids.get(id)?.type === 'state');
+        const stateIds = ids.filter(id => this.index.ids.get(id)?.type === 'state');
         let states: Record<string, ioBroker.State | null | undefined> = {};
         if (stateIds.length) {
             try {
@@ -409,7 +582,7 @@ class ObjectRadar extends utils.Adapter {
             }
         }
         return ids.map((id, i) => {
-            const info = this.ids.get(id);
+            const info = this.index.ids.get(id);
             const state = states[id];
             // adapters with settings at the object (history, lovelace, …)
             const customs = Object.entries(info?.custom ?? {})
@@ -440,18 +613,19 @@ class ObjectRadar extends utils.Adapter {
             if (!id || id.includes('*')) {
                 throw new Error('Invalid ID');
             }
-            const places = [...this.objectPlaces.values(), ...this.filePlaces.values()];
+            this.need();
+            const places = [...this.index.places.values(), ...this.filePlaces.values()];
             const hits = [...this.customHits(id, places), ...findUses(id, places, { possible: !!msg?.possible })];
             // uses inside objects: path instead of a line of JSON
-            for (const hit of hits) {
-                if (
-                    hit.kind === 'custom' ||
-                    hit.kind === 'script' ||
-                    hit.possible ||
-                    !this.objectPlaces.has(hit.location)
-                ) {
-                    continue;
-                }
+            const inObjects = hits.filter(
+                hit =>
+                    hit.kind !== 'custom' &&
+                    hit.kind !== 'script' &&
+                    !hit.possible &&
+                    this.index.places.has(hit.location),
+            );
+            // the objects of the hits are read at the same time - a few at once, not one after the other
+            await mapLimit(inObjects, HIT_OBJECTS_AT_ONCE, async hit => {
                 try {
                     const found = await this.getForeignObjectAsync(hit.location);
                     // secrets are not shown next to the ID either
@@ -474,18 +648,27 @@ class ObjectRadar extends utils.Adapter {
                 } catch {
                     // keep the snippets
                 }
-            }
-            return { id, exists: this.ids.has(id), object: await this.objectSummary(id), hits };
+            });
+            return {
+                id,
+                exists: this.index.ids.has(id),
+                object: await this.objectSummary(id),
+                hits,
+                // files are being read again - they are missing until it is done
+                reading: !!this.loading,
+                fileGaps: this.fileGaps,
+            };
         },
         // completion of IDs
         // eslint-disable-next-line @typescript-eslint/require-await -- handlers return promises
         ids: async (msg: { q?: string }) => {
+            this.need();
             const q = String(msg?.q ?? '').toLowerCase();
             const list: string[] = [];
             if (q.length < 2) {
                 return list;
             }
-            for (const id of this.ids.keys()) {
+            for (const id of this.index.ids.keys()) {
                 if (id.toLowerCase().includes(q)) {
                     list.push(id);
                     if (list.length >= MAX_IDS * 4) {
@@ -503,11 +686,12 @@ class ObjectRadar extends utils.Adapter {
         },
         // direct children of a path for the object tree, optionally only those with matching objects
         children: async (msg: { parent?: string; filter?: string; value?: string }) => {
+            this.need();
             const parent = String(msg?.parent ?? '');
             const prefix = parent ? `${parent}.` : '';
             const { filter, value, match } = await this.treeMatcher(msg);
             const found = new Map<string, { count: number; hasChildren: boolean }>();
-            for (const [id, info] of this.ids) {
+            for (const [id, info] of this.index.ids) {
                 if (!id.startsWith(prefix) || ((filter || value) && !match(id, info))) {
                     continue;
                 }
@@ -530,18 +714,32 @@ class ObjectRadar extends utils.Adapter {
             return this.describe(
                 list.map(([segment]) => prefix + segment),
                 list.map(([, e]) => e),
-                filter || value ? id => match(id, this.ids.get(id)) : () => true,
+                filter || value ? id => match(id, this.index.ids.get(id)) : () => true,
             );
+        },
+        // several levels at once - the open levels when the tab comes back (one request, not one per level)
+        levels: async (msg: { parents?: string[]; filter?: string; value?: string }) => {
+            this.need();
+            const parents = [...new Set((Array.isArray(msg?.parents) ? msg.parents : []).map(String))].slice(
+                0,
+                MAX_LEVELS,
+            );
+            const result: Record<string, unknown> = {};
+            for (const parent of parents) {
+                result[parent] = await this.handlers.children({ parent, filter: msg?.filter, value: msg?.value });
+            }
+            return result;
         },
         // a whole branch at once (open all): children of every node below the parent
         subtree: async (msg: { parent?: string; filter?: string; value?: string }) => {
+            this.need();
             const parent = String(msg?.parent ?? '');
             const prefix = parent ? `${parent}.` : '';
             const { filter, value, match } = await this.treeMatcher(msg);
             // parent path -> segment -> count below, has children
             const levels = new Map<string, Map<string, { count: number; hasChildren: boolean }>>();
             let nodes = 0;
-            for (const [id, info] of this.ids) {
+            for (const [id, info] of this.index.ids) {
                 if (!id.startsWith(prefix) || ((filter || value) && !match(id, info))) {
                     continue;
                 }
@@ -578,7 +776,7 @@ class ObjectRadar extends utils.Adapter {
                 result[path] = await this.describe(
                     list.map(([segment]) => pre + segment),
                     list.map(([, e]) => e),
-                    filter || value ? id => match(id, this.ids.get(id)) : () => true,
+                    filter || value ? id => match(id, this.index.ids.get(id)) : () => true,
                 );
             }
             return { levels: result };
@@ -635,12 +833,13 @@ class ObjectRadar extends utils.Adapter {
         },
         // single nodes (favorites)
         nodes: async (msg: { ids?: string[] }) => {
+            this.need();
             const ids = (Array.isArray(msg?.ids) ? msg.ids : []).map(String).slice(0, 200);
             return this.describe(
                 ids,
                 ids.map(id => {
                     let count = 0;
-                    for (const other of this.ids.keys()) {
+                    for (const other of this.index.ids.keys()) {
                         if (other.startsWith(`${id}.`)) {
                             count++;
                         }
@@ -652,20 +851,88 @@ class ObjectRadar extends utils.Adapter {
         },
         // eslint-disable-next-line @typescript-eslint/require-await -- handlers return promises
         status: async () => ({
-            objects: this.ids.size,
-            places: this.objectPlaces.size,
+            objects: this.index.ids.size,
+            places: this.index.places.size,
             files: this.filePlaces.size,
+            fileGaps: this.fileGaps,
             scannedAt: this.scannedAt,
             scanning: this.scanning,
+            loaded: this.loaded,
+            loading: !!this.loading,
+            // the clock of the browser can differ - so the time since the start, not the start
+            progress: this.progress && {
+                ...this.progress,
+                elapsedMs: Date.now() - this.progress.startedAt,
+                cancelling: this.cancelRequested,
+            },
+            lastError: this.lastError,
+            keepMinutes: this.settings.keepMinutes,
+            scanFiles: this.settings.scanFiles,
+            // the clock of the browser can differ - so the time left, not the time
+            dropInMs: this.loaded && this.dropAt ? Math.max(0, this.dropAt - Date.now()) : undefined,
         }),
-        rescan: async () => {
-            await this.scanObjects();
-            if ((this.config as unknown as { scanFiles?: boolean }).scanFiles !== false) {
-                await this.scanFiles();
+        // start reading objects and files (again) - runs in the background, the tab asks "status"
+        load: async (msg: { again?: boolean }) => {
+            this.startLoad(!!msg?.again);
+            return this.handlers.status({});
+        },
+        // stop the reading at the next file and drop what was read
+        cancel: async () => {
+            if (this.loading) {
+                this.cancelRequested = true;
+            }
+            return this.handlers.status({});
+        },
+        // the tab is still used: the time until dropping starts again
+        extend: async () => {
+            if (this.loaded) {
+                this.startDropTimer();
+                this.log.info(`Data kept longer - dropped in ${this.settings.keepMinutes} min`);
+            }
+            return this.handlers.status({});
+        },
+        // free the memory now
+        drop: async () => {
+            if (!this.loading) {
+                await this.drop('by hand');
             }
             return this.handlers.status({});
         },
     };
+
+    /**
+     * Fails if the user of a message may not ask: only administrators may (admin 8.1.0 and
+     * js-controller 7.2.5 name the user logged in to the admin)
+     *
+     * @param user - user of the message
+     */
+    private async checkUser(user: unknown): Promise<void> {
+        if (!this.adminCache || Date.now() - this.adminCache.at > 30_000) {
+            const group = await this.getForeignObjectAsync(ADMIN_GROUP);
+            const members = (group?.common as { members?: unknown } | undefined)?.members;
+            this.adminCache = { at: Date.now(), members: Array.isArray(members) ? members.map(String) : [] };
+        }
+        const refusal = userRefusal(user, this.adminCache.members);
+        if (refusal === 'NO_USER') {
+            if (!this.warnedNoUser) {
+                this.warnedNoUser = true;
+                this.log.warn(
+                    'The admin does not name the user of a request, so their rights cannot be checked - update admin (8.1.0 or newer) and js-controller (7.2.5 or newer)',
+                );
+            }
+            throw Object.assign(new Error('Update admin (8.1.0 or newer) and js-controller (7.2.5 or newer)'), {
+                code: refusal,
+            });
+        }
+        if (refusal === 'FORBIDDEN') {
+            // the tab asks every few seconds - warned once per user
+            if (!this.refused.has(String(user))) {
+                this.refused.add(String(user));
+                this.log.warn(`${String(user)} may not use Object Radar - only administrators may`);
+            }
+            throw Object.assign(new Error('Only administrators may use Object Radar'), { code: refusal });
+        }
+    }
 
     private onMessage(obj: ioBroker.Message): void {
         if (typeof obj !== 'object' || !obj.callback) {
@@ -676,14 +943,17 @@ class ObjectRadar extends utils.Adapter {
             reply({ ok: false, error: { code: 'FORBIDDEN', message: 'Only the admin may ask' } });
             return;
         }
-        const handler = this.handlers[obj.command];
-        if (!handler) {
-            reply({ ok: false, error: { code: 'UNKNOWN_COMMAND', message: obj.command } });
+        if (!isCommand(this.handlers, obj.command)) {
+            reply({ ok: false, error: { code: 'UNKNOWN_COMMAND', message: String(obj.command) } });
             return;
         }
-        handler(obj.message)
+        const handler = this.handlers[obj.command];
+        this.checkUser((obj as { user?: unknown }).user)
+            .then(() => handler(obj.message))
             .then(data => reply({ ok: true, data }))
-            .catch((e: Error) => reply({ ok: false, error: { code: 'FAILED', message: e.message } }));
+            .catch((e: Error & { code?: string }) =>
+                reply({ ok: false, error: { code: e.code ?? 'FAILED', message: e.message } }),
+            );
     }
 }
 

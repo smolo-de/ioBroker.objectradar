@@ -17,6 +17,10 @@ updates:
           # @types/node follows the node.js version the adapter supports, not the newest one
           - dependency-name: '@types/node'
             update-types: ['version-update:semver-major']
+          # typescript-eslint (via @iobroker/eslint-config) supports TypeScript < 6.1 only - take a new
+          # major version by hand once the lint tools support it
+          - dependency-name: 'typescript'
+            update-types: ['version-update:semver-major']
 
     - package-ecosystem: github-actions
       directory: '/'

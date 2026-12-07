@@ -3,24 +3,205 @@ import {
     Autocomplete,
     Button,
     Checkbox,
+    Dialog,
+    DialogActions,
+    DialogContent,
+    DialogTitle,
     FormControlLabel,
     LinearProgress,
     TextField,
     Tooltip,
 } from '@mui/material';
 import React from 'react';
-import type { Connection } from './connection';
+import { AdapterError, type Connection } from './connection';
 import { language, setLanguage, t, toLanguage, type Language } from './i18n';
-import { readStored, useStored, useStoredScroll, writeStored } from './persist';
-import { Results, type Result } from './Results';
+import { readSession, readStored, useStored, useStoredScroll, writeSession, writeStored } from './persist';
+import { gapsText, Results, type Result } from './Results';
+import type { FileGaps } from './gaps';
 import { Tree } from './Tree';
 
 interface Status {
     objects: number;
     places: number;
     files: number;
+    /** what the last reading of the files could not read */
+    fileGaps?: FileGaps;
     scannedAt: { objects: number; files: number };
     scanning: boolean;
+    /** objects and files are in memory */
+    loaded: boolean;
+    /** reading runs in the adapter */
+    loading: boolean;
+    progress?: {
+        phase: 'objects' | 'files';
+        elapsedMs: number;
+        storage?: string;
+        storageIndex: number;
+        storageCount: number;
+        filesRead: number;
+        skipped: number;
+        cancelling: boolean;
+    };
+    /** why the last reading failed */
+    lastError?: string;
+    /** minutes after reading until the data is dropped, 0 = never */
+    keepMinutes: number;
+    /** time left until the data is dropped */
+    dropInMs?: number;
+    /** the files of the adapters are searched too */
+    scanFiles: boolean;
+    /** only in the tab: kept from the last visit, the adapter has not answered yet */
+    cached?: boolean;
+}
+
+/**
+ * What the current state shows: when it was read, what comes in at once, what only after reading again
+ *
+ * @param props - component props
+ * @param props.status - status of the adapter
+ * @param props.onClose - close the dialog
+ */
+function StateHelp(props: { status: Status; onClose: () => void }): React.JSX.Element {
+    const { status } = props;
+    const time = (ms: number): string => (ms ? new Date(ms).toLocaleString() : '–');
+    return (
+        <Dialog
+            open
+            onClose={props.onClose}
+            maxWidth="sm"
+            fullWidth
+        >
+            <DialogTitle>{t('helpTitle')}</DialogTitle>
+            <DialogContent className="or-help">
+                <p>
+                    {t('helpObjectsAt', { time: time(status.scannedAt.objects) })}
+                    <br />
+                    {status.scanFiles ? t('helpFilesAt', { time: time(status.scannedAt.files) }) : t('helpFilesOff')}
+                </p>
+                <h4>⚡ {t('helpLiveTitle')}</h4>
+                <ul>
+                    <li>{t('helpLiveObjects')}</li>
+                    <li>{t('helpLiveValues')}</li>
+                </ul>
+                {status.scanFiles && (
+                    <>
+                        <h4>⟳ {t('helpReloadTitle')}</h4>
+                        <ul>
+                            <li>{t('helpReloadFiles')}</li>
+                        </ul>
+                    </>
+                )}
+                <h4>🚫 {t('helpNeverTitle')}</h4>
+                <ul>
+                    <li>{t('hint')}</li>
+                </ul>
+                <p className="or-hint">
+                    {status.keepMinutes > 0 ? t('keepInfo', { n: status.keepMinutes }) : t('keepForever')}
+                </p>
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={props.onClose}>{t('close')}</Button>
+            </DialogActions>
+        </Dialog>
+    );
+}
+
+/** Below this time left the countdown is shown as a warning */
+const WARN_MS = 2 * 60_000;
+
+/**
+ * mm:ss (or h:mm:ss)
+ *
+ * @param ms - time
+ */
+function clock(ms: number): string {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const sec = String(total % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
+/** How often the tab asks if the data is still there (dropped the set time after reading) */
+const STATUS_POLL_MS = 30_000;
+/** How often the tab asks for the progress while reading */
+const PROGRESS_POLL_MS = 500;
+
+/**
+ * Reading of the data: button, progress and cancel
+ *
+ * @param props - component props
+ * @param props.status - status of the adapter
+ * @param props.compact - small, above the result (reading again)
+ * @param props.onLoad - start reading
+ * @param props.onCancel - stop reading
+ */
+function LoadPanel(props: {
+    status: Status;
+    compact?: boolean;
+    onLoad: () => void;
+    onCancel: () => void;
+}): React.JSX.Element {
+    const { status } = props;
+    const p = status.progress;
+    if (status.loading) {
+        const percent =
+            p?.phase === 'files' && p.storageCount > 0
+                ? Math.round(((p.storageIndex - 1) / p.storageCount) * 100)
+                : undefined;
+        return (
+            <div className={`or-load${props.compact ? ' or-load-compact' : ''}`}>
+                <div className="or-load-title">{t('loading')}</div>
+                <p>
+                    {p?.phase === 'files'
+                        ? t('phaseFiles', {
+                              storage: p.storage ?? '–',
+                              i: p.storageIndex,
+                              n: p.storageCount,
+                              files: p.filesRead.toLocaleString(),
+                          })
+                        : t('phaseObjects')}
+                </p>
+                <LinearProgress
+                    variant={percent === undefined ? 'indeterminate' : 'determinate'}
+                    value={percent}
+                />
+                <div className="or-load-row">
+                    <span className="or-hint">{t('elapsed', { s: Math.round((p?.elapsedMs ?? 0) / 1000) })}</span>
+                    <Tooltip title={t('cancelHelp')}>
+                        <span>
+                            <Button
+                                color="error"
+                                variant="outlined"
+                                size="small"
+                                disabled={p?.cancelling}
+                                onClick={props.onCancel}
+                            >
+                                ✕ {p?.cancelling ? t('cancelling') : t('cancel')}
+                            </Button>
+                        </span>
+                    </Tooltip>
+                </div>
+            </div>
+        );
+    }
+    return (
+        <div className="or-load">
+            <div className="or-load-title">📡 {t('appName')}</div>
+            <p>{t('notLoaded')}</p>
+            {status.lastError && <Alert severity="error">{t('loadFailed', { error: status.lastError })}</Alert>}
+            <Button
+                variant="contained"
+                size="large"
+                onClick={props.onLoad}
+            >
+                📥 {t('load')}
+            </Button>
+            <p className="or-hint">
+                {status.keepMinutes > 0 ? t('keepInfo', { n: status.keepMinutes }) : t('keepForever')}
+            </p>
+        </div>
+    );
 }
 
 const RECENT_KEY = 'objectradar.recent';
@@ -53,24 +234,106 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
     const appRef = React.useRef<HTMLDivElement>(null);
     const searchRef = React.useRef<HTMLInputElement>(null);
     const [treeWidth, setTreeWidth] = useStored('tree.width', 440);
-    const [result, setResult] = React.useState<Result>();
-    const [status, setStatus] = React.useState<Status>();
+    // coming back to the tab: the last result and status at once, refreshed when the adapter answers
+    const [result, setResult] = React.useState<Result | undefined>(() => {
+        const cached = readSession<Result>('result');
+        return cached && cached.id === startId.trim() ? cached : undefined;
+    });
+    const [status, setStatus] = React.useState<Status | undefined>(() => {
+        const cached = readSession<Status>('status');
+        // an old progress is of no use - the adapter tells if it still reads
+        return cached && { ...cached, cached: true, loading: false, progress: undefined };
+    });
     const [busy, setBusy] = React.useState(false);
     const [error, setError] = React.useState<string>();
     const [recent, setRecent] = React.useState<string[]>(readRecent);
-    const [lang, setLang] = React.useState<Language>(language);
+    const [lang, setLang] = React.useState<Language>(() => {
+        const cached = readSession<Language>('lang');
+        if (cached) {
+            setLanguage(cached);
+        }
+        return cached ?? language();
+    });
     const [reload, setReload] = React.useState(0);
+    const [showHelp, setShowHelp] = React.useState(false);
+    const loaded = !!status?.loaded;
+    // countdown until the data is dropped: a time of this browser, from the time left of the adapter
+    const [dropAt, setDropAt] = React.useState<number>();
+    const [now, setNow] = React.useState(() => Date.now());
+    React.useEffect(() => {
+        // a kept status has an old time left - wait for the adapter
+        const fresh = status?.loaded && !status.cached && status.dropInMs !== undefined;
+        setNow(Date.now());
+        setDropAt(fresh ? Date.now() + status.dropInMs! : undefined);
+        if (status && !status.cached) {
+            writeSession('status', status);
+        }
+    }, [status]);
+    React.useEffect(() => writeSession('result', result), [result]);
+
+    const refreshStatus = React.useCallback(
+        () =>
+            socket
+                .send<Status>('status')
+                .then(setStatus)
+                .catch(() => undefined),
+        [socket],
+    );
+
+    // while reading: the progress; else: the data is dropped the set time after reading (or the
+    // instance restarted) - show "read" again
+    const connected = !!status;
+    const loading = !!status?.loading;
+    // the countdown runs every second; at 0 the adapter has dropped the data - ask for the status
+    React.useEffect(() => {
+        if (dropAt === undefined) {
+            return;
+        }
+        const timer = setInterval(() => {
+            const t = Date.now();
+            setNow(t);
+            if (t >= dropAt + 1000) {
+                setDropAt(undefined);
+                void refreshStatus();
+            }
+        }, 1000);
+        return () => clearInterval(timer);
+    }, [dropAt, refreshStatus]);
+    React.useEffect(() => {
+        if (!connected) {
+            return;
+        }
+        const timer = setInterval(() => void refreshStatus(), loading ? PROGRESS_POLL_MS : STATUS_POLL_MS);
+        return () => clearInterval(timer);
+    }, [connected, loading, refreshStatus]);
+
+    /**
+     * Error of a request - "nothing read" switches back to the read button
+     *
+     * @param e - error
+     */
+    const fail = (e: unknown): void => {
+        if (e instanceof AdapterError && e.code === 'NOT_LOADED') {
+            void refreshStatus();
+            return;
+        }
+        setError((e as Error).message);
+    };
 
     React.useEffect(() => {
         void socket
             .connect()
             .then(async () => {
-                // the tab speaks the language of the system (no own language switch)
-                const cfg = await socket.getObject('system.config').catch(() => null);
+                // the tab speaks the language of the system (no own language switch) - both at once
+                const [cfg, st] = await Promise.all([
+                    socket.getObject('system.config').catch(() => null),
+                    socket.send<Status>('status'),
+                ]);
                 const l = toLanguage((cfg?.common as { language?: string } | undefined)?.language);
                 setLanguage(l);
                 setLang(l);
-                return socket.send<Status>('status');
+                writeSession('lang', l);
+                return st;
             })
             .then(setStatus)
             .catch(e => setError((e as Error).message));
@@ -79,7 +342,7 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
     // completion of IDs
     React.useEffect(() => {
         const q = input.trim();
-        if (q.length < 2) {
+        if (q.length < 2 || !loaded) {
             setOptions([]);
             return;
         }
@@ -90,14 +353,21 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                 .catch(() => setOptions([]));
         }, 250);
         return () => clearTimeout(timer);
-    }, [input, socket]);
+    }, [input, socket, loaded]);
 
-    const search = async (id = input, withPossible = possible): Promise<void> => {
+    /**
+     * Where is the ID used
+     *
+     * @param id - object ID
+     * @param withPossible - also possible hits
+     * @param quiet - refresh the shown result without the progress bar (coming back to the tab)
+     */
+    const search = async (id = input, withPossible = possible, quiet = false): Promise<void> => {
         const q = id.trim();
         if (!q) {
             return;
         }
-        setBusy(true);
+        setBusy(!quiet);
         setError(undefined);
         try {
             setResult(await socket.send<Result>('search', { id: q, possible: withPossible }));
@@ -110,7 +380,7 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                 // no storage
             }
         } catch (e) {
-            setError((e as Error).message);
+            fail(e);
         } finally {
             setBusy(false);
         }
@@ -126,24 +396,67 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
         searchRef.current?.focus();
     };
 
-    // coming back to the tab: the last search again, then its scroll position
+    // coming back to the tab: the last search again (once the data is read), then its scroll position
     React.useEffect(() => {
-        if (status && !restored) {
-            void search(startId).finally(() => setRestored(true));
+        // only with the answer of the adapter (a kept status can be outdated)
+        if (loaded && !status?.cached && !restored) {
+            void search(startId, possible, !!result).finally(() => setRestored(true));
         }
-    }, [status]);
+    }, [loaded, status?.cached]);
     useStoredScroll('main.scroll', appRef, () => restored && !busy, [result, restored, busy]);
 
-    const rescan = async (): Promise<void> => {
-        setBusy(true);
+    /**
+     * Reads objects and files (again)
+     *
+     * @param again - also when the data is there
+     */
+    const load = async (again: boolean): Promise<void> => {
+        setError(undefined);
         try {
-            setStatus(await socket.send<Status>('rescan'));
+            // runs in the background - the progress comes with "status"
+            setStatus(await socket.send<Status>('load', { again }));
+        } catch (e) {
+            fail(e);
+        }
+    };
+
+    // emergency: stop the reading, the adapter drops what it has read
+    const cancel = async (): Promise<void> => {
+        try {
+            setStatus(await socket.send<Status>('cancel'));
+        } catch (e) {
+            fail(e);
+        }
+    };
+
+    // reading done: tree and result with the new data
+    const wasLoading = React.useRef(false);
+    React.useEffect(() => {
+        if (wasLoading.current && !loading && loaded) {
             setReload(n => n + 1);
             if (result) {
-                await search(result.id);
+                void search(result.id, possible, true);
             }
+        }
+        wasLoading.current = loading;
+    }, [loading]);
+
+    // the data is still needed: the time until dropping starts again
+    const extend = async (): Promise<void> => {
+        try {
+            setStatus(await socket.send<Status>('extend'));
         } catch (e) {
-            setError((e as Error).message);
+            fail(e);
+        }
+    };
+
+    // free the memory of the adapter now
+    const drop = async (): Promise<void> => {
+        setBusy(true);
+        try {
+            setStatus(await socket.send<Status>('drop'));
+        } catch (e) {
+            fail(e);
         } finally {
             setBusy(false);
         }
@@ -154,16 +467,23 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
             className={`or-layout${props.dark ? ' or-dark' : ''}`}
             lang={lang}
         >
-            <Tree
-                socket={socket}
-                selected={result?.id}
-                reload={reload}
-                width={treeWidth}
-                onSelect={id => {
-                    setInput(id);
-                    void search(id);
-                }}
-            />
+            {loaded ? (
+                <Tree
+                    socket={socket}
+                    selected={result?.id}
+                    reload={reload}
+                    width={treeWidth}
+                    onSelect={id => {
+                        setInput(id);
+                        void search(id);
+                    }}
+                />
+            ) : (
+                <aside
+                    className="or-tree"
+                    style={{ width: treeWidth }}
+                />
+            )}
             <div
                 className="or-split"
                 title={t('splitHelp')}
@@ -225,7 +545,7 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                     />
                     <Button
                         variant="contained"
-                        disabled={busy || !input.trim()}
+                        disabled={busy || !loaded || !input.trim()}
                         onClick={() => void search()}
                     >
                         🔍 {t('find')}
@@ -250,21 +570,84 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                             label={t('possible')}
                         />
                     </Tooltip>
+                    {/* always there (greyed out when not possible) - no jumping of the bar */}
                     <Tooltip title={t('rescanHelp')}>
                         <span>
                             <Button
                                 size="small"
-                                disabled={busy}
-                                onClick={() => void rescan()}
+                                disabled={busy || loading || !loaded || !!status?.cached}
+                                onClick={() => void load(true)}
                             >
                                 ⟳ {t('rescan')}
                             </Button>
                         </span>
                     </Tooltip>
+                    {status?.keepMinutes !== 0 && (
+                        <Tooltip title={t('extendHelp', { n: status?.keepMinutes ?? 0 })}>
+                            <span>
+                                <Button
+                                    size="small"
+                                    color={dropAt !== undefined && dropAt - now < WARN_MS ? 'warning' : 'inherit'}
+                                    variant={dropAt !== undefined && dropAt - now < WARN_MS ? 'outlined' : 'text'}
+                                    disabled={loading || dropAt === undefined}
+                                    onClick={() => void extend()}
+                                    sx={{ fontVariantNumeric: 'tabular-nums', minWidth: 84 }}
+                                >
+                                    ⏱ {dropAt !== undefined ? clock(dropAt - now) : '–:––'}
+                                </Button>
+                            </span>
+                        </Tooltip>
+                    )}
+                    <Tooltip title={t('dropHelp')}>
+                        <span>
+                            <Button
+                                size="small"
+                                disabled={busy || loading || !loaded || !!status?.cached}
+                                onClick={() => void drop()}
+                            >
+                                ⏏ {t('drop')}
+                            </Button>
+                        </span>
+                    </Tooltip>
+                    <Tooltip title={t('helpButton')}>
+                        <span>
+                            <Button
+                                size="small"
+                                sx={{ minWidth: 32 }}
+                                disabled={!status}
+                                onClick={() => setShowHelp(true)}
+                            >
+                                ?
+                            </Button>
+                        </span>
+                    </Tooltip>
                 </div>
                 {busy && <LinearProgress />}
+                {showHelp && status && (
+                    <StateHelp
+                        status={status}
+                        onClose={() => setShowHelp(false)}
+                    />
+                )}
                 {error && <Alert severity="error">{error}</Alert>}
-                {!result && recent.length > 0 && (
+                {status && !loaded && (
+                    <div className="or-load-center">
+                        <LoadPanel
+                            status={status}
+                            onLoad={() => void load(false)}
+                            onCancel={() => void cancel()}
+                        />
+                    </div>
+                )}
+                {status && loaded && loading && (
+                    <LoadPanel
+                        status={status}
+                        compact
+                        onLoad={() => void load(true)}
+                        onCancel={() => void cancel()}
+                    />
+                )}
+                {loaded && !result && recent.length > 0 && (
                     <div className="or-recent">
                         {t('recent')}:{' '}
                         {recent.map(r => (
@@ -281,14 +664,14 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                         ))}
                     </div>
                 )}
-                {result && (
+                {loaded && result && (
                     <Results
                         result={result}
                         socket={socket}
                     />
                 )}
-                {result && <p className="or-hint">{t('hint')}</p>}
-                {status && (
+                {loaded && result && <p className="or-hint">{t('hint')}</p>}
+                {loaded && status && (
                     <div className="or-status or-footer">
                         {status.scanning
                             ? t('scanning')
@@ -300,6 +683,9 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                                       ? new Date(status.scannedAt.files).toLocaleTimeString()
                                       : '–',
                               })}
+                        {!status.scanning && gapsText(status.fileGaps) && (
+                            <span className="or-gaps"> · {gapsText(status.fileGaps)}</span>
+                        )}
                     </div>
                 )}
             </div>

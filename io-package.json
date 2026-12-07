@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.2.5",
+        "version": "0.3.0",
         "news": {
+            "0.3.0": {
+                "en": "Reads objects and files only on demand and drops them after a set time; only administrators may use the tab (requires admin 8.1.0 and js-controller 7.2.5); secrets masked in scripts, files and URLs; limits and notices for what could not be read; objects read in blocks",
+                "de": "Liest Objekte und Dateien nur auf Anforderung und verwirft sie nach einstellbarer Zeit; nur Administratoren dürfen den Tab nutzen (benötigt Admin 8.1.0 und js-controller 7.2.5); Geheimnisse in Skripten, Dateien und URLs maskiert; Grenzen und Hinweise auf nicht Gelesenes; Objekte in Blöcken gelesen",
+                "ru": "Читает объекты и файлы только по запросу и удаляет их через заданное время; вкладку могут использовать только администраторы (нужны admin 8.1.0 и js-controller 7.2.5); секреты маскируются в скриптах, файлах и URL; ограничения и уведомления о непрочитанном; объекты читаются блоками",
+                "pt": "Lê objetos e arquivos apenas quando solicitado e os descarta após um tempo definido; apenas administradores podem usar a aba (requer admin 8.1.0 e js-controller 7.2.5); segredos mascarados em scripts, arquivos e URLs; limites e avisos sobre o que não pôde ser lido; objetos lidos em blocos",
+                "nl": "Leest objecten en bestanden alleen op verzoek en verwijdert ze na een ingestelde tijd; alleen beheerders mogen het tabblad gebruiken (vereist admin 8.1.0 en js-controller 7.2.5); geheimen gemaskeerd in scripts, bestanden en URL’s; limieten en meldingen over wat niet gelezen kon worden; objecten in blokken gelezen",
+                "fr": "Lit les objets et fichiers uniquement à la demande et les libère après un délai défini ; seuls les administrateurs peuvent utiliser l'onglet (nécessite admin 8.1.0 et js-controller 7.2.5) ; secrets masqués dans les scripts, fichiers et URL ; limites et avis sur ce qui n'a pas pu être lu ; objets lus par blocs",
+                "it": "Legge oggetti e file solo su richiesta e li scarta dopo un tempo impostato; solo gli amministratori possono usare la scheda (richiede admin 8.1.0 e js-controller 7.2.5); segreti mascherati in script, file e URL; limiti e avvisi su ciò che non è stato letto; oggetti letti a blocchi",
+                "es": "Lee objetos y archivos solo bajo demanda y los descarta tras un tiempo definido; solo los administradores pueden usar la pestaña (requiere admin 8.1.0 y js-controller 7.2.5); secretos enmascarados en scripts, archivos y URL; límites y avisos sobre lo que no se pudo leer; objetos leídos por bloques",
+                "pl": "Odczytuje obiekty i pliki tylko na żądanie i usuwa je po ustawionym czasie; z karty mogą korzystać tylko administratorzy (wymaga admin 8.1.0 i js-controller 7.2.5); sekrety maskowane w skryptach, plikach i URL; limity i komunikaty o tym, czego nie odczytano; obiekty odczytywane blokami",
+                "uk": "Читає об’єкти та файли лише на запит і видаляє їх через заданий час; вкладку можуть використовувати лише адміністратори (потрібні admin 8.1.0 і js-controller 7.2.5); секрети маскуються у скриптах, файлах і URL; обмеження та повідомлення про непрочитане; об’єкти читаються блоками",
+                "zh-cn": "仅在需要时读取对象和文件，并在设定时间后释放；只有管理员可以使用该选项卡（需要 admin 8.1.0 和 js-controller 7.2.5）；在脚本、文件和 URL 中屏蔽机密信息；对无法读取的内容设置限制并给出提示；按块读取对象"
+            },
             "0.2.5": {
                 "en": "Tab uses the system language (11 languages); log messages in English; settings checked in code; documentation in doc/",
                 "de": "Tab nutzt die Systemsprache (11 Sprachen); Log-Meldungen auf Englisch; Einstellungen im Code geprüft; Dokumentation in doc/",
@@ -85,15 +98,15 @@
         "desc": {
             "en": "Finds where an object is used: scripts, aliases, rooms, scenes, VIS, Lovelace, history and adapter settings, files",
             "de": "Findet, wo ein Objekt verwendet wird: Skripte, Aliase, Räume, Szenen, VIS, Lovelace, History- und Adapter-Einstellungen, Dateien",
-            "ru": "Находит, где используется объект: скрипты, VIS, Lovelace, настройки адаптеров, псевдонимы, комнаты и файлы",
-            "pt": "Encontra onde um objeto é usado: scripts, VIS, Lovelace, configurações de adaptadores, aliases, salas e arquivos",
-            "nl": "Vindt waar een object wordt gebruikt: scripts, VIS, Lovelace, adapterinstellingen, aliassen, kamers en bestanden",
-            "fr": "Trouve où un objet est utilisé : scripts, VIS, Lovelace, paramètres des adaptateurs, alias, pièces et fichiers",
-            "it": "Trova dove viene usato un oggetto: script, VIS, Lovelace, impostazioni degli adattatori, alias, stanze e file",
-            "es": "Encuentra dónde se usa un objeto: scripts, VIS, Lovelace, ajustes de adaptadores, alias, habitaciones y archivos",
-            "pl": "Znajduje, gdzie używany jest obiekt: skrypty, VIS, Lovelace, ustawienia adapterów, aliasy, pokoje i pliki",
-            "uk": "Знаходить, де використовується об'єкт: скрипти, VIS, Lovelace, налаштування адаптерів, псевдоніми, кімнати та файли",
-            "zh-cn": "查找对象的使用位置：脚本、VIS、Lovelace、适配器设置、别名、房间和文件"
+            "ru": "Находит, где используется объект: скрипты, псевдонимы, комнаты, сцены, VIS, Lovelace, настройки History и адаптеров, файлы",
+            "pt": "Encontra onde um objeto é usado: scripts, aliases, salas, cenas, VIS, Lovelace, configurações de histórico e de adaptadores, arquivos",
+            "nl": "Vindt waar een object wordt gebruikt: scripts, aliassen, kamers, scènes, VIS, Lovelace, history- en adapterinstellingen, bestanden",
+            "fr": "Trouve où un objet est utilisé : scripts, alias, pièces, scènes, VIS, Lovelace, paramètres d’historique et des adaptateurs, fichiers",
+            "it": "Trova dove viene usato un oggetto: script, alias, stanze, scene, VIS, Lovelace, impostazioni di history e degli adattatori, file",
+            "es": "Encuentra dónde se usa un objeto: scripts, alias, habitaciones, escenas, VIS, Lovelace, ajustes de historial y de adaptadores, archivos",
+            "pl": "Znajduje, gdzie używany jest obiekt: skrypty, aliasy, pokoje, sceny, VIS, Lovelace, ustawienia historii i adapterów, pliki",
+            "uk": "Знаходить, де використовується об'єкт: скрипти, псевдоніми, кімнати, сцени, VIS, Lovelace, налаштування History та адаптерів, файли",
+            "zh-cn": "查找对象的使用位置：脚本、别名、房间、场景、VIS、Lovelace、历史记录和适配器设置、文件"
         },
         "authors": [
             "smolo-de <smolo-dev@mail.de>"
@@ -134,12 +147,12 @@
         "eraseOnUpload": true,
         "dependencies": [
             {
-                "js-controller": ">=6.0.11"
+                "js-controller": ">=7.2.5"
             }
         ],
         "globalDependencies": [
             {
-                "admin": ">=7.6.20"
+                "admin": ">=8.1.0"
             }
         ],
         "messagebox": true,
@@ -162,8 +175,9 @@
     },
     "native": {
         "scanFiles": true,
-        "fileRescanMinutes": 60,
-        "maxFileKb": 5120
+        "keepMinutes": 30,
+        "maxFileKb": 5120,
+        "maxTotalMb": 200
     },
     "objects": [],
     "instanceObjects": []
