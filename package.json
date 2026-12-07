@@ -60,7 +60,6 @@
         "admin{,/!(src)/**}/*.{html,css,png,svg,jpg,js}",
         "admin/build/",
         "build/",
-        "www/",
         "io-package.json",
         "LICENSE"
     ],

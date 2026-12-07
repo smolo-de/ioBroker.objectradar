@@ -134,12 +134,12 @@
         "eraseOnUpload": true,
         "dependencies": [
             {
-                "js-controller": ">=6.0.11"
+                "js-controller": ">=7.2.5"
             }
         ],
         "globalDependencies": [
             {
-                "admin": ">=7.6.20"
+                "admin": ">=8.1.0"
             }
         ],
         "messagebox": true,
@@ -162,8 +162,9 @@
     },
     "native": {
         "scanFiles": true,
-        "fileRescanMinutes": 60,
-        "maxFileKb": 5120
+        "keepMinutes": 30,
+        "maxFileKb": 5120,
+        "maxTotalMb": 200
     },
     "objects": [],
     "instanceObjects": []
