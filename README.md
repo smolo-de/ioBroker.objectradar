@@ -82,14 +82,15 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.3.0 (2026-12-07)
 
+- (smolo-de) **Requires admin 8.1.0 and js-controller 7.2.5 or newer** (both in the stable repository) – needed to check the user logged in to the admin
 - (smolo-de) Objects and files are only read when you click "Read data from the system" in the tab (with progress and "Cancel"), and dropped again a set time after reading (setting, 30 min, a click on the countdown extends it) or with "Drop" – no need to stop the instance any more to save memory
 - (smolo-de) A countdown in the bar shows when the data is dropped; a click extends it. "?" explains what the current state shows (live: objects and values; only after "Read again": files)
 - (smolo-de) The UI files of the adapters (`<adapter>.admin`) are no longer read – much less memory; after dropping, the memory is freed at once
 - (smolo-de) Coming back to the tab shows tree, result and bar at once (kept for the browser tab) and refreshes them quietly; all open levels of the tree come with one request; the buttons of the bar always stay in place
 - (smolo-de) The setting "Read the files again every … minutes" is replaced by "Drop the read data … minutes after reading"
-- (smolo-de) Security: only administrators may use the tab – the adapter checks the user logged in to the admin (it reads all objects, scripts and files as the system). Requires admin 8.1.0 and js-controller 7.2.5 or newer
+- (smolo-de) Security: only administrators may use the tab – the adapter checks the user logged in to the admin (it reads all objects, scripts and files as the system)
 - (smolo-de) New setting: reading the files stops at a limit for all files together (200 MB, 0 = no limit); reading again frees the old files first instead of holding old and new at once
 - (smolo-de) Nothing is skipped silently: files too large (also when the folder does not tell the size), not readable or nested too deeply are counted and shown next to the result and in the status line; "No use found" says that this does not mean unused for sure; a search while reading again says that files are still missing
 - (smolo-de) Objects are read in blocks (one per adapter) instead of all at once – much lower memory peak on large systems; "Cancel" also works while the objects are read, and a search while reading again still uses the previous objects
@@ -114,12 +115,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 - (smolo-de) Settings and docs: hint to run the instance only when needed
 - (smolo-de) Texts of the settings page in the short i18n format; `common.nogit`
 - (smolo-de) Screenshots updated
-
-### 0.2.3 (2026-12-03)
-
-- (smolo-de) Texts of the settings page in translation files (`admin/i18n`) instead of inline translations
-- (smolo-de) Documentation (EN/DE) linked in `io-package.json` (`common.docs`)
-- (smolo-de) Tests on macOS again (Node 24); news only for versions published on npm
 
 ## License
 

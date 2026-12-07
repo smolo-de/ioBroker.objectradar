@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.2.5",
+        "version": "0.3.0",
         "news": {
+            "0.3.0": {
+                "en": "Reads objects and files only on demand and drops them after a set time; only administrators may use the tab (requires admin 8.1.0 and js-controller 7.2.5); secrets masked in scripts, files and URLs; limits and notices for what could not be read; objects read in blocks",
+                "de": "Liest Objekte und Dateien nur auf Anforderung und verwirft sie nach einstellbarer Zeit; nur Administratoren dürfen den Tab nutzen (benötigt Admin 8.1.0 und js-controller 7.2.5); Geheimnisse in Skripten, Dateien und URLs maskiert; Grenzen und Hinweise auf nicht Gelesenes; Objekte in Blöcken gelesen",
+                "ru": "Читает объекты и файлы только по запросу и удаляет их через заданное время; вкладку могут использовать только администраторы (нужны admin 8.1.0 и js-controller 7.2.5); секреты маскируются в скриптах, файлах и URL; ограничения и уведомления о непрочитанном; объекты читаются блоками",
+                "pt": "Lê objetos e arquivos apenas quando solicitado e os descarta após um tempo definido; apenas administradores podem usar a aba (requer admin 8.1.0 e js-controller 7.2.5); segredos mascarados em scripts, arquivos e URLs; limites e avisos sobre o que não pôde ser lido; objetos lidos em blocos",
+                "nl": "Leest objecten en bestanden alleen op verzoek en verwijdert ze na een ingestelde tijd; alleen beheerders mogen het tabblad gebruiken (vereist admin 8.1.0 en js-controller 7.2.5); geheimen gemaskeerd in scripts, bestanden en URL’s; limieten en meldingen over wat niet gelezen kon worden; objecten in blokken gelezen",
+                "fr": "Lit les objets et fichiers uniquement à la demande et les libère après un délai défini ; seuls les administrateurs peuvent utiliser l'onglet (nécessite admin 8.1.0 et js-controller 7.2.5) ; secrets masqués dans les scripts, fichiers et URL ; limites et avis sur ce qui n'a pas pu être lu ; objets lus par blocs",
+                "it": "Legge oggetti e file solo su richiesta e li scarta dopo un tempo impostato; solo gli amministratori possono usare la scheda (richiede admin 8.1.0 e js-controller 7.2.5); segreti mascherati in script, file e URL; limiti e avvisi su ciò che non è stato letto; oggetti letti a blocchi",
+                "es": "Lee objetos y archivos solo bajo demanda y los descarta tras un tiempo definido; solo los administradores pueden usar la pestaña (requiere admin 8.1.0 y js-controller 7.2.5); secretos enmascarados en scripts, archivos y URL; límites y avisos sobre lo que no se pudo leer; objetos leídos por bloques",
+                "pl": "Odczytuje obiekty i pliki tylko na żądanie i usuwa je po ustawionym czasie; z karty mogą korzystać tylko administratorzy (wymaga admin 8.1.0 i js-controller 7.2.5); sekrety maskowane w skryptach, plikach i URL; limity i komunikaty o tym, czego nie odczytano; obiekty odczytywane blokami",
+                "uk": "Читає об’єкти та файли лише на запит і видаляє їх через заданий час; вкладку можуть використовувати лише адміністратори (потрібні admin 8.1.0 і js-controller 7.2.5); секрети маскуються у скриптах, файлах і URL; обмеження та повідомлення про непрочитане; об’єкти читаються блоками",
+                "zh-cn": "仅在需要时读取对象和文件，并在设定时间后释放；只有管理员可以使用该选项卡（需要 admin 8.1.0 和 js-controller 7.2.5）；在脚本、文件和 URL 中屏蔽机密信息；对无法读取的内容设置限制并给出提示；按块读取对象"
+            },
             "0.2.5": {
                 "en": "Tab uses the system language (11 languages); log messages in English; settings checked in code; documentation in doc/",
                 "de": "Tab nutzt die Systemsprache (11 Sprachen); Log-Meldungen auf Englisch; Einstellungen im Code geprüft; Dokumentation in doc/",
