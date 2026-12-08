@@ -28,7 +28,7 @@
 
 1. Adapter installieren und eine Instanz anlegen.
 2. Im Admin links den Menüpunkt **Object Radar** öffnen.
-3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read in 2.1 s (25 blocks): 12345 objects (…); 678 searchable (…)`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
+3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read in 2.1 s (25 blocks): 12345 objects, 678 searchable`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
 
     ![Startbild des Tabs: noch nichts eingelesen](../img/de/start.png)
 
@@ -152,18 +152,18 @@ Die Vorschau zeigt den ganzen Quelltext mit Zeilennummern. Zeilen mit der ID sin
 
 ## Wo gesucht wird
 
-| Ort                     | Was                                                                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einstellungen am Objekt | `common.custom` – History, InfluxDB, SQL, Lovelace, … (abgeschaltete Einträge werden ausgelassen)                                                    |
-| Skripte                 | JavaScript, TypeScript und Blockly (`script.js.*`)                                                                                                   |
-| Aliase                  | `common.alias.id`, auch getrennte Lese- und Schreib-ID                                                                                               |
-| Räume / Funktionen      | Mitglieder von `enum.*`                                                                                                                              |
-| Szenen                  | `scene.*`                                                                                                                                            |
-| Lovelace                | Konfiguration und Dateien – auch über die **Entity** des Objekts (`switch.Wohnzimmer_Licht`), wenn sie in den Lovelace-Einstellungen am Objekt steht |
-| VIS / VIS-2             | Projektdateien                                                                                                                                       |
-| Adapter-Einstellungen   | `native` aller Instanzen (telegram, alexa, …)                                                                                                        |
-| Sonstige Objekte        | alle übrigen Objekte mit `common` und `native` (Diagramme, Vorlagen, …)                                                                              |
-| Dateien                 | Textdateien im Dateispeicher aller Adapter (ohne ihre Oberfläche in `<adapter>.admin`)                                                               |
+| Ort                     | Was                                                                                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellungen am Objekt | `common.custom` – History, InfluxDB, SQL, Lovelace, … (abgeschaltete Einträge werden ausgelassen)                                                                                                       |
+| Skripte                 | JavaScript, TypeScript und Blockly (`script.js.*`)                                                                                                                                                      |
+| Aliase                  | `common.alias.id`, auch getrennte Lese- und Schreib-ID                                                                                                                                                  |
+| Räume / Funktionen      | Mitglieder von `enum.*`                                                                                                                                                                                 |
+| Szenen                  | `scene.*`                                                                                                                                                                                               |
+| Lovelace                | Konfiguration und Dateien – auch über die **Entity** des Objekts (`switch.Wohnzimmer_Licht`), wenn sie in den Lovelace-Einstellungen am Objekt steht                                                    |
+| VIS / VIS-2             | Projektdateien                                                                                                                                                                                          |
+| Adapter-Einstellungen   | `native` aller Instanzen (telegram, alexa, …)                                                                                                                                                           |
+| Sonstige Objekte        | alle übrigen Objekte mit `common` und `native` (Diagramme, Vorlagen, …)                                                                                                                                 |
+| Dateien                 | Textdateien im Dateispeicher aller Adapter (ohne ihre Oberfläche in `<adapter>.admin`): `.json`, `.js`, `.mjs`, `.cjs`, `.ts`, `.html`, `.yaml`, `.txt`, `.xml`, `.md`, `.csv`, `.cfg`, `.conf`, `.ini` |
 
 Eine ID wird nur als Ganzes gefunden: `x.0.a.1` wird nicht in `x.0.a.10` gefunden.
 
@@ -187,7 +187,7 @@ Nicht gefunden werden:
 - Dateien, die größer als die eingestellte Grenze sind, Dateien und Ordner, die sich nicht lesen lassen, Ordner, die tiefer als 6 Ebenen verschachtelt sind, und alle Dateien nach Erreichen der Grenze für alle Dateien zusammen
 - Objekte vom Typ State, Channel, Device und Folder werden nicht als Fundort durchsucht – sie nennen fast nur sich selbst (Aliase und die Einstellungen am gesuchten Objekt schon)
 
-Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“). **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
+Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“) – bei weniger als 5 Dateien mit Namen und Größe. Im Log der Instanz steht jede übersprungene Datei einzeln (bis zu 20, der Rest wird gezählt), dazu der Wert, auf den „Dateien größer als … KB überspringen“ gesetzt werden muss, damit sie mit eingelesen werden. **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
 
 ## Einstellungen
 

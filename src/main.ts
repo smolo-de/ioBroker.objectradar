@@ -4,10 +4,10 @@
  * other objects and the files of the adapters. Read only - nothing is changed.
  */
 
-import { keepMinutes, maxFileKb, maxTotalMb } from './lib/config';
-import { MAX_DEPTH, readFiles, userStorages, type FileGaps } from './lib/files';
+import { keepMinutes, MAX_FILE_KB, maxFileKb, maxTotalMb } from './lib/config';
+import { readFiles, userStorages, type FileGaps } from './lib/files';
 import { mapLimit } from './lib/limit';
-import { countBy, duration, formatCounts, size, storageOf } from './lib/summary';
+import { countBy, duration, filesLog, listLines, objectsLog } from './lib/summary';
 import * as utils from '@iobroker/adapter-core';
 import { setFlagsFromString } from 'node:v8';
 import { runInNewContext } from 'node:vm';
@@ -373,9 +373,10 @@ class ObjectRadar extends utils.Adapter {
         this.scannedAt.objects = Date.now();
         const types = countBy([...index.ids.values()].map(info => info.type));
         const kinds = countBy([...index.places.values()].map(place => place.kind));
-        this.log.info(
-            `Objects read in ${duration(Date.now() - started)} (${ranges.length} blocks): ${index.ids.size} objects (${formatCounts(types)}); ${index.places.size} searchable (${formatCounts(kinds)})`,
-        );
+        // one line per fact - a single long line is hard to read in the log
+        for (const line of objectsLog(Date.now() - started, ranges.length, types, kinds)) {
+            this.log.info(line);
+        }
     }
 
     /** Reads the text files of all adapter storages (VIS projects, lovelace, …) */
@@ -397,8 +398,11 @@ class ObjectRadar extends utils.Adapter {
                 progress.phase = 'files';
                 progress.storageCount = storages.length;
             }
-            this.log.info(`Reading the files of ${storages.length} adapters: ${storages.join(', ') || 'none'}`);
-            const { places, gaps, bytes } = await readFiles(storages, {
+            this.log.info(`Reading the files of ${storages.length} storages`);
+            for (const line of listLines('storages', storages)) {
+                this.log.info(line);
+            }
+            const { places, gaps, bytes, perStorage } = await readFiles(storages, {
                 readDir: (storage, dir) => this.readDirAsync(storage, dir),
                 readFile: (storage, path) => this.readFileAsync(storage, path),
                 maxFileBytes: maxFileKb(cfg.maxFileKb) * 1024,
@@ -420,19 +424,21 @@ class ObjectRadar extends utils.Adapter {
             this.filePlaces = places;
             this.fileGaps = gaps;
             this.scannedAt.files = Date.now();
-            const notes = [
-                gaps.tooLarge && `${gaps.tooLarge} skipped as too large`,
-                gaps.unreadable && `${gaps.unreadable} not readable`,
-                gaps.tooDeep && `${gaps.tooDeep} folders deeper than ${MAX_DEPTH} levels not searched`,
-            ].filter(Boolean);
-            const perStorage = countBy([...places.keys()].map(storageOf));
-            this.log.info(
-                `Files read in ${duration(Date.now() - started)}: ${places.size} files, ${size(bytes)} (${formatCounts(perStorage)})${notes.length ? ` - ${notes.join(', ')}` : ''}`,
-            );
-            if (gaps.limitReached) {
-                this.log.warn(
-                    `Reading the files stopped at the limit of ${maxTotalMb(cfg.maxTotalMb)} MB for all files - the files after it are not searched (setting of the instance)`,
-                );
+            const { info, warn } = filesLog({
+                ms: Date.now() - started,
+                files: places.size,
+                bytes,
+                perStorage,
+                gaps,
+                maxFileKb: maxFileKb(cfg.maxFileKb),
+                maxFileKbLimit: MAX_FILE_KB,
+                maxTotalMb: maxTotalMb(cfg.maxTotalMb),
+            });
+            for (const line of info) {
+                this.log.info(line);
+            }
+            for (const line of warn) {
+                this.log.warn(line);
             }
         } finally {
             this.scanning = false;

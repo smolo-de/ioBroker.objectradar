@@ -131,6 +131,10 @@
     "gapUnreadable": "{n} nicht lesbar",
     "gapDeep": "{n} Ordner zu tief verschachtelt",
     "gapLimit": "Grenze für alle Dateien erreicht – weitere Dateien fehlen",
+    "gapWhyLarge": "zu groß ({size})",
+    "gapWhyUnreadable": "nicht lesbar",
+    "gapWhyDeep": "zu tief verschachtelt",
+    "gapHintKb": "Zum Einlesen in den Einstellungen der Instanz „Dateien größer als … KB überspringen“ auf mindestens {kb} setzen",
     "noConnection": "Keine Verbindung zum Admin – prüfen, ob der Admin läuft, und die Seite neu laden.",
     "requestTimeout": "{name}: keine Antwort nach {s} s – läuft die Instanz?"
 }

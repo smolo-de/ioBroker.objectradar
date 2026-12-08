@@ -131,6 +131,10 @@
     "gapUnreadable": "{n} 个无法读取",
     "gapDeep": "{n} 个文件夹嵌套过深",
     "gapLimit": "已达到所有文件的总上限——其余文件缺失",
+    "gapWhyLarge": "过大（{size}）",
+    "gapWhyUnreadable": "无法读取",
+    "gapWhyDeep": "嵌套过深",
+    "gapHintKb": "如需读取，请在实例设置中将“跳过大于……KB 的文件”设为至少 {kb}",
     "noConnection": "无法连接到 admin——请检查 admin 是否正在运行，然后重新加载页面。",
     "requestTimeout": "{name}：{s} 秒后仍无响应——实例是否在运行？"
 }

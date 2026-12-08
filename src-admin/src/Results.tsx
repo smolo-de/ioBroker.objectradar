@@ -13,7 +13,7 @@ import {
 import React from 'react';
 import type { Hit, PlaceKind } from '../../src/lib/search';
 import type { Connection } from './connection';
-import { gapParts, type FileGaps } from './gaps';
+import { fileSize, gapParts, namedSkips, neededKb, type FileGaps, type SkippedFile } from './gaps';
 import { t, translated, type TextKey } from './i18n';
 import { useStored } from './persist';
 
@@ -48,6 +48,45 @@ export interface Result {
 export function gapsText(gaps: FileGaps | undefined): string {
     const parts = gapParts(gaps).map(p => (p.n === undefined ? t(p.key) : t(p.key, { n: p.n.toLocaleString() })));
     return parts.length ? t('gaps', { list: parts.join(' · ') }) : '';
+}
+
+/**
+ * Why a file was skipped, in words
+ *
+ * @param f - skipped file
+ */
+function skipWhy(f: SkippedFile): string {
+    if (f.reason === 'tooLarge') {
+        return t('gapWhyLarge', { size: f.size === undefined ? '?' : fileSize(f.size) });
+    }
+    return t(f.reason === 'unreadable' ? 'gapWhyUnreadable' : 'gapWhyDeep');
+}
+
+/**
+ * What the reading missed: the counts, the files by name when they are few, and the value of the
+ * setting that reads the files skipped as too large
+ *
+ * @param props - props
+ * @param props.gaps - gaps of the last reading
+ */
+function GapsNotice({ gaps }: { gaps: FileGaps | undefined }): React.JSX.Element {
+    const named = namedSkips(gaps);
+    const kb = neededKb(gaps);
+    return (
+        <Alert severity="warning">
+            {gapsText(gaps)}
+            {named.length > 0 && (
+                <ul className="or-gap-list">
+                    {named.map(f => (
+                        <li key={f.location}>
+                            <code>{f.location}</code> – {skipWhy(f)}
+                        </li>
+                    ))}
+                </ul>
+            )}
+            {kb !== undefined && <div>{t('gapHintKb', { kb: kb.toLocaleString() })}</div>}
+        </Alert>
+    );
 }
 
 export const ICONS: Record<PlaceKind, string> = {
@@ -899,7 +938,7 @@ export function Results(props: { result: Result; socket: Connection }): React.JS
                     </div>
                     {!result.exists && <Alert severity="warning">{t('notExists')}</Alert>}
                     {result.reading && <Alert severity="warning">{t('readingNow')}</Alert>}
-                    {gapsText(result.fileGaps) && <Alert severity="warning">{gapsText(result.fileGaps)}</Alert>}
+                    {gapsText(result.fileGaps) && <GapsNotice gaps={result.fileGaps} />}
                     {exact.length === 0 && maybe.length === 0 && (
                         <Alert severity="info">
                             <b>{t('noHits')}</b>

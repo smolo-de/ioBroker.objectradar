@@ -131,6 +131,10 @@
     "gapUnreadable": "{n} niet leesbaar",
     "gapDeep": "{n} mappen te diep genest",
     "gapLimit": "limiet voor alle bestanden bereikt – verdere bestanden ontbreken",
+    "gapWhyLarge": "te groot ({size})",
+    "gapWhyUnreadable": "niet leesbaar",
+    "gapWhyDeep": "te diep genest",
+    "gapHintKb": "Om ze te lezen: zet „Bestanden groter dan … KB overslaan” in de instellingen van de instantie op minstens {kb}",
     "noConnection": "Geen verbinding met de admin – controleer of de admin draait en laad de pagina opnieuw.",
     "requestTimeout": "{name}: geen antwoord na {s} s – draait de instantie?"
 }

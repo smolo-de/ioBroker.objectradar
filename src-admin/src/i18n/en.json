@@ -131,6 +131,10 @@
     "gapUnreadable": "{n} not readable",
     "gapDeep": "{n} folders nested too deeply",
     "gapLimit": "limit for all files reached – further files are missing",
+    "gapWhyLarge": "too large ({size})",
+    "gapWhyUnreadable": "not readable",
+    "gapWhyDeep": "nested too deeply",
+    "gapHintKb": "To read them, set “Skip files larger than … KB” in the settings of the instance to at least {kb}",
     "noConnection": "No connection to the admin – check that the admin is running and reload the page.",
     "requestTimeout": "{name}: no answer after {s} s – is the instance running?"
 }

@@ -131,6 +131,10 @@
     "gapUnreadable": "{n} illisibles",
     "gapDeep": "{n} dossiers trop imbriqués",
     "gapLimit": "limite pour l’ensemble des fichiers atteinte – d’autres fichiers manquent",
+    "gapWhyLarge": "trop volumineux ({size})",
+    "gapWhyUnreadable": "illisible",
+    "gapWhyDeep": "trop imbriqué",
+    "gapHintKb": "Pour les lire, réglez « Ignorer les fichiers de plus de … Ko » dans les paramètres de l’instance sur au moins {kb}",
     "noConnection": "Pas de connexion à l'admin – vérifiez que l'admin fonctionne et rechargez la page.",
     "requestTimeout": "{name} : pas de réponse après {s} s – l'instance fonctionne-t-elle ?"
 }

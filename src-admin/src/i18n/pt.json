@@ -131,6 +131,10 @@
     "gapUnreadable": "{n} ilegíveis",
     "gapDeep": "{n} pastas aninhadas demais",
     "gapLimit": "limite para todos os arquivos atingido – faltam outros arquivos",
+    "gapWhyLarge": "grande demais ({size})",
+    "gapWhyUnreadable": "ilegível",
+    "gapWhyDeep": "aninhado demais",
+    "gapHintKb": "Para lê-los, defina “Ignorar ficheiros maiores que … KB” nas configurações da instância para pelo menos {kb}",
     "noConnection": "Sem conexão com o admin – verifique se o admin está em execução e recarregue a página.",
     "requestTimeout": "{name}: sem resposta após {s} s – a instância está em execução?"
 }
