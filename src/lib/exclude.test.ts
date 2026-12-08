@@ -56,10 +56,24 @@ describe('exclude', () => {
     });
 
     it('never saved gives the default, empty gives nothing, other types nothing', () => {
-        expect(parseExclude(undefined).map(p => p.text)).to.deep.equal(DEFAULT_EXCLUDE.split('\n'));
+        expect(parseExclude(undefined).map(p => p.text)).to.deep.equal(DEFAULT_EXCLUDE.map(r => r.pattern));
         expect(parseExclude(null).length).to.equal(4);
         expect(parseExclude('')).to.deep.equal([]);
+        expect(parseExclude([])).to.deep.equal([]);
         expect(parseExclude(42)).to.deep.equal([]);
+    });
+
+    it('takes the active rows of the table, ignores inactive and broken ones', () => {
+        const patterns = parseExclude([
+            { active: true, pattern: 'vis', desc: 'program files' },
+            { active: false, pattern: 'vis-2', desc: 'switched off' },
+            { pattern: 'icons-*' },
+            { active: true, pattern: 42 },
+            null,
+            'text',
+            { active: true, pattern: '  ', desc: 'empty' },
+        ]);
+        expect(patterns.map(p => p.text)).to.deep.equal(['vis', 'icons-*']);
     });
 
     it('reads at most MAX_PATTERNS patterns', () => {

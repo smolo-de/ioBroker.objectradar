@@ -4,6 +4,9 @@
     "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Eingelesene Daten … Minuten nach dem Einlesen verwerfen (0 = behalten, bis die Instanz stoppt)",
     "Skip files larger than … KB": "Dateien größer als … KB überspringen",
     "Stop reading files at … MB for all files together (0 = no limit)": "Einlesen der Dateien bei … MB für alle Dateien zusammen beenden (0 = keine Grenze)",
-    "Leave out these files and folders (one pattern per line)": "Diese Dateien und Ordner auslassen (ein Muster pro Zeile)",
-    "Checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders, # = comment. Empty = read everything.": "Geprüft gegen Speicher/Pfad wie im Log: vis = der ganze Speicher vis (nicht vis.0), icons-* = alle Speicher, die mit icons- beginnen, home3d/vendor = ein Ordner mit allem darin, **/*.min.js = solche Dateien in jedem Ordner. * = beliebige Zeichen innerhalb eines Namens, ** = beliebige Ordner, # = Kommentar. Leer = alles einlesen."
+    "Leave out these files and folders": "Diese Dateien und Ordner auslassen",
+    "Pattern checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders. Only active rows count; no rows = read everything.": "Muster, geprüft gegen Speicher/Pfad wie im Log: vis = der ganze Speicher vis (nicht vis.0), icons-* = alle Speicher, die mit icons- beginnen, home3d/vendor = ein Ordner mit allem darin, **/*.min.js = solche Dateien in jedem Ordner. * = beliebige Zeichen innerhalb eines Namens, ** = beliebige Ordner. Nur aktive Zeilen zählen; keine Zeilen = alles einlesen.",
+    "Active": "Aktiv",
+    "Pattern": "Muster",
+    "Description": "Beschreibung"
 }

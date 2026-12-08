@@ -4,6 +4,9 @@
     "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Ingelezen gegevens … minuten na het inlezen verwijderen (0 = bewaren tot de instantie stopt)",
     "Skip files larger than … KB": "Bestanden groter dan … KB overslaan",
     "Stop reading files at … MB for all files together (0 = no limit)": "Stoppen met het lezen van bestanden bij … MB voor alle bestanden samen (0 = geen limiet)",
-    "Leave out these files and folders (one pattern per line)": "Deze bestanden en mappen overslaan (één patroon per regel)",
-    "Checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders, # = comment. Empty = read everything.": "Vergeleken met opslag/pad zoals in het log: vis = de hele opslag vis (niet vis.0), icons-* = alle opslagen die met icons- beginnen, home3d/vendor = een map met alles erin, **/*.min.js = zulke bestanden in elke map. * = willekeurige tekens binnen een naam, ** = willekeurige mappen, # = commentaar. Leeg = alles inlezen."
+    "Leave out these files and folders": "Deze bestanden en mappen overslaan",
+    "Pattern checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders. Only active rows count; no rows = read everything.": "Patroon vergeleken met opslag/pad zoals in het log: vis = de hele opslag vis (niet vis.0), icons-* = alle opslagen die met icons- beginnen, home3d/vendor = een map met alles erin, **/*.min.js = zulke bestanden in elke map. * = willekeurige tekens binnen een naam, ** = willekeurige mappen. Alleen actieve regels tellen; geen regels = alles inlezen.",
+    "Active": "Actief",
+    "Pattern": "Patroon",
+    "Description": "Beschrijving"
 }

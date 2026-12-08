@@ -4,6 +4,9 @@
     "Drop the read data … minutes after reading (0 = keep until the instance stops)": "读取后 … 分钟释放已读取的数据（0 = 保留直到实例停止）",
     "Skip files larger than … KB": "跳过大于……KB 的文件",
     "Stop reading files at … MB for all files together (0 = no limit)": "所有文件合计达到 … MB 时停止读取文件（0 = 无限制）",
-    "Leave out these files and folders (one pattern per line)": "跳过这些文件和文件夹（每行一个模式）",
-    "Checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders, # = comment. Empty = read everything.": "按日志中的 存储/路径 进行匹配：vis = 整个 vis 存储（不含 vis.0），icons-* = 所有以 icons- 开头的存储，home3d/vendor = 某个文件夹及其全部内容，**/*.min.js = 任意文件夹中的此类文件。* = 名称内的任意字符，** = 任意文件夹，# = 注释。留空 = 读取全部。"
+    "Leave out these files and folders": "跳过这些文件和文件夹",
+    "Pattern checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders. Only active rows count; no rows = read everything.": "模式按日志中的 存储/路径 进行匹配：vis = 整个 vis 存储（不含 vis.0），icons-* = 所有以 icons- 开头的存储，home3d/vendor = 某个文件夹及其全部内容，**/*.min.js = 任意文件夹中的此类文件。* = 名称内的任意字符，** = 任意文件夹。只有启用的行才生效；没有行 = 读取全部。",
+    "Active": "启用",
+    "Pattern": "模式",
+    "Description": "说明"
 }

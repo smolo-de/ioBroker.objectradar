@@ -4,6 +4,9 @@
     "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Odrzuć wczytane dane … minut po wczytaniu (0 = zachowaj do zatrzymania instancji)",
     "Skip files larger than … KB": "Pomijaj pliki większe niż … KB",
     "Stop reading files at … MB for all files together (0 = no limit)": "Zakończ odczyt plików przy … MB dla wszystkich plików razem (0 = bez limitu)",
-    "Leave out these files and folders (one pattern per line)": "Pomijaj te pliki i foldery (jeden wzorzec w wierszu)",
-    "Checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders, # = comment. Empty = read everything.": "Porównywane z magazyn/ścieżka jak w logu: vis = cały magazyn vis (nie vis.0), icons-* = wszystkie magazyny zaczynające się od icons-, home3d/vendor = folder z całą zawartością, **/*.min.js = takie pliki w dowolnym folderze. * = dowolne znaki w obrębie nazwy, ** = dowolne foldery, # = komentarz. Puste = czytaj wszystko."
+    "Leave out these files and folders": "Pomijaj te pliki i foldery",
+    "Pattern checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders. Only active rows count; no rows = read everything.": "Wzorzec porównywany z magazyn/ścieżka jak w logu: vis = cały magazyn vis (nie vis.0), icons-* = wszystkie magazyny zaczynające się od icons-, home3d/vendor = folder z całą zawartością, **/*.min.js = takie pliki w dowolnym folderze. * = dowolne znaki w obrębie nazwy, ** = dowolne foldery. Liczą się tylko aktywne wiersze; brak wierszy = czytaj wszystko.",
+    "Active": "Aktywny",
+    "Pattern": "Wzorzec",
+    "Description": "Opis"
 }

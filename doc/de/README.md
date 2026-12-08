@@ -194,15 +194,15 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 
 > **Tipp:** Object Radar liest Objekte und Dateien erst ein, wenn du im Tab **Daten aus System auslesen** klickst, und verwirft sie die eingestellte Zeit nach dem Einlesen wieder (ein Klick auf den Countdown verlängert). Die Instanz kann einfach weiterlaufen – stoppen, um Speicher zu sparen, ist nicht mehr nötig. Das Einlesen dauert je nach System einige Sekunden.
 
-| Einstellung                                          | Standard                                 | Bedeutung                                      |
-| ---------------------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
-| Dateien der Adapter durchsuchen                      | an                                       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
-| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30                                       | 0 = behalten, bis die Instanz stoppt           |
-| Dateien überspringen größer als … KB                 | 5120                                     | sehr große Dateien auslassen                   |
-| Einlesen der Dateien bei … MB beenden                | 200                                      | Grenze für alle Dateien zusammen, 0 = keine    |
-| Diese Dateien und Ordner auslassen                   | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | ein Muster pro Zeile, siehe unten              |
+| Einstellung                                          | Standard                                 | Bedeutung                                          |
+| ---------------------------------------------------- | ---------------------------------------- | -------------------------------------------------- |
+| Dateien der Adapter durchsuchen                      | an                                       | Textdateien (VIS, Lovelace, …) mit durchsuchen     |
+| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30                                       | 0 = behalten, bis die Instanz stoppt               |
+| Dateien überspringen größer als … KB                 | 5120                                     | sehr große Dateien auslassen                       |
+| Einlesen der Dateien bei … MB beenden                | 200                                      | Grenze für alle Dateien zusammen, 0 = keine        |
+| Diese Dateien und Ordner auslassen                   | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | Tabelle: Aktiv, Muster, Beschreibung – siehe unten |
 
-**Dateien und Ordner auslassen:** Jede Zeile ist ein Muster, geprüft gegen `Speicher/Pfad` – so, wie die Dateien im Log stehen. Ein Muster trifft die Datei oder den Ordner selbst und alles darunter; ausgelassene Ordner werden gar nicht erst geöffnet.
+**Dateien und Ordner auslassen:** Eine Tabelle mit einer Zeile pro Muster: **Aktiv** schaltet die Zeile ein oder aus, ohne sie zu löschen, die **Beschreibung** ist nur für dich. Jedes Muster wird geprüft gegen `Speicher/Pfad` – so, wie die Dateien im Log stehen. Ein Muster trifft die Datei oder den Ordner selbst und alles darunter; ausgelassene Ordner werden gar nicht erst geöffnet.
 
 | Muster                                  | lässt aus                                                                                         |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -212,7 +212,7 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 | `**/*.min.js`                           | alle minifizierten Bibliotheken, in jedem Ordner                                                  |
 | `vis.0/main/alt-*.json`                 | einzelne Dateien                                                                                  |
 
-`*` steht für beliebige Zeichen innerhalb eines Namens, `**` für beliebig viele Ordner, `?` für ein Zeichen. Leere Zeilen und Zeilen mit `#` am Anfang zählen nicht. Ist das Feld leer, wird alles eingelesen. Was ausgelassen wurde, steht im Log (je Muster, auch „matched nothing“) und neutral in der Statuszeile des Tabs („Laut Einstellung ausgelassen: …“) – das ist gewollt und zählt nicht zu „Nicht alles durchsucht“.
+`*` steht für beliebige Zeichen innerhalb eines Namens, `**` für beliebig viele Ordner, `?` für ein Zeichen. Nur aktive Zeilen zählen. Ohne aktive Zeile wird alles eingelesen. Was ausgelassen wurde, steht im Log (je Muster, auch „matched nothing“) und neutral in der Statuszeile des Tabs („Laut Einstellung ausgelassen: …“) – das ist gewollt und zählt nicht zu „Nicht alles durchsucht“.
 
 ## Häufige Fragen
 

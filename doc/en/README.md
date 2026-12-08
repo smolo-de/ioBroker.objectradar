@@ -194,15 +194,15 @@ What was skipped while reading is shown by the tab next to the result and in the
 
 > **Tip:** Object Radar only reads objects and files when you click **Read data from the system** in the tab, and drops them again the set time after reading (a click on the countdown extends it). The instance can simply keep running – there is no need to stop it to save memory. Reading takes a few seconds depending on the system.
 
-| Setting                                    | Default                                  | Meaning                                   |
-| ------------------------------------------ | ---------------------------------------- | ----------------------------------------- |
-| Search the files of the adapters           | on                                       | also search text files (VIS, Lovelace, …) |
-| Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops         |
-| Skip files larger than … KB                | 5120                                     | leave out very large files                |
-| Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none    |
-| Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | one pattern per line, see below           |
+| Setting                                    | Default                                  | Meaning                                         |
+| ------------------------------------------ | ---------------------------------------- | ----------------------------------------------- |
+| Search the files of the adapters           | on                                       | also search text files (VIS, Lovelace, …)       |
+| Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops               |
+| Skip files larger than … KB                | 5120                                     | leave out very large files                      |
+| Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none          |
+| Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
 
-**Leave out files and folders:** each line is a pattern, checked against `storage/path` – as the log names the files. A pattern matches the file or folder itself and everything below it; folders left out are not opened at all.
+**Leave out files and folders:** a table with one row per pattern: **Active** switches the row on or off without deleting it, the **Description** is only for you. Each pattern is checked against `storage/path` – as the log names the files. A pattern matches the file or folder itself and everything below it; folders left out are not opened at all.
 
 | Pattern                               | leaves out                                                                                  |
 | ------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -212,7 +212,7 @@ What was skipped while reading is shown by the tab next to the result and in the
 | `**/*.min.js`                         | all minified libraries, in any folder                                                       |
 | `vis.0/main/alt-*.json`               | single files                                                                                |
 
-`*` stands for any characters within a name, `**` for any number of folders, `?` for one character. Empty lines and lines starting with `#` do not count. If the field is empty, everything is read. What was left out is in the log (per pattern, also "matched nothing") and, neutral, in the status line of the tab ("Left out by setting: …") – it is wanted and does not count as "Not everything was searched".
+`*` stands for any characters within a name, `**` for any number of folders, `?` for one character. Only active rows count. Without an active row, everything is read. What was left out is in the log (per pattern, also "matched nothing") and, neutral, in the status line of the tab ("Left out by setting: …") – it is wanted and does not count as "Not everything was searched".
 
 ## FAQ
 
