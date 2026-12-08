@@ -13,7 +13,7 @@ import {
 import React from 'react';
 import type { Hit, PlaceKind } from '../../src/lib/search';
 import type { Connection } from './connection';
-import { fileSize, gapParts, namedSkips, neededKb, type FileGaps, type SkippedFile } from './gaps';
+import { excludedParts, fileSize, gapParts, namedSkips, neededKb, type FileGaps, type SkippedFile } from './gaps';
 import { t, translated, type TextKey } from './i18n';
 import { useStored } from './persist';
 
@@ -48,6 +48,16 @@ export interface Result {
 export function gapsText(gaps: FileGaps | undefined): string {
     const parts = gapParts(gaps).map(p => (p.n === undefined ? t(p.key) : t(p.key, { n: p.n.toLocaleString() })));
     return parts.length ? t('gaps', { list: parts.join(' · ') }) : '';
+}
+
+/**
+ * What the setting "Leave out these files and folders" left out, empty if nothing - wanted, no gap
+ *
+ * @param gaps - gaps of the last reading
+ */
+export function excludedText(gaps: FileGaps | undefined): string {
+    const parts = excludedParts(gaps).map(p => t(p.key, { n: p.n.toLocaleString() }));
+    return parts.length ? t('excluded', { list: parts.join(', ') }) : '';
 }
 
 /**

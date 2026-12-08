@@ -135,6 +135,10 @@
     "gapWhyUnreadable": "illisible",
     "gapWhyDeep": "trop imbriqué",
     "gapHintKb": "Pour les lire, réglez « Ignorer les fichiers de plus de … Ko » dans les paramètres de l’instance sur au moins {kb}",
+    "excluded": "Ignoré selon le réglage : {list}",
+    "exStorages": "{n} stockages",
+    "exFolders": "{n} dossiers",
+    "exFiles": "{n} fichiers",
     "noConnection": "Pas de connexion à l'admin – vérifiez que l'admin fonctionne et rechargez la page.",
     "requestTimeout": "{name} : pas de réponse après {s} s – l'instance fonctionne-t-elle ?"
 }

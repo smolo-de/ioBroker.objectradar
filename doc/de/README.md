@@ -185,6 +185,7 @@ Nicht gefunden werden:
 - Lovelace-Entities, die Lovelace nur automatisch ableitet (ohne Lovelace-Einstellungen am Objekt)
 - Daten außerhalb von ioBroker, z. B. Node-RED-Flows auf der Platte oder Grafana
 - Dateien, die größer als die eingestellte Grenze sind, Dateien und Ordner, die sich nicht lesen lassen, Ordner, die tiefer als 6 Ebenen verschachtelt sind, und alle Dateien nach Erreichen der Grenze für alle Dateien zusammen
+- Dateien und Ordner, die unter **Diese Dateien und Ordner auslassen** stehen – standardmäßig die Programmdateien von vis, vis-2 und der Icon-Adapter sowie alle `*.min.js`
 - Objekte vom Typ State, Channel, Device und Folder werden nicht als Fundort durchsucht – sie nennen fast nur sich selbst (Aliase und die Einstellungen am gesuchten Objekt schon)
 
 Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“) – bei weniger als 5 Dateien mit Namen und Größe. Im Log der Instanz steht jede übersprungene Datei einzeln (bis zu 20, der Rest wird gezählt), dazu der Wert, auf den „Dateien größer als … KB überspringen“ gesetzt werden muss, damit sie mit eingelesen werden. **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
@@ -193,12 +194,25 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 
 > **Tipp:** Object Radar liest Objekte und Dateien erst ein, wenn du im Tab **Daten aus System auslesen** klickst, und verwirft sie die eingestellte Zeit nach dem Einlesen wieder (ein Klick auf den Countdown verlängert). Die Instanz kann einfach weiterlaufen – stoppen, um Speicher zu sparen, ist nicht mehr nötig. Das Einlesen dauert je nach System einige Sekunden.
 
-| Einstellung                                          | Standard | Bedeutung                                      |
-| ---------------------------------------------------- | -------- | ---------------------------------------------- |
-| Dateien der Adapter durchsuchen                      | an       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
-| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30       | 0 = behalten, bis die Instanz stoppt           |
-| Dateien überspringen größer als … KB                 | 5120     | sehr große Dateien auslassen                   |
-| Einlesen der Dateien bei … MB beenden                | 200      | Grenze für alle Dateien zusammen, 0 = keine    |
+| Einstellung                                          | Standard                                 | Bedeutung                                      |
+| ---------------------------------------------------- | ---------------------------------------- | ---------------------------------------------- |
+| Dateien der Adapter durchsuchen                      | an                                       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
+| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30                                       | 0 = behalten, bis die Instanz stoppt           |
+| Dateien überspringen größer als … KB                 | 5120                                     | sehr große Dateien auslassen                   |
+| Einlesen der Dateien bei … MB beenden                | 200                                      | Grenze für alle Dateien zusammen, 0 = keine    |
+| Diese Dateien und Ordner auslassen                   | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | ein Muster pro Zeile, siehe unten              |
+
+**Dateien und Ordner auslassen:** Jede Zeile ist ein Muster, geprüft gegen `Speicher/Pfad` – so, wie die Dateien im Log stehen. Ein Muster trifft die Datei oder den Ordner selbst und alles darunter; ausgelassene Ordner werden gar nicht erst geöffnet.
+
+| Muster                                  | lässt aus                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `vis`                                   | den ganzen Speicher `vis` (die Programmdateien des Adapters) – nicht `vis.0` mit deinen Projekten |
+| `icons-*`                               | alle Speicher, die mit `icons-` beginnen                                                          |
+| `home3d/vendor` oder `home3d/vendor/**` | einen Ordner mit allem darin                                                                      |
+| `**/*.min.js`                           | alle minifizierten Bibliotheken, in jedem Ordner                                                  |
+| `vis.0/main/alt-*.json`                 | einzelne Dateien                                                                                  |
+
+`*` steht für beliebige Zeichen innerhalb eines Namens, `**` für beliebig viele Ordner, `?` für ein Zeichen. Leere Zeilen und Zeilen mit `#` am Anfang zählen nicht. Ist das Feld leer, wird alles eingelesen. Was ausgelassen wurde, steht im Log (je Muster, auch „matched nothing“) und neutral in der Statuszeile des Tabs („Laut Einstellung ausgelassen: …“) – das ist gewollt und zählt nicht zu „Nicht alles durchsucht“.
 
 ## Häufige Fragen
 

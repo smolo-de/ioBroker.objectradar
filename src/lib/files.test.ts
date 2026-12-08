@@ -1,4 +1,5 @@
 import { expect } from 'chai';
+import { parseExclude } from './exclude';
 import { MAX_DEPTH, MAX_LISTED, readFiles, TEXT_FILE, userStorages, type DirEntry, type FileReader } from './files';
 
 /** Folder of the fake storage: name -> content (string = file, object = folder, Error = not readable) */
@@ -84,13 +85,29 @@ describe('files', () => {
         expect(places.get('vis-2.0/main/vis-views.json')?.kind).to.equal('vis');
         expect(places.get('lovelace.0/cards.yaml')?.kind).to.equal('lovelace');
         expect(places.get('backitup.0/notes.txt')?.kind).to.equal('file');
-        expect(gaps).to.deep.equal({ tooLarge: 0, unreadable: 0, tooDeep: 0, limitReached: false, skipped: [] });
+        expect(gaps).to.deep.equal({
+            tooLarge: 0,
+            unreadable: 0,
+            tooDeep: 0,
+            limitReached: false,
+            skipped: [],
+            excluded: [],
+        });
     });
 
     it('skips the UI storages of the adapters', () => {
         expect(
             userStorages(
-                ['admin', 'web.0', 'objectradar.0', 'vis-2.admin', 'vis-2.0', 'lovelace.0', 'webui.0'],
+                [
+                    'admin',
+                    'web.0',
+                    'objectradar.0',
+                    'vis-2.admin',
+                    'vis-2.0',
+                    'lovelace.0',
+                    'webui.0',
+                    'system.meta.uuid',
+                ],
                 'objectradar.0',
             ),
         ).to.deep.equal(['vis-2.0', 'lovelace.0', 'webui.0']);
@@ -211,5 +228,40 @@ describe('files', () => {
         io.onProgress = n => seen.push(n);
         await readFiles(['a.0'], io);
         expect(seen).to.deep.equal([1, 2]);
+    });
+
+    it('leaves out storages, folders and files of the setting without opening them', async () => {
+        const io = fake({
+            vis: { 'app.js': 'x' },
+            'icons-mfd': { 'a.json': 'x' },
+            'vis.0': {
+                main: { 'vis-views.json': 'a.0.b', lib: { 'jquery.min.js': 'x' } },
+                old: { 'v1.json': 'x', deeper: { 'v2.json': 'x' } },
+            },
+        });
+        const opened: string[] = [];
+        const readDir = io.readDir;
+        io.readDir = (storage, dir) => {
+            opened.push(dir ? `${storage}/${dir}` : storage);
+            return readDir(storage, dir);
+        };
+        io.exclude = parseExclude('vis\nicons-*\n**/*.min.js\nvis.0/old/**\nnothing-here');
+        const { places, gaps } = await readFiles(['vis', 'icons-mfd', 'vis.0'], io);
+        expect([...places.keys()]).to.deep.equal(['vis.0/main/vis-views.json']);
+        expect(opened).to.deep.equal(['vis.0', 'vis.0/main', 'vis.0/main/lib']);
+        expect(gaps.excluded).to.deep.equal([
+            { pattern: 'vis', storages: 1, folders: 0, files: 0 },
+            { pattern: 'icons-*', storages: 1, folders: 0, files: 0 },
+            { pattern: '**/*.min.js', storages: 0, folders: 0, files: 1 },
+            { pattern: 'vis.0/old/**', storages: 0, folders: 1, files: 0 },
+            { pattern: 'nothing-here', storages: 0, folders: 0, files: 0 },
+        ]);
+        expect(gaps.tooLarge + gaps.unreadable + gaps.tooDeep).to.equal(0);
+    });
+
+    it('leaves out nothing without patterns', async () => {
+        const { places, gaps } = await readFiles(['vis'], fake({ vis: { 'app.js': 'x' } }));
+        expect(places.size).to.equal(1);
+        expect(gaps.excluded).to.deep.equal([]);
     });
 });

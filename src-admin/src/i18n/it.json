@@ -135,6 +135,10 @@
     "gapWhyUnreadable": "non leggibile",
     "gapWhyDeep": "annidato troppo in profondità",
     "gapHintKb": "Per leggerli, imposta “Salta i file più grandi di … KB” nelle impostazioni dell’istanza ad almeno {kb}",
+    "excluded": "Escluso dall'impostazione: {list}",
+    "exStorages": "{n} archivi",
+    "exFolders": "{n} cartelle",
+    "exFiles": "{n} file",
     "noConnection": "Nessuna connessione all'admin – verifica che l'admin sia in esecuzione e ricarica la pagina.",
     "requestTimeout": "{name}: nessuna risposta dopo {s} s – l'istanza è in esecuzione?"
 }

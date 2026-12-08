@@ -190,7 +190,8 @@
         "scanFiles": true,
         "keepMinutes": 30,
         "maxFileKb": 5120,
-        "maxTotalMb": 200
+        "maxTotalMb": 200,
+        "excludeFiles": "vis\nvis-2\nicons-*\n**/*.min.js"
     },
     "objects": [],
     "instanceObjects": []

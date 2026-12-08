@@ -135,6 +135,10 @@
     "gapWhyUnreadable": "niet leesbaar",
     "gapWhyDeep": "te diep genest",
     "gapHintKb": "Om ze te lezen: zet „Bestanden groter dan … KB overslaan” in de instellingen van de instantie op minstens {kb}",
+    "excluded": "Overgeslagen volgens instelling: {list}",
+    "exStorages": "{n} opslagen",
+    "exFolders": "{n} mappen",
+    "exFiles": "{n} bestanden",
     "noConnection": "Geen verbinding met de admin – controleer of de admin draait en laad de pagina opnieuw.",
     "requestTimeout": "{name}: geen antwoord na {s} s – draait de instantie?"
 }

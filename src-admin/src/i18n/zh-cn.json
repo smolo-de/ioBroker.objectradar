@@ -135,6 +135,10 @@
     "gapWhyUnreadable": "无法读取",
     "gapWhyDeep": "嵌套过深",
     "gapHintKb": "如需读取，请在实例设置中将“跳过大于……KB 的文件”设为至少 {kb}",
+    "excluded": "按设置跳过：{list}",
+    "exStorages": "{n} 个存储",
+    "exFolders": "{n} 个文件夹",
+    "exFiles": "{n} 个文件",
     "noConnection": "无法连接到 admin——请检查 admin 是否正在运行，然后重新加载页面。",
     "requestTimeout": "{name}：{s} 秒后仍无响应——实例是否在运行？"
 }

@@ -3,5 +3,7 @@
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "Pesquisar também nos ficheiros dos adaptadores (projetos VIS, Lovelace, modelos …)",
     "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Descartar os dados lidos … minutos após a leitura (0 = manter até a instância parar)",
     "Skip files larger than … KB": "Ignorar ficheiros maiores que … KB",
-    "Stop reading files at … MB for all files together (0 = no limit)": "Parar de ler arquivos em … MB para todos os arquivos juntos (0 = sem limite)"
+    "Stop reading files at … MB for all files together (0 = no limit)": "Parar de ler arquivos em … MB para todos os arquivos juntos (0 = sem limite)",
+    "Leave out these files and folders (one pattern per line)": "Ignorar estes ficheiros e pastas (um padrão por linha)",
+    "Checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders, # = comment. Empty = read everything.": "Comparado com armazenamento/caminho como no registo: vis = todo o armazenamento vis (não vis.0), icons-* = todos os armazenamentos que começam com icons-, home3d/vendor = uma pasta com tudo o que contém, **/*.min.js = esses ficheiros em qualquer pasta. * = quaisquer caracteres dentro de um nome, ** = quaisquer pastas, # = comentário. Vazio = ler tudo."
 }

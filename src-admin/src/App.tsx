@@ -16,7 +16,7 @@ import React from 'react';
 import { AdapterError, type Connection } from './connection';
 import { language, setLanguage, t, toLanguage, type Language } from './i18n';
 import { readSession, readStored, useStored, useStoredScroll, writeSession, writeStored } from './persist';
-import { gapsText, Results, type Result } from './Results';
+import { excludedText, gapsText, Results, type Result } from './Results';
 import type { FileGaps } from './gaps';
 import { Tree } from './Tree';
 
@@ -685,6 +685,9 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
                               })}
                         {!status.scanning && gapsText(status.fileGaps) && (
                             <span className="or-gaps"> · {gapsText(status.fileGaps)}</span>
+                        )}
+                        {!status.scanning && excludedText(status.fileGaps) && (
+                            <span> · {excludedText(status.fileGaps)}</span>
                         )}
                     </div>
                 )}

@@ -185,6 +185,7 @@ Not found are:
 - Lovelace entities that Lovelace only creates automatically (without Lovelace settings at the object)
 - data outside ioBroker, e.g. Node-RED flows on disk or Grafana
 - files larger than the set limit, files and folders that cannot be read, folders nested deeper than 6 levels, and all files after the limit for all files together is reached
+- files and folders listed in **Leave out these files and folders** – by default the program files of vis, vis-2 and the icon adapters and all `*.min.js`
 - objects of type state, channel, device and folder are not searched as places – they almost only name themselves (aliases and the settings at the searched object are)
 
 What was skipped while reading is shown by the tab next to the result and in the status line ("Not everything was searched: …") – with name and size if there are fewer than 5 files. The log of the instance names every skipped file (up to 20, the rest is counted) and the value "Skip files larger than … KB" needs so they are read. **So no hit does not mean for sure that an object is unused** – before deleting, also turn on **Possible hits too**.
@@ -193,12 +194,25 @@ What was skipped while reading is shown by the tab next to the result and in the
 
 > **Tip:** Object Radar only reads objects and files when you click **Read data from the system** in the tab, and drops them again the set time after reading (a click on the countdown extends it). The instance can simply keep running – there is no need to stop it to save memory. Reading takes a few seconds depending on the system.
 
-| Setting                                    | Default | Meaning                                   |
-| ------------------------------------------ | ------- | ----------------------------------------- |
-| Search the files of the adapters           | on      | also search text files (VIS, Lovelace, …) |
-| Drop the read data … minutes after reading | 30      | 0 = keep until the instance stops         |
-| Skip files larger than … KB                | 5120    | leave out very large files                |
-| Stop reading files at … MB                 | 200     | limit for all files together, 0 = none    |
+| Setting                                    | Default                                  | Meaning                                   |
+| ------------------------------------------ | ---------------------------------------- | ----------------------------------------- |
+| Search the files of the adapters           | on                                       | also search text files (VIS, Lovelace, …) |
+| Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops         |
+| Skip files larger than … KB                | 5120                                     | leave out very large files                |
+| Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none    |
+| Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | one pattern per line, see below           |
+
+**Leave out files and folders:** each line is a pattern, checked against `storage/path` – as the log names the files. A pattern matches the file or folder itself and everything below it; folders left out are not opened at all.
+
+| Pattern                               | leaves out                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `vis`                                 | the whole storage `vis` (the program files of the adapter) – not `vis.0` with your projects |
+| `icons-*`                             | all storages starting with `icons-`                                                         |
+| `home3d/vendor` or `home3d/vendor/**` | a folder with everything in it                                                              |
+| `**/*.min.js`                         | all minified libraries, in any folder                                                       |
+| `vis.0/main/alt-*.json`               | single files                                                                                |
+
+`*` stands for any characters within a name, `**` for any number of folders, `?` for one character. Empty lines and lines starting with `#` do not count. If the field is empty, everything is read. What was left out is in the log (per pattern, also "matched nothing") and, neutral, in the status line of the tab ("Left out by setting: …") – it is wanted and does not count as "Not everything was searched".
 
 ## FAQ
 

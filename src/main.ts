@@ -5,6 +5,7 @@
  */
 
 import { keepMinutes, MAX_FILE_KB, maxFileKb, maxTotalMb } from './lib/config';
+import { excludedBy, parseExclude } from './lib/exclude';
 import { readFiles, userStorages, type FileGaps } from './lib/files';
 import { mapLimit } from './lib/limit';
 import { countBy, duration, filesLog, listLines, objectsLog } from './lib/summary';
@@ -386,20 +387,25 @@ class ObjectRadar extends utils.Adapter {
         }
         this.scanning = true;
         const started = Date.now();
-        const cfg = this.config as unknown as { maxFileKb?: unknown; maxTotalMb?: unknown };
+        const cfg = this.config as unknown as { maxFileKb?: unknown; maxTotalMb?: unknown; excludeFiles?: unknown };
+        const exclude = parseExclude(cfg.excludeFiles);
         // the old files go first - else old and new are in memory at the same time
         this.filePlaces = new Map();
         this.fileGaps = undefined;
         try {
             const metas = await this.getForeignObjectsAsync('*', 'meta');
             const storages = userStorages(Object.keys(metas), this.namespace);
+            const toRead = storages.filter(s => !excludedBy(exclude, s));
             const progress = this.progress;
             if (progress) {
                 progress.phase = 'files';
                 progress.storageCount = storages.length;
             }
-            this.log.info(`Reading the files of ${storages.length} storages`);
-            for (const line of listLines('storages', storages)) {
+            const left = storages.length - toRead.length;
+            this.log.info(
+                `Reading the files of ${toRead.length} storages${left ? ` (${left} left out by setting)` : ''}`,
+            );
+            for (const line of listLines('storages', toRead)) {
                 this.log.info(line);
             }
             const { places, gaps, bytes, perStorage } = await readFiles(storages, {
@@ -407,6 +413,7 @@ class ObjectRadar extends utils.Adapter {
                 readFile: (storage, path) => this.readFileAsync(storage, path),
                 maxFileBytes: maxFileKb(cfg.maxFileKb) * 1024,
                 maxTotalBytes: maxTotalMb(cfg.maxTotalMb) * 1024 * 1024,
+                exclude,
                 checkCancel: () => this.checkCancel(),
                 onStorage: (storage, index) => {
                     if (progress) {

@@ -31,7 +31,7 @@ function summary(gaps: Partial<FileGaps> = {}): FilesSummary {
             ['d.0', { files: 1, bytes: 5 }],
             ['e.0', { files: 2, bytes: 5 }],
         ]),
-        gaps: { tooLarge: 0, unreadable: 0, tooDeep: 0, limitReached: false, skipped: [], ...gaps },
+        gaps: { tooLarge: 0, unreadable: 0, tooDeep: 0, limitReached: false, skipped: [], excluded: [], ...gaps },
         maxFileKb: 5120,
         maxFileKbLimit: 102400,
         maxTotalMb: 200,
@@ -106,6 +106,25 @@ describe('summary', () => {
             'Objects read in 17.9 s (85 blocks): 12 objects, 3 searchable',
             '- objects by type: state 10, channel 2',
             '- searchable by kind: script 3',
+        ]);
+    });
+
+    it('names what each pattern of the setting left out', () => {
+        const { info } = filesLog(
+            summary({
+                excluded: [
+                    { pattern: 'icons-*', storages: 4, folders: 0, files: 0 },
+                    { pattern: '**/*.min.js', storages: 0, folders: 1, files: 140 },
+                    { pattern: 'vis', storages: 1, folders: 0, files: 0 },
+                    { pattern: 'old/**', storages: 0, folders: 0, files: 0 },
+                ],
+            }),
+        );
+        expect(info.filter(l => l.includes('left out'))).to.deep.equal([
+            '- left out by setting: icons-* (4 storages)',
+            '- left out by setting: **/*.min.js (1 folder, 140 files)',
+            '- left out by setting: vis (1 storage)',
+            '- left out by setting: old/** (matched nothing)',
         ]);
     });
 

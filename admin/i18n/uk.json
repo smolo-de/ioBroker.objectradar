@@ -3,5 +3,7 @@
     "Search the files of the adapters too (VIS projects, Lovelace, templates …)": "Також шукати у файлах адаптерів (проєкти VIS, Lovelace, шаблони …)",
     "Drop the read data … minutes after reading (0 = keep until the instance stops)": "Видаляти зчитані дані через … хвилин після зчитування (0 = зберігати до зупинки екземпляра)",
     "Skip files larger than … KB": "Пропускати файли більші за … КБ",
-    "Stop reading files at … MB for all files together (0 = no limit)": "Припинити читання файлів при … МБ для всіх файлів разом (0 = без обмеження)"
+    "Stop reading files at … MB for all files together (0 = no limit)": "Припинити читання файлів при … МБ для всіх файлів разом (0 = без обмеження)",
+    "Leave out these files and folders (one pattern per line)": "Пропускати ці файли та папки (один шаблон на рядок)",
+    "Checked against storage/path as in the log: vis = the whole storage vis (not vis.0), icons-* = all storages starting with icons-, home3d/vendor = a folder with everything in it, **/*.min.js = such files in any folder. * = any characters within a name, ** = any folders, # = comment. Empty = read everything.": "Порівнюється зі сховище/шлях, як у журналі: vis = усе сховище vis (не vis.0), icons-* = усі сховища, що починаються з icons-, home3d/vendor = папка з усім вмістом, **/*.min.js = такі файли в будь-якій папці. * = будь-які символи в межах імені, ** = будь-які папки, # = коментар. Порожньо = читати все."
 }

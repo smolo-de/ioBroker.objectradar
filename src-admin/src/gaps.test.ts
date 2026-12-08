@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { fileSize, gapParts, namedSkips, neededKb, type FileGaps } from './gaps';
+import { excludedParts, fileSize, gapParts, namedSkips, neededKb, type FileGaps } from './gaps';
 
 describe('gaps', () => {
     it('nothing to say when everything was read', () => {
@@ -66,5 +66,26 @@ describe('gaps', () => {
         expect(fileSize(850)).to.equal('850 B');
         expect(fileSize(12 * 1024)).to.equal('12 KB');
         expect(fileSize(3.4 * 1048576)).to.equal('3.4 MB');
+    });
+
+    it('sums what the setting left out, without counting it as a gap', () => {
+        const gaps: FileGaps = {
+            tooLarge: 0,
+            unreadable: 0,
+            tooDeep: 0,
+            limitReached: false,
+            excluded: [
+                { pattern: 'icons-*', storages: 4, folders: 0, files: 0 },
+                { pattern: '**/*.min.js', storages: 0, folders: 0, files: 140 },
+                { pattern: 'nothing', storages: 0, folders: 0, files: 0 },
+            ],
+        };
+        expect(excludedParts(gaps)).to.deep.equal([
+            { key: 'exStorages', n: 4 },
+            { key: 'exFiles', n: 140 },
+        ]);
+        expect(gapParts(gaps)).to.deep.equal([]);
+        expect(excludedParts(undefined)).to.deep.equal([]);
+        expect(excludedParts({ ...gaps, excluded: undefined })).to.deep.equal([]);
     });
 });

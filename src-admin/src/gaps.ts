@@ -17,6 +17,20 @@ export interface FileGaps {
     limitAt?: string;
     /** the files and folders behind the counts (at most 100) */
     skipped?: SkippedFile[];
+    /** left out on purpose by the setting, per pattern - no gap */
+    excluded?: ExcludeHit[];
+}
+
+/** What one pattern of the setting "Leave out these files and folders" left out */
+export interface ExcludeHit {
+    /** the pattern */
+    pattern: string;
+    /** whole storages */
+    storages: number;
+    /** folders */
+    folders: number;
+    /** single files */
+    files: number;
 }
 
 /** A file or folder that was not searched */
@@ -98,4 +112,28 @@ export function fileSize(bytes: number): string {
         return `${bytes} B`;
     }
     return bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
+}
+
+/** One part of the note on what the setting left out */
+export interface ExcludedPart {
+    /** text key */
+    key: 'exStorages' | 'exFolders' | 'exFiles';
+    /** count */
+    n: number;
+}
+
+/**
+ * What the setting left out, summed over all patterns - only the parts that happened
+ *
+ * @param gaps - gaps of the last reading
+ */
+export function excludedParts(gaps: FileGaps | undefined): ExcludedPart[] {
+    const sum = (what: 'storages' | 'folders' | 'files'): number =>
+        (gaps?.excluded ?? []).reduce((n, h) => n + (h[what] || 0), 0);
+    const parts: ExcludedPart[] = [
+        { key: 'exStorages', n: sum('storages') },
+        { key: 'exFolders', n: sum('folders') },
+        { key: 'exFiles', n: sum('files') },
+    ];
+    return parts.filter(p => p.n > 0);
 }

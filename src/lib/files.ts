@@ -3,6 +3,7 @@
  * adapter so it can be tested without ioBroker: reading a folder and a file are handed in.
  */
 
+import { excludedBy, type ExcludeHit, type ExcludePattern } from './exclude';
 import type { Place, PlaceKind } from './search';
 
 /** File types that can contain IDs */
@@ -49,6 +50,8 @@ export interface FileGaps {
     limitAt?: string;
     /** the files and folders behind the counts, at most MAX_LISTED */
     skipped: SkippedFile[];
+    /** left out on purpose by the setting, per pattern (no gap - not counted above) */
+    excluded: ExcludeHit[];
 }
 
 /** Files read from one storage */
@@ -69,6 +72,8 @@ export interface FileReader {
     maxFileBytes: number;
     /** all files together in bytes, 0 = no limit */
     maxTotalBytes: number;
+    /** files and folders left out on purpose */
+    exclude?: ExcludePattern[];
     /** throws when the reading was cancelled */
     checkCancel?: () => void;
     /** a storage starts (index from 1) */
@@ -87,14 +92,15 @@ export function kindOfStorage(storage: string): PlaceKind {
 }
 
 /**
- * Storages with files of the user: not the admin, the web servers, the own one and the
+ * Storages with files of the user: not the admin, the web servers, the own one, system.* and the
  * `<adapter>.admin` storages - they only hold the UI of the adapters (large bundles, no IDs of the user)
  *
  * @param storages - all storages (meta objects)
  * @param own - own namespace
  */
 export function userStorages(storages: string[], own: string): string[] {
-    return storages.filter(s => s !== own && !/^(admin|web|objectradar)(\.|$)/.test(s) && !s.endsWith('.admin'));
+    // system.meta.* are meta objects without files (e.g. system.meta.uuid)
+    return storages.filter(s => s !== own && !/^(admin|web|objectradar|system)(\.|$)/.test(s) && !s.endsWith('.admin'));
 }
 
 /**
@@ -108,7 +114,31 @@ export async function readFiles(
     io: FileReader,
 ): Promise<{ places: Map<string, Place>; gaps: FileGaps; bytes: number; perStorage: Map<string, StorageCount> }> {
     const places = new Map<string, Place>();
-    const gaps: FileGaps = { tooLarge: 0, unreadable: 0, tooDeep: 0, limitReached: false, skipped: [] };
+    const exclude = io.exclude ?? [];
+    const hits = new Map<ExcludePattern, ExcludeHit>(
+        exclude.map(p => [p, { pattern: p.text, storages: 0, folders: 0, files: 0 }]),
+    );
+    const gaps: FileGaps = {
+        tooLarge: 0,
+        unreadable: 0,
+        tooDeep: 0,
+        limitReached: false,
+        skipped: [],
+        excluded: [...hits.values()],
+    };
+    /**
+     * Counts the path as left out if a pattern matches it
+     *
+     * @param location - storage/path
+     * @param what - what the path is
+     */
+    const isExcluded = (location: string, what: 'storages' | 'folders' | 'files'): boolean => {
+        const p = exclude.length ? excludedBy(exclude, location) : undefined;
+        if (p) {
+            hits.get(p)![what]++;
+        }
+        return !!p;
+    };
     const perStorage = new Map<string, StorageCount>();
     let bytes = 0;
     const progress = (): void => io.onProgress?.(places.size, gaps);
@@ -135,7 +165,7 @@ export async function readFiles(
             }
             const path = dir ? `${dir}/${e.file}` : e.file;
             if (e.isDir) {
-                if (e.file === 'node_modules') {
+                if (e.file === 'node_modules' || isExcluded(`${storage}/${path}`, 'folders')) {
                     continue;
                 }
                 if (depth >= MAX_DEPTH) {
@@ -145,7 +175,7 @@ export async function readFiles(
                 await walk(storage, path, depth + 1);
                 continue;
             }
-            if (!TEXT_FILE.test(e.file)) {
+            if (!TEXT_FILE.test(e.file) || isExcluded(`${storage}/${path}`, 'files')) {
                 continue;
             }
             if ((e.stats?.size ?? 0) > io.maxFileBytes) {
@@ -190,6 +220,9 @@ export async function readFiles(
             break;
         }
         io.checkCancel?.();
+        if (isExcluded(storage, 'storages')) {
+            continue;
+        }
         io.onStorage?.(storage, index + 1);
         await walk(storage, '', 0);
     }

@@ -3,6 +3,7 @@
  * files of which adapter were read.
  */
 
+import type { ExcludeHit } from './exclude';
 import type { FileGaps, SkipReason, StorageCount } from './files';
 
 /**
@@ -133,6 +134,21 @@ export interface FilesSummary {
     maxTotalMb: number;
 }
 
+/**
+ * What one pattern left out: `1 storage, 140 files` or `matched nothing`
+ *
+ * @param hit - counts of the pattern
+ */
+function excludedText(hit: ExcludeHit): string {
+    const parts = [
+        [hit.storages, 'storage', 'storages'],
+        [hit.folders, 'folder', 'folders'],
+        [hit.files, 'file', 'files'],
+    ] as const;
+    const text = parts.filter(([n]) => n > 0).map(([n, one, many]) => `${n} ${n === 1 ? one : many}`);
+    return text.length ? text.join(', ') : 'matched nothing';
+}
+
 const SKIP_TEXT: Record<SkipReason, { line: string; more: string }> = {
     tooLarge: { line: 'skipped as too large', more: 'files too large' },
     unreadable: { line: 'not readable', more: 'not readable' },
@@ -160,6 +176,10 @@ export function filesLog(s: FilesSummary): { info: string[]; warn: string[] } {
         const files = rest.reduce((sum, [, c]) => sum + c.files, 0);
         const bytes = rest.reduce((sum, [, c]) => sum + c.bytes, 0);
         info.push(`- ${rest.length} more storages: ${files} files, ${size(bytes)}`);
+    }
+
+    for (const hit of gaps.excluded ?? []) {
+        info.push(`- left out by setting: ${hit.pattern} (${excludedText(hit)})`);
     }
 
     let lines = 0;
