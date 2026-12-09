@@ -24,23 +24,23 @@ Documentation: [Deutsch](doc/de/README.md) · [English](doc/en/README.md) · For
 - **Result at a glance**: card of the object (name, value, rooms, functions) and one chip per kind of use – a click shows only that kind
 - **Readable hits**: settings in plain words (history: "changes only · debounce 1 s · keep 1 year"), the place inside objects as a path ("scene member · setIfTrue: 21") instead of a line of JSON, script lines with the ID highlighted
 - **Preview** of the object, script or file in an overlay, or open it in the admin or in a **new browser tab**
-- **German and English**, light and dark theme
+- **11 languages** (follows the language of the system), light and dark theme
 - The tab **keeps its state** (search, tree, scroll position) when you switch to another admin tab and come back
 
 ## Where it searches
 
-| Place                  | What                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------- |
-| Settings at the object | `common.custom` – history, InfluxDB, SQL, Lovelace, …                                       |
-| Scripts                | JavaScript, TypeScript and Blockly (`script.js.*`)                                          |
-| Aliases                | `common.alias.id` (also separate read/write IDs)                                            |
-| Rooms / functions      | members of `enum.*`                                                                         |
-| Scenes                 | `scene.*`                                                                                   |
-| Lovelace               | configuration and files – also by the **entity** of the object (`switch.Living_room_light`) |
-| VIS / VIS-2            | project files                                                                               |
-| Adapter settings       | `native` of all instances (telegram, alexa, …)                                              |
-| Other objects          | every other object with its `common` and `native` (charts, presets, …)                      |
-| Files                  | text files in the file storage of all adapters (not their UI in `<adapter>.admin`)          |
+| Place                  | What                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Settings at the object | `common.custom` – history, InfluxDB, SQL, Lovelace, …                                                               |
+| Scripts                | JavaScript, TypeScript and Blockly (`script.js.*`)                                                                  |
+| Aliases                | `common.alias.id` (also separate read/write IDs)                                                                    |
+| Rooms / functions      | members of `enum.*`                                                                                                 |
+| Scenes                 | `scene.*`                                                                                                           |
+| Lovelace               | configuration and files – also by the **entity** of the object (`switch.Living_room_light`)                         |
+| VIS / VIS-2            | project files                                                                                                       |
+| Adapter settings       | `native` of all instances (telegram, alexa, …)                                                                      |
+| Other objects          | every other object with its `common` and `native` (charts, presets, …)                                              |
+| Files                  | text files in the file storage of all adapters (not their UI in `<adapter>.admin`, not what the settings leave out) |
 
 An ID is only found as a whole: `x.0.a.1` is not found in `x.0.a.10`.
 
@@ -58,6 +58,7 @@ The adapter reads nothing on start. Click **Read data from the system** in the m
 - **Drop the read data … minutes after reading** – 30 by default, 0: keep until the instance stops
 - **Skip files larger than … KB** – 5120 by default
 - **Stop reading files at … MB for all files together** – 200 by default, 0: no limit
+- **Leave out these files and folders** – a table of patterns (active / pattern / description), checked against `storage/path`; by default the program files of vis, vis-2 and the icon adapters and all `*.min.js` – see the [documentation](doc/en/README.md#settings)
 
 ## Disclaimer
 
@@ -82,6 +83,14 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (smolo-de) The log names every skipped file with its size (up to 20, the rest counted) and the value "Skip files larger than … KB" needs so they are read; the tab names them too if there are fewer than 5
+- (smolo-de) Log of the reading in short lines: numbers first, then one line per kind of count, per large storage and per skipped file
+- (smolo-de) Also searches `.mjs`, `.cjs` and `.ini` files
+- (smolo-de) New setting "Leave out these files and folders": a table of patterns (active / pattern / description) such as `vis`, `icons-*` or `**/*.min.js`; by default the program files of vis, vis-2 and the icon adapters and all minified libraries are left out - shown in the log and the status line of the tab
+- (smolo-de) `system.meta.uuid` is no longer counted as a storage of files
 
 ### 0.3.1 (2026-12-07)
 

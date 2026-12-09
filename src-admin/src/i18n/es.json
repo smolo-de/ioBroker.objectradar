@@ -131,6 +131,14 @@
     "gapUnreadable": "{n} ilegibles",
     "gapDeep": "{n} carpetas demasiado anidadas",
     "gapLimit": "límite para todos los archivos alcanzado: faltan más archivos",
+    "gapWhyLarge": "demasiado grande ({size})",
+    "gapWhyUnreadable": "ilegible",
+    "gapWhyDeep": "demasiado anidado",
+    "gapHintKb": "Para leerlos, ajuste «Omitir archivos de más de … KB» en la configuración de la instancia a al menos {kb}",
+    "excluded": "Omitido según el ajuste: {list}",
+    "exStorages": "{n} almacenamientos",
+    "exFolders": "{n} carpetas",
+    "exFiles": "{n} archivos",
     "noConnection": "Sin conexión con el admin: comprueba que el admin está en marcha y recarga la página.",
     "requestTimeout": "{name}: sin respuesta tras {s} s. ¿Está la instancia en marcha?"
 }

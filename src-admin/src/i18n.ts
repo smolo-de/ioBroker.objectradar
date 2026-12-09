@@ -48,6 +48,10 @@ export function language(): Language {
  */
 export function setLanguage(lang: Language): void {
     current = lang;
+    // for screen readers, hyphenation and spell checking - not there in the tests (no browser)
+    if (typeof document !== 'undefined') {
+        document.documentElement.lang = lang;
+    }
 }
 
 /**

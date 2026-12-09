@@ -190,7 +190,29 @@
         "scanFiles": true,
         "keepMinutes": 30,
         "maxFileKb": 5120,
-        "maxTotalMb": 200
+        "maxTotalMb": 200,
+        "excludeFiles": [
+            {
+                "active": true,
+                "pattern": "vis",
+                "desc": "Program files of the vis adapter (your projects are in vis.0)"
+            },
+            {
+                "active": true,
+                "pattern": "vis-2",
+                "desc": "Program files of the vis-2 adapter (your projects are in vis-2.0)"
+            },
+            {
+                "active": true,
+                "pattern": "icons-*",
+                "desc": "Icon adapters"
+            },
+            {
+                "active": true,
+                "pattern": "**/*.min.js",
+                "desc": "Minified libraries in any folder"
+            }
+        ]
     },
     "objects": [],
     "instanceObjects": []

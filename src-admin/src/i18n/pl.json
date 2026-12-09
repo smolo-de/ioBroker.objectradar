@@ -131,6 +131,14 @@
     "gapUnreadable": "{n} nieczytelnych",
     "gapDeep": "{n} folderów zbyt głęboko zagnieżdżonych",
     "gapLimit": "osiągnięto limit dla wszystkich plików – brakuje kolejnych plików",
+    "gapWhyLarge": "za duży ({size})",
+    "gapWhyUnreadable": "nieczytelny",
+    "gapWhyDeep": "zbyt głęboko zagnieżdżony",
+    "gapHintKb": "Aby je odczytać, ustaw w ustawieniach instancji „Pomijaj pliki większe niż … KB” na co najmniej {kb}",
+    "excluded": "Pominięto zgodnie z ustawieniem: {list}",
+    "exStorages": "magazyny: {n}",
+    "exFolders": "foldery: {n}",
+    "exFiles": "pliki: {n}",
     "noConnection": "Brak połączenia z adminem – sprawdź, czy admin działa, i odśwież stronę.",
     "requestTimeout": "{name}: brak odpowiedzi po {s} s – czy instancja działa?"
 }

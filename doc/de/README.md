@@ -28,7 +28,7 @@
 
 1. Adapter installieren und eine Instanz anlegen.
 2. Im Admin links den Menüpunkt **Object Radar** öffnen.
-3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read in 2.1 s (25 blocks): 12345 objects (…); 678 searchable (…)`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
+3. In der Mitte des Tabs **Daten aus System auslesen** klicken: Der Adapter liest alle Objekte und die Textdateien der Adapter ein. Im Log steht danach z. B. `Objects read in 2.1 s (25 blocks): 12345 objects, 678 searchable`. Beim Start liest der Adapter nichts und braucht nur wenig Speicher.
 
     ![Startbild des Tabs: noch nichts eingelesen](../img/de/start.png)
 
@@ -152,18 +152,18 @@ Die Vorschau zeigt den ganzen Quelltext mit Zeilennummern. Zeilen mit der ID sin
 
 ## Wo gesucht wird
 
-| Ort                     | Was                                                                                                                                                  |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Einstellungen am Objekt | `common.custom` – History, InfluxDB, SQL, Lovelace, … (abgeschaltete Einträge werden ausgelassen)                                                    |
-| Skripte                 | JavaScript, TypeScript und Blockly (`script.js.*`)                                                                                                   |
-| Aliase                  | `common.alias.id`, auch getrennte Lese- und Schreib-ID                                                                                               |
-| Räume / Funktionen      | Mitglieder von `enum.*`                                                                                                                              |
-| Szenen                  | `scene.*`                                                                                                                                            |
-| Lovelace                | Konfiguration und Dateien – auch über die **Entity** des Objekts (`switch.Wohnzimmer_Licht`), wenn sie in den Lovelace-Einstellungen am Objekt steht |
-| VIS / VIS-2             | Projektdateien                                                                                                                                       |
-| Adapter-Einstellungen   | `native` aller Instanzen (telegram, alexa, …)                                                                                                        |
-| Sonstige Objekte        | alle übrigen Objekte mit `common` und `native` (Diagramme, Vorlagen, …)                                                                              |
-| Dateien                 | Textdateien im Dateispeicher aller Adapter (ohne ihre Oberfläche in `<adapter>.admin`)                                                               |
+| Ort                     | Was                                                                                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellungen am Objekt | `common.custom` – History, InfluxDB, SQL, Lovelace, … (abgeschaltete Einträge werden ausgelassen)                                                                                                       |
+| Skripte                 | JavaScript, TypeScript und Blockly (`script.js.*`)                                                                                                                                                      |
+| Aliase                  | `common.alias.id`, auch getrennte Lese- und Schreib-ID                                                                                                                                                  |
+| Räume / Funktionen      | Mitglieder von `enum.*`                                                                                                                                                                                 |
+| Szenen                  | `scene.*`                                                                                                                                                                                               |
+| Lovelace                | Konfiguration und Dateien – auch über die **Entity** des Objekts (`switch.Wohnzimmer_Licht`), wenn sie in den Lovelace-Einstellungen am Objekt steht                                                    |
+| VIS / VIS-2             | Projektdateien                                                                                                                                                                                          |
+| Adapter-Einstellungen   | `native` aller Instanzen (telegram, alexa, …)                                                                                                                                                           |
+| Sonstige Objekte        | alle übrigen Objekte mit `common` und `native` (Diagramme, Vorlagen, …)                                                                                                                                 |
+| Dateien                 | Textdateien im Dateispeicher aller Adapter (ohne ihre Oberfläche in `<adapter>.admin`): `.json`, `.js`, `.mjs`, `.cjs`, `.ts`, `.html`, `.yaml`, `.txt`, `.xml`, `.md`, `.csv`, `.cfg`, `.conf`, `.ini` |
 
 Eine ID wird nur als Ganzes gefunden: `x.0.a.1` wird nicht in `x.0.a.10` gefunden.
 
@@ -185,20 +185,36 @@ Nicht gefunden werden:
 - Lovelace-Entities, die Lovelace nur automatisch ableitet (ohne Lovelace-Einstellungen am Objekt)
 - Daten außerhalb von ioBroker, z. B. Node-RED-Flows auf der Platte oder Grafana
 - Dateien, die größer als die eingestellte Grenze sind, Dateien und Ordner, die sich nicht lesen lassen, Ordner, die tiefer als 6 Ebenen verschachtelt sind, und alle Dateien nach Erreichen der Grenze für alle Dateien zusammen
+- Dateien und Ordner, die unter **Diese Dateien und Ordner auslassen** stehen – standardmäßig die Programmdateien von vis, vis-2 und der Icon-Adapter sowie alle `*.min.js`
 - Objekte vom Typ State, Channel, Device und Folder werden nicht als Fundort durchsucht – sie nennen fast nur sich selbst (Aliase und die Einstellungen am gesuchten Objekt schon)
 
-Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“). **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
+Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“) – bei weniger als 5 Dateien mit Namen und Größe. Im Log der Instanz steht jede übersprungene Datei einzeln (bis zu 20, der Rest wird gezählt), dazu der Wert, auf den „Dateien größer als … KB überspringen“ gesetzt werden muss, damit sie mit eingelesen werden. **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
 
 ## Einstellungen
 
 > **Tipp:** Object Radar liest Objekte und Dateien erst ein, wenn du im Tab **Daten aus System auslesen** klickst, und verwirft sie die eingestellte Zeit nach dem Einlesen wieder (ein Klick auf den Countdown verlängert). Die Instanz kann einfach weiterlaufen – stoppen, um Speicher zu sparen, ist nicht mehr nötig. Das Einlesen dauert je nach System einige Sekunden.
 
-| Einstellung                                          | Standard | Bedeutung                                      |
-| ---------------------------------------------------- | -------- | ---------------------------------------------- |
-| Dateien der Adapter durchsuchen                      | an       | Textdateien (VIS, Lovelace, …) mit durchsuchen |
-| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30       | 0 = behalten, bis die Instanz stoppt           |
-| Dateien überspringen größer als … KB                 | 5120     | sehr große Dateien auslassen                   |
-| Einlesen der Dateien bei … MB beenden                | 200      | Grenze für alle Dateien zusammen, 0 = keine    |
+| Einstellung                                          | Standard                                 | Bedeutung                                          |
+| ---------------------------------------------------- | ---------------------------------------- | -------------------------------------------------- |
+| Dateien der Adapter durchsuchen                      | an                                       | Textdateien (VIS, Lovelace, …) mit durchsuchen     |
+| Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30                                       | 0 = behalten, bis die Instanz stoppt               |
+| Dateien überspringen größer als … KB                 | 5120                                     | sehr große Dateien auslassen                       |
+| Einlesen der Dateien bei … MB beenden                | 200                                      | Grenze für alle Dateien zusammen, 0 = keine        |
+| Diese Dateien und Ordner auslassen                   | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | Tabelle: Aktiv, Muster, Beschreibung – siehe unten |
+
+![Einstellungen der Instanz mit der Tabelle „Diese Dateien und Ordner auslassen“](../img/de/settings.png)
+
+**Dateien und Ordner auslassen:** Eine Tabelle mit einer Zeile pro Muster: **Aktiv** schaltet die Zeile ein oder aus, ohne sie zu löschen, die **Beschreibung** ist nur für dich. Jedes Muster wird geprüft gegen `Speicher/Pfad` – so, wie die Dateien im Log stehen. Ein Muster trifft die Datei oder den Ordner selbst und alles darunter; ausgelassene Ordner werden gar nicht erst geöffnet.
+
+| Muster                                  | lässt aus                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `vis`                                   | den ganzen Speicher `vis` (die Programmdateien des Adapters) – nicht `vis.0` mit deinen Projekten |
+| `icons-*`                               | alle Speicher, die mit `icons-` beginnen                                                          |
+| `home3d/vendor` oder `home3d/vendor/**` | einen Ordner mit allem darin                                                                      |
+| `**/*.min.js`                           | alle minifizierten Bibliotheken, in jedem Ordner                                                  |
+| `vis.0/main/alt-*.json`                 | einzelne Dateien                                                                                  |
+
+`*` steht für beliebige Zeichen innerhalb eines Namens, `**` für beliebig viele Ordner, `?` für ein Zeichen. Nur aktive Zeilen zählen. Ohne aktive Zeile wird alles eingelesen. Was ausgelassen wurde, steht im Log (je Muster, auch „matched nothing“) und neutral in der Statuszeile des Tabs („Laut Einstellung ausgelassen: …“) – das ist gewollt und zählt nicht zu „Nicht alles durchsucht“.
 
 ## Häufige Fragen
 

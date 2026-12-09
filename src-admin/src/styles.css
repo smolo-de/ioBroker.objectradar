@@ -578,3 +578,10 @@ mark {
 .or-gaps {
     color: #b26a00;
 }
+.or-gap-list {
+    margin: 4px 0;
+    padding-left: 20px;
+}
+.or-gap-list code {
+    word-break: break-all;
+}

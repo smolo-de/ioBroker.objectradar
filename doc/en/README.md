@@ -28,7 +28,7 @@
 
 1. Install the adapter and add an instance.
 2. Open **Object Radar** in the menu of the admin.
-3. Click **Read data from the system** in the middle of the tab: the adapter reads all objects and the text files of the adapters. The log then shows e.g. `Objects read in 2.1 s (25 blocks): 12345 objects (…); 678 searchable (…)`. On start the adapter reads nothing and only needs a little memory.
+3. Click **Read data from the system** in the middle of the tab: the adapter reads all objects and the text files of the adapters. The log then shows e.g. `Objects read in 2.1 s (25 blocks): 12345 objects, 678 searchable`. On start the adapter reads nothing and only needs a little memory.
 
     ![Start screen of the tab: nothing read yet](../img/en/start.png)
 
@@ -152,18 +152,18 @@ The preview shows the whole source with line numbers. Lines with the ID are high
 
 ## Where it searches
 
-| Place                  | What                                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Settings at the object | `common.custom` – history, InfluxDB, SQL, Lovelace, … (switched off entries are left out)                                                         |
-| Scripts                | JavaScript, TypeScript and Blockly (`script.js.*`)                                                                                                |
-| Aliases                | `common.alias.id`, also separate read and write IDs                                                                                               |
-| Rooms / functions      | members of `enum.*`                                                                                                                               |
-| Scenes                 | `scene.*`                                                                                                                                         |
-| Lovelace               | configuration and files – also by the **entity** of the object (`switch.Living_room_light`) when it is set in the Lovelace settings at the object |
-| VIS / VIS-2            | project files                                                                                                                                     |
-| Adapter settings       | `native` of all instances (telegram, alexa, …)                                                                                                    |
-| Other objects          | every other object with its `common` and `native` (charts, presets, …)                                                                            |
-| Files                  | text files in the file storage of all adapters (not their UI in `<adapter>.admin`)                                                                |
+| Place                  | What                                                                                                                                                                                                |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Settings at the object | `common.custom` – history, InfluxDB, SQL, Lovelace, … (switched off entries are left out)                                                                                                           |
+| Scripts                | JavaScript, TypeScript and Blockly (`script.js.*`)                                                                                                                                                  |
+| Aliases                | `common.alias.id`, also separate read and write IDs                                                                                                                                                 |
+| Rooms / functions      | members of `enum.*`                                                                                                                                                                                 |
+| Scenes                 | `scene.*`                                                                                                                                                                                           |
+| Lovelace               | configuration and files – also by the **entity** of the object (`switch.Living_room_light`) when it is set in the Lovelace settings at the object                                                   |
+| VIS / VIS-2            | project files                                                                                                                                                                                       |
+| Adapter settings       | `native` of all instances (telegram, alexa, …)                                                                                                                                                      |
+| Other objects          | every other object with its `common` and `native` (charts, presets, …)                                                                                                                              |
+| Files                  | text files in the file storage of all adapters (not their UI in `<adapter>.admin`): `.json`, `.js`, `.mjs`, `.cjs`, `.ts`, `.html`, `.yaml`, `.txt`, `.xml`, `.md`, `.csv`, `.cfg`, `.conf`, `.ini` |
 
 An ID is only found as a whole: `x.0.a.1` is not found in `x.0.a.10`.
 
@@ -185,20 +185,36 @@ Not found are:
 - Lovelace entities that Lovelace only creates automatically (without Lovelace settings at the object)
 - data outside ioBroker, e.g. Node-RED flows on disk or Grafana
 - files larger than the set limit, files and folders that cannot be read, folders nested deeper than 6 levels, and all files after the limit for all files together is reached
+- files and folders listed in **Leave out these files and folders** – by default the program files of vis, vis-2 and the icon adapters and all `*.min.js`
 - objects of type state, channel, device and folder are not searched as places – they almost only name themselves (aliases and the settings at the searched object are)
 
-What was skipped while reading is shown by the tab next to the result and in the status line ("Not everything was searched: …"). **So no hit does not mean for sure that an object is unused** – before deleting, also turn on **Possible hits too**.
+What was skipped while reading is shown by the tab next to the result and in the status line ("Not everything was searched: …") – with name and size if there are fewer than 5 files. The log of the instance names every skipped file (up to 20, the rest is counted) and the value "Skip files larger than … KB" needs so they are read. **So no hit does not mean for sure that an object is unused** – before deleting, also turn on **Possible hits too**.
 
 ## Settings
 
 > **Tip:** Object Radar only reads objects and files when you click **Read data from the system** in the tab, and drops them again the set time after reading (a click on the countdown extends it). The instance can simply keep running – there is no need to stop it to save memory. Reading takes a few seconds depending on the system.
 
-| Setting                                    | Default | Meaning                                   |
-| ------------------------------------------ | ------- | ----------------------------------------- |
-| Search the files of the adapters           | on      | also search text files (VIS, Lovelace, …) |
-| Drop the read data … minutes after reading | 30      | 0 = keep until the instance stops         |
-| Skip files larger than … KB                | 5120    | leave out very large files                |
-| Stop reading files at … MB                 | 200     | limit for all files together, 0 = none    |
+| Setting                                    | Default                                  | Meaning                                         |
+| ------------------------------------------ | ---------------------------------------- | ----------------------------------------------- |
+| Search the files of the adapters           | on                                       | also search text files (VIS, Lovelace, …)       |
+| Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops               |
+| Skip files larger than … KB                | 5120                                     | leave out very large files                      |
+| Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none          |
+| Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
+
+![Settings of the instance with the table "Leave out these files and folders"](../img/en/settings.png)
+
+**Leave out files and folders:** a table with one row per pattern: **Active** switches the row on or off without deleting it, the **Description** is only for you. Each pattern is checked against `storage/path` – as the log names the files. A pattern matches the file or folder itself and everything below it; folders left out are not opened at all.
+
+| Pattern                               | leaves out                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `vis`                                 | the whole storage `vis` (the program files of the adapter) – not `vis.0` with your projects |
+| `icons-*`                             | all storages starting with `icons-`                                                         |
+| `home3d/vendor` or `home3d/vendor/**` | a folder with everything in it                                                              |
+| `**/*.min.js`                         | all minified libraries, in any folder                                                       |
+| `vis.0/main/alt-*.json`               | single files                                                                                |
+
+`*` stands for any characters within a name, `**` for any number of folders, `?` for one character. Only active rows count. Without an active row, everything is read. What was left out is in the log (per pattern, also "matched nothing") and, neutral, in the status line of the tab ("Left out by setting: …") – it is wanted and does not count as "Not everything was searched".
 
 ## FAQ
 

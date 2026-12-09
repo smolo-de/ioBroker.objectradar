@@ -1,5 +1,6 @@
 import { expect } from 'chai';
-import { MAX_DEPTH, readFiles, userStorages, type DirEntry, type FileReader } from './files';
+import { parseExclude } from './exclude';
+import { MAX_DEPTH, MAX_LISTED, readFiles, TEXT_FILE, userStorages, type DirEntry, type FileReader } from './files';
 
 /** Folder of the fake storage: name -> content (string = file, object = folder, Error = not readable) */
 type Tree = { [name: string]: string | Tree | Error };
@@ -84,13 +85,29 @@ describe('files', () => {
         expect(places.get('vis-2.0/main/vis-views.json')?.kind).to.equal('vis');
         expect(places.get('lovelace.0/cards.yaml')?.kind).to.equal('lovelace');
         expect(places.get('backitup.0/notes.txt')?.kind).to.equal('file');
-        expect(gaps).to.deep.equal({ tooLarge: 0, unreadable: 0, tooDeep: 0, limitReached: false });
+        expect(gaps).to.deep.equal({
+            tooLarge: 0,
+            unreadable: 0,
+            tooDeep: 0,
+            limitReached: false,
+            skipped: [],
+            excluded: [],
+        });
     });
 
     it('skips the UI storages of the adapters', () => {
         expect(
             userStorages(
-                ['admin', 'web.0', 'objectradar.0', 'vis-2.admin', 'vis-2.0', 'lovelace.0', 'webui.0'],
+                [
+                    'admin',
+                    'web.0',
+                    'objectradar.0',
+                    'vis-2.admin',
+                    'vis-2.0',
+                    'lovelace.0',
+                    'webui.0',
+                    'system.meta.uuid',
+                ],
                 'objectradar.0',
             ),
         ).to.deep.equal(['vis-2.0', 'lovelace.0', 'webui.0']);
@@ -104,6 +121,10 @@ describe('files', () => {
             const { places, gaps } = await readFiles(['vis.0'], io);
             expect([...places.keys()], `noSizes ${noSizes}`).to.deep.equal(['vis.0/small.json']);
             expect(gaps.tooLarge, `noSizes ${noSizes}`).to.equal(1);
+            // named with its size - for the log and the hint which value the setting needs
+            expect(gaps.skipped, `noSizes ${noSizes}`).to.deep.equal([
+                { location: 'vis.0/big.json', reason: 'tooLarge', size: 200 },
+            ]);
             // with the size known, the large file is not even read
             expect(io.read.includes('vis.0/big.json')).to.equal(noSizes);
         }
@@ -118,6 +139,10 @@ describe('files', () => {
         expect([...places.keys()]).to.deep.equal(['vis.0/ok.json']);
         // the broken file and the storage that has no folder at all
         expect(gaps.unreadable).to.equal(2);
+        expect(gaps.skipped).to.deep.equal([
+            { location: 'vis.0/broken.json', reason: 'unreadable' },
+            { location: 'gone.0', reason: 'unreadable' },
+        ]);
     });
 
     it(`counts folders deeper than ${MAX_DEPTH} levels instead of searching them`, async () => {
@@ -127,6 +152,8 @@ describe('files', () => {
         const cut = await readFiles(['vis.0'], fake({ 'vis.0': deep(MAX_DEPTH + 1) }));
         expect(cut.places.size).to.equal(0);
         expect(cut.gaps.tooDeep).to.equal(1);
+        expect(cut.gaps.skipped.map(f => f.reason)).to.deep.equal(['tooDeep']);
+        expect(cut.gaps.skipped[0].location).to.match(/^vis\.0\/d1\/.*\/d7$/);
     });
 
     // point 3 of the review: a limit for all files together
@@ -139,9 +166,42 @@ describe('files', () => {
         expect([...limited.places.keys()]).to.deep.equal(['a.0/1.json', 'a.0/2.json']);
         expect(limited.bytes).to.equal(80);
         expect(limited.gaps.limitReached).to.equal(true);
+        // where it stopped - the first file not read
+        expect(limited.gaps.limitAt).to.equal('b.0/3.json');
         const unlimited = await readFiles(['a.0', 'b.0'], fake(storages, { maxTotalBytes: 0 }));
         expect(unlimited.places.size).to.equal(3);
         expect(unlimited.gaps.limitReached).to.equal(false);
+    });
+
+    it('counts files and bytes per storage', async () => {
+        const { perStorage, bytes } = await readFiles(
+            ['a.0', 'b.0', 'empty.0'],
+            fake({ 'a.0': { '1.json': 'xx', '2.json': 'xxx' }, 'b.0': { '3.json': 'x' }, 'empty.0': {} }),
+        );
+        expect([...perStorage.entries()]).to.deep.equal([
+            ['a.0', { files: 2, bytes: 5 }],
+            ['b.0', { files: 1, bytes: 1 }],
+        ]);
+        expect(bytes).to.equal(6);
+    });
+
+    it(`names at most ${MAX_LISTED} skipped files - the count stays exact`, async () => {
+        const many: Tree = {};
+        for (let i = 0; i < MAX_LISTED + 5; i++) {
+            many[`${i}.json`] = 'x'.repeat(20);
+        }
+        const { gaps } = await readFiles(['a.0'], fake({ 'a.0': many }, { maxFileBytes: 10 }));
+        expect(gaps.tooLarge).to.equal(MAX_LISTED + 5);
+        expect(gaps.skipped.length).to.equal(MAX_LISTED);
+    });
+
+    it('reads the text types only', () => {
+        for (const name of ['a.json', 'a.js', 'a.mjs', 'a.cjs', 'a.ts', 'a.html', 'a.yaml', 'a.ini', 'a.conf']) {
+            expect(TEXT_FILE.test(name), name).to.equal(true);
+        }
+        for (const name of ['a.png', 'a.svg', 'a.css', 'a.zip', 'a.db', 'a.json.bak']) {
+            expect(TEXT_FILE.test(name), name).to.equal(false);
+        }
     });
 
     it('stops when the reading is cancelled', async () => {
@@ -168,5 +228,40 @@ describe('files', () => {
         io.onProgress = n => seen.push(n);
         await readFiles(['a.0'], io);
         expect(seen).to.deep.equal([1, 2]);
+    });
+
+    it('leaves out storages, folders and files of the setting without opening them', async () => {
+        const io = fake({
+            vis: { 'app.js': 'x' },
+            'icons-mfd': { 'a.json': 'x' },
+            'vis.0': {
+                main: { 'vis-views.json': 'a.0.b', lib: { 'jquery.min.js': 'x' } },
+                old: { 'v1.json': 'x', deeper: { 'v2.json': 'x' } },
+            },
+        });
+        const opened: string[] = [];
+        const readDir = io.readDir;
+        io.readDir = (storage, dir) => {
+            opened.push(dir ? `${storage}/${dir}` : storage);
+            return readDir(storage, dir);
+        };
+        io.exclude = parseExclude('vis\nicons-*\n**/*.min.js\nvis.0/old/**\nnothing-here');
+        const { places, gaps } = await readFiles(['vis', 'icons-mfd', 'vis.0'], io);
+        expect([...places.keys()]).to.deep.equal(['vis.0/main/vis-views.json']);
+        expect(opened).to.deep.equal(['vis.0', 'vis.0/main', 'vis.0/main/lib']);
+        expect(gaps.excluded).to.deep.equal([
+            { pattern: 'vis', storages: 1, folders: 0, files: 0 },
+            { pattern: 'icons-*', storages: 1, folders: 0, files: 0 },
+            { pattern: '**/*.min.js', storages: 0, folders: 0, files: 1 },
+            { pattern: 'vis.0/old/**', storages: 0, folders: 1, files: 0 },
+            { pattern: 'nothing-here', storages: 0, folders: 0, files: 0 },
+        ]);
+        expect(gaps.tooLarge + gaps.unreadable + gaps.tooDeep).to.equal(0);
+    });
+
+    it('leaves out nothing without patterns', async () => {
+        const { places, gaps } = await readFiles(['vis'], fake({ vis: { 'app.js': 'x' } }));
+        expect(places.size).to.equal(1);
+        expect(gaps.excluded).to.deep.equal([]);
     });
 });
