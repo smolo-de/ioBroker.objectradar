@@ -84,7 +84,7 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.3.2 (2026-12-09)
 
 - (smolo-de) The log names every skipped file with its size (up to 20, the rest counted) and the value "Skip files larger than … KB" needs so they are read; the tab names them too if there are fewer than 5
 - (smolo-de) Log of the reading in short lines: numbers first, then one line per kind of count, per large storage and per skipped file
@@ -111,14 +111,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 - (smolo-de) Log messages in English; reading the files again no longer can end in an unhandled error
 - (smolo-de) Settings are checked in code (interval of reading the files, maximum file size)
 - (smolo-de) Documentation moved to `doc/` (ioBroker convention); `titleLang` "Object Radar" in all languages
-
-### 0.2.4 (2026-12-03)
-
-- (smolo-de) Tree: switch between IDs (default) and names like in the Object Migrator
-- (smolo-de) ✕ in the search field clears the result and the selection in the tree and puts the cursor back into the field
-- (smolo-de) Settings and docs: hint to run the instance only when needed
-- (smolo-de) Texts of the settings page in the short i18n format; `common.nogit`
-- (smolo-de) Screenshots updated
 
 ## License
 
