@@ -2,6 +2,14 @@
 
 Detailed release notes: https://github.com/smolo-de/ioBroker.objectradar/releases
 
+### 0.2.4 (2026-12-03)
+
+- (smolo-de) Tree: switch between IDs (default) and names like in the Object Migrator
+- (smolo-de) ✕ in the search field clears the result and the selection in the tree and puts the cursor back into the field
+- (smolo-de) Settings and docs: hint to run the instance only when needed
+- (smolo-de) Texts of the settings page in the short i18n format; `common.nogit`
+- (smolo-de) Screenshots updated
+
 ### 0.2.3 (2026-12-03)
 
 - (smolo-de) Texts of the settings page in translation files (`admin/i18n`) instead of inline translations

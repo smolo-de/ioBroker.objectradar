@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.3.1",
+        "version": "0.3.2",
         "news": {
+            "0.3.2": {
+                "en": "New setting \"Leave out these files and folders\" (table: active, pattern, description) - by default the program files of vis, vis-2, the icon adapters and minified libraries; skipped files are named in the log and the tab; log of the reading in short lines; .mjs, .cjs and .ini files are searched too",
+                "de": "Neue Einstellung „Diese Dateien und Ordner auslassen“ (Tabelle: aktiv, Muster, Beschreibung) – standardmäßig die Programmdateien von vis, vis-2, der Icon-Adapter und minifizierte Bibliotheken; übersprungene Dateien werden im Log und im Tab genannt; Log des Einlesens in kurzen Zeilen; auch .mjs-, .cjs- und .ini-Dateien werden durchsucht",
+                "ru": "Новая настройка «Пропускать эти файлы и папки» (таблица: активно, шаблон, описание) – по умолчанию программные файлы vis, vis-2, адаптеров иконок и минифицированные библиотеки; пропущенные файлы указываются в журнале и на вкладке; журнал чтения короткими строками; также ищутся файлы .mjs, .cjs и .ini",
+                "pt": "Nova configuração «Ignorar estes ficheiros e pastas» (tabela: ativo, padrão, descrição) – por padrão os ficheiros de programa do vis, vis-2, dos adaptadores de ícones e bibliotecas minificadas; ficheiros ignorados são indicados no registo e na aba; registo da leitura em linhas curtas; ficheiros .mjs, .cjs e .ini também são pesquisados",
+                "nl": "Nieuwe instelling „Deze bestanden en mappen overslaan” (tabel: actief, patroon, beschrijving) – standaard de programmabestanden van vis, vis-2, de icon-adapters en geminificeerde bibliotheken; overgeslagen bestanden worden in het log en het tabblad genoemd; log van het inlezen in korte regels; ook .mjs-, .cjs- en .ini-bestanden worden doorzocht",
+                "fr": "Nouveau réglage « Ignorer ces fichiers et dossiers » (tableau : actif, modèle, description) – par défaut les fichiers de programme de vis, vis-2, des adaptateurs d'icônes et les bibliothèques minifiées ; les fichiers ignorés sont nommés dans le journal et l'onglet ; journal de la lecture en lignes courtes ; les fichiers .mjs, .cjs et .ini sont aussi recherchés",
+                "it": "Nuova impostazione «Escludi questi file e cartelle» (tabella: attivo, modello, descrizione) – per impostazione predefinita i file di programma di vis, vis-2, degli adattatori di icone e le librerie minificate; i file saltati sono indicati nel log e nella scheda; log della lettura in righe brevi; vengono cercati anche i file .mjs, .cjs e .ini",
+                "es": "Nuevo ajuste «Omitir estos archivos y carpetas» (tabla: activo, patrón, descripción) – por defecto los archivos de programa de vis, vis-2, de los adaptadores de iconos y las bibliotecas minificadas; los archivos omitidos se nombran en el registro y la pestaña; registro de la lectura en líneas cortas; también se buscan archivos .mjs, .cjs e .ini",
+                "pl": "Nowe ustawienie „Pomijaj te pliki i foldery” (tabela: aktywny, wzorzec, opis) – domyślnie pliki programu vis, vis-2, adapterów ikon i zminifikowane biblioteki; pominięte pliki są wymieniane w logu i na karcie; log odczytu w krótkich wierszach; przeszukiwane są też pliki .mjs, .cjs i .ini",
+                "uk": "Нове налаштування «Пропускати ці файли та папки» (таблиця: активно, шаблон, опис) – за замовчуванням програмні файли vis, vis-2, адаптерів іконок і мініфіковані бібліотеки; пропущені файли вказуються в журналі та на вкладці; журнал читання короткими рядками; також шукаються файли .mjs, .cjs та .ini",
+                "zh-cn": "新设置“跳过这些文件和文件夹”（表格：启用、模式、说明）——默认跳过 vis、vis-2、图标适配器的程序文件以及压缩的库；跳过的文件会在日志和标签页中列出；读取日志改为短行；也会搜索 .mjs、.cjs 和 .ini 文件"
+            },
             "0.3.1": {
                 "en": "No changes for users: JSON schemas for VS Code, Dependabot at a random time (repository checker suggestions)",
                 "de": "Keine Änderungen für Nutzer: JSON-Schemas für VS Code, Dependabot zu einer zufälligen Zeit (Vorschläge des Repository-Checkers)",
@@ -80,19 +93,6 @@
                 "pl": "Konserwacja: opublikowano na GitHub i npm; dokumentacja ze zrzutami ekranu; wydania npm przez trusted publishing",
                 "uk": "Обслуговування: опубліковано на GitHub і npm; документація зі знімками екрана; випуски npm через trusted publishing",
                 "zh-cn": "维护：已发布到 GitHub 和 npm；文档附带截图；npm 版本通过受信任发布（trusted publishing）"
-            },
-            "0.2.1": {
-                "en": "Security: passwords, tokens and keys of other adapters are hidden in hits; database views (_design) are no longer shown; settings page in all languages",
-                "de": "Sicherheit: Kennwörter, Tokens und Schlüssel anderer Adapter werden in Treffern ausgeblendet; Datenbank-Views (_design) werden nicht mehr angezeigt; Einstellungsseite in allen Sprachen",
-                "ru": "Безопасность: пароли, токены и ключи других адаптеров скрываются в результатах; представления базы данных (_design) больше не отображаются; страница настроек на всех языках",
-                "pt": "Segurança: palavras-passe, tokens e chaves de outros adaptadores são ocultados nos resultados; vistas da base de dados (_design) deixam de ser mostradas; página de definições em todas as línguas",
-                "nl": "Beveiliging: wachtwoorden, tokens en sleutels van andere adapters worden in treffers verborgen; databaseweergaven (_design) worden niet meer getoond; instellingenpagina in alle talen",
-                "fr": "Sécurité : les mots de passe, jetons et clés des autres adaptateurs sont masqués dans les résultats ; les vues de la base de données (_design) ne sont plus affichées ; page de paramètres dans toutes les langues",
-                "it": "Sicurezza: password, token e chiavi di altri adattatori vengono nascosti nei risultati; le viste del database (_design) non vengono più mostrate; pagina delle impostazioni in tutte le lingue",
-                "es": "Seguridad: las contraseñas, tokens y claves de otros adaptadores se ocultan en los resultados; las vistas de la base de datos (_design) ya no se muestran; página de ajustes en todos los idiomas",
-                "pl": "Bezpieczeństwo: hasła, tokeny i klucze innych adapterów są ukrywane w wynikach; widoki bazy danych (_design) nie są już pokazywane; strona ustawień we wszystkich językach",
-                "uk": "Безпека: паролі, токени та ключі інших адаптерів приховуються в результатах; подання бази даних (_design) більше не показуються; сторінка налаштувань усіма мовами",
-                "zh-cn": "安全：结果中隐藏其他适配器的密码、令牌和密钥；不再显示数据库视图（_design）；设置页面支持所有语言"
             }
         },
         "titleLang": {
