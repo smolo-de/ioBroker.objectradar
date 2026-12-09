@@ -202,6 +202,8 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 | Einlesen der Dateien bei … MB beenden                | 200                                      | Grenze für alle Dateien zusammen, 0 = keine        |
 | Diese Dateien und Ordner auslassen                   | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | Tabelle: Aktiv, Muster, Beschreibung – siehe unten |
 
+![Einstellungen der Instanz mit der Tabelle „Diese Dateien und Ordner auslassen“](../img/de/settings.png)
+
 **Dateien und Ordner auslassen:** Eine Tabelle mit einer Zeile pro Muster: **Aktiv** schaltet die Zeile ein oder aus, ohne sie zu löschen, die **Beschreibung** ist nur für dich. Jedes Muster wird geprüft gegen `Speicher/Pfad` – so, wie die Dateien im Log stehen. Ein Muster trifft die Datei oder den Ordner selbst und alles darunter; ausgelassene Ordner werden gar nicht erst geöffnet.
 
 | Muster                                  | lässt aus                                                                                         |

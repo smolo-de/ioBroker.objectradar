@@ -202,6 +202,8 @@ What was skipped while reading is shown by the tab next to the result and in the
 | Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none          |
 | Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
 
+![Settings of the instance with the table "Leave out these files and folders"](../img/en/settings.png)
+
 **Leave out files and folders:** a table with one row per pattern: **Active** switches the row on or off without deleting it, the **Description** is only for you. Each pattern is checked against `storage/path` – as the log names the files. A pattern matches the file or folder itself and everything below it; folders left out are not opened at all.
 
 | Pattern                               | leaves out                                                                                  |
