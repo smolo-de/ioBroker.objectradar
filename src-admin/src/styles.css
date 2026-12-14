@@ -195,6 +195,19 @@ body,
     gap: 8px;
     margin-top: 3px;
 }
+.or-path-open {
+    cursor: pointer;
+}
+.or-path-toggle {
+    font-size: 12px;
+    opacity: 0.6;
+    width: 10px;
+}
+.or-more-places {
+    font-size: 12px;
+    opacity: 0.7;
+    margin: 3px 0 0 4px;
+}
 .or-path-label {
     font-size: 12px;
     font-weight: 500;

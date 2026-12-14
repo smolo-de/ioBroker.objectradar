@@ -13,11 +13,39 @@ export interface PathHit {
     info?: string;
     /** Part of a longer text around the ID */
     excerpt?: string;
+    /** The entry that holds the ID as JSON, shortened around the ID - the place in the text */
+    source?: string;
 }
 
-const MAX_HITS = 5;
 const MAX_INFO = 3;
 const EXCERPT = 60;
+/** Length of `source` */
+const SOURCE_LEN = 160;
+
+/**
+ * The entry that holds the ID as JSON, shortened around the ID
+ *
+ * @param holder - object or array with the ID, or the value itself
+ * @param id - the ID
+ */
+function sourceOf(holder: unknown, id: string): string | undefined {
+    let json: string;
+    try {
+        json = JSON.stringify(holder);
+    } catch {
+        return undefined;
+    }
+    if (typeof json !== 'string') {
+        return undefined;
+    }
+    if (json.length <= SOURCE_LEN) {
+        return json;
+    }
+    const at = Math.max(0, json.indexOf(id));
+    const start = Math.max(0, Math.min(at - (SOURCE_LEN - id.length) / 2, json.length - SOURCE_LEN));
+    const end = Math.min(json.length, start + SOURCE_LEN);
+    return `${start > 0 ? '…' : ''}${json.slice(Math.floor(start), end)}${end < json.length ? '…' : ''}`;
+}
 
 /**
  * Simple values of the object that holds the ID
@@ -51,9 +79,6 @@ function siblings(parent: unknown, key: string | number): string | undefined {
 export function findPaths(value: unknown, id: string, base = ''): PathHit[] {
     const out: PathHit[] = [];
     const walk = (v: unknown, path: string, parent: unknown, key: string | number): void => {
-        if (out.length >= MAX_HITS) {
-            return;
-        }
         if (typeof v === 'string') {
             const pos = idPositions(v, id);
             if (pos.length) {
@@ -62,6 +87,9 @@ export function findPaths(value: unknown, id: string, base = ''): PathHit[] {
                     const start = Math.max(0, pos[0] - EXCERPT);
                     const end = Math.min(v.length, pos[0] + id.length + EXCERPT);
                     hit.excerpt = `${start > 0 ? '…' : ''}${v.slice(start, end)}${end < v.length ? '…' : ''}`;
+                } else {
+                    // a long text has its excerpt; else the entry around it, e.g. a card of Lovelace
+                    hit.source = sourceOf(parent ?? v, id);
                 }
                 out.push(hit);
             }

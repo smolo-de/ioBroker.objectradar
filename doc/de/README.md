@@ -124,17 +124,17 @@ Das Kontextmenü (Rechtsklick im Baum) bietet: Verwendung suchen, alles darunter
 
 **Treffer**: nach Art gruppiert, jede Art mit eigener Farbe.
 
-| Art                                               | Darstellung                                                                                                                                                                                                        |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Einstellungen am Objekt                           | in Klartext, z. B. „nur Änderungen · Entprellung 1 s · Aufbewahrung 1 Jahr(e)“ oder „Entity climate.Wohnzimmer_Heizung“                                                                                            |
-| Aliase, Räume, Szenen, Lovelace, sonstige Objekte | Fundort statt JSON: „Alias: lesen“, „Mitglied“, „Szenen-Mitglied · setIfTrue: 21“, „Karte · type: thermostat“. Den genauen Pfad zeigt der Tooltip. Darunter aufklappbar „Fundstelle im Text“ (bei Lovelace offen). |
-| Skripte, Dateien                                  | Zeilennummer und Code, die ID gelb markiert                                                                                                                                                                        |
+| Art                                               | Darstellung                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellungen am Objekt                           | in Klartext, z. B. „nur Änderungen · Entprellung 1 s · Aufbewahrung 1 Jahr(e)“ oder „Entity climate.Wohnzimmer_Heizung“                                                                                                                                                                                                           |
+| Aliase, Räume, Szenen, Lovelace, sonstige Objekte | Fundort statt JSON: „Alias: lesen“, „Mitglied“, „Szenen-Mitglied · setIfTrue: 21“, „Karte · type: thermostat“. Den genauen Pfad zeigt der Tooltip. Ein Klick auf eine Zeile klappt ihre Fundstelle im Text auf (bei Lovelace offen). Mehr Fundstellen als unter „Höchstens … Fundstellen je Treffer anzeigen“ werden nur gezählt. |
+| Skripte, Dateien                                  | Zeilennummer und Code, die ID gelb markiert                                                                                                                                                                                                                                                                                       |
 
 Ältere Skriptversionen (Sicherungen des JavaScript-Adapters) sind zu „Ältere Skriptversionen (n)“ zusammengeklappt.
 
 ![Treffer nach Art gruppiert](../img/de/results.png)
 
-Jede Art hat eine eigene Farbe. Skripte zeigen die Zeilen mit der ID, gelb markiert. Bei Lovelace stehen Seite und Karte (Seite „Wohnzimmer“ › Karte entities) und die Textstelle. Am Ende stehen ältere Skriptversionen zugeklappt.
+Jede Art hat eine eigene Farbe. Skripte zeigen die Zeilen mit der ID, gelb markiert. Bei Lovelace stehen Seite und Karte (Seite „Wohnzimmer“ › Karte entities) und je Karte die Textstelle. Am Ende stehen ältere Skriptversionen zugeklappt.
 
 ## Vorschau und Öffnen
 
@@ -200,6 +200,7 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 | Eingelesene Daten verwerfen … Min. nach dem Einlesen | 30                                       | 0 = behalten, bis die Instanz stoppt               |
 | Dateien überspringen größer als … KB                 | 5120                                     | sehr große Dateien auslassen                       |
 | Einlesen der Dateien bei … MB beenden                | 200                                      | Grenze für alle Dateien zusammen, 0 = keine        |
+| Höchstens … Fundstellen je Treffer anzeigen          | 5                                        | 1–50; weitere werden nur gezählt                   |
 | Diese Dateien und Ordner auslassen                   | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | Tabelle: Aktiv, Muster, Beschreibung – siehe unten |
 
 ![Einstellungen der Instanz mit der Tabelle „Diese Dateien und Ordner auslassen“](../img/de/settings.png)

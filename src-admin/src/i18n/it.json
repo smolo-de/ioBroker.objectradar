@@ -86,7 +86,7 @@
     "valueHelp": "Filtra gli stati in base al valore: parte del valore (ad es. true, sera) o un confronto: >20, <=5, =0",
     "clearFavorites": "Rimuovi tutti i preferiti",
     "preview": "Anteprima",
-    "showLines": "Posizione nel testo ({n})",
+    "morePlaces": "… e altri {n} punti – per vederli aumenta «Mostra al massimo … punti per risultato» nelle impostazioni",
     "openNewTab": "Apri in una nuova scheda",
     "openHelp": "Apri nell'admin (Ctrl+clic o clic centrale: nuova scheda)",
     "close": "Chiudi",

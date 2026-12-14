@@ -1,5 +1,14 @@
 import { expect } from 'chai';
-import { keepMinutes, MAX_FILE_KB, MAX_KEEP_MINUTES, MAX_TOTAL_MB, maxFileKb, maxTotalMb } from './config';
+import {
+    keepMinutes,
+    MAX_FILE_KB,
+    MAX_KEEP_MINUTES,
+    MAX_PLACES,
+    MAX_TOTAL_MB,
+    maxFileKb,
+    maxPlaces,
+    maxTotalMb,
+} from './config';
 
 describe('config', () => {
     it('keepMinutes: default, never, invalid and too large values', () => {
@@ -27,5 +36,16 @@ describe('config', () => {
         expect(maxTotalMb(-1)).to.equal(200);
         expect(maxTotalMb('abc')).to.equal(200);
         expect(maxTotalMb(1e9)).to.equal(MAX_TOTAL_MB);
+    });
+
+    it('maxPlaces: default 5, invalid and too large values', () => {
+        expect(maxPlaces(undefined)).to.equal(5);
+        expect(maxPlaces(3)).to.equal(3);
+        expect(maxPlaces('8')).to.equal(8);
+        expect(maxPlaces(0)).to.equal(5);
+        expect(maxPlaces(-2)).to.equal(5);
+        expect(maxPlaces('abc')).to.equal(5);
+        expect(maxPlaces(2.7)).to.equal(2);
+        expect(maxPlaces(1e6)).to.equal(MAX_PLACES);
     });
 });

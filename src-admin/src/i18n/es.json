@@ -86,7 +86,7 @@
     "valueHelp": "Filtrar estados por su valor: parte del valor (p. ej., true, noche) o una comparación: >20, <=5, =0",
     "clearFavorites": "Quitar todos los favoritos",
     "preview": "Vista previa",
-    "showLines": "Lugar en el texto ({n})",
+    "morePlaces": "… y {n} lugares más – para verlos, aumenta «Mostrar como máximo … lugares por resultado» en los ajustes",
     "openNewTab": "Abrir en una pestaña nueva",
     "openHelp": "Abrir en el admin (Ctrl+clic o clic central: pestaña nueva)",
     "close": "Cerrar",

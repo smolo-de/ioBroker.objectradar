@@ -86,7 +86,7 @@
     "valueHelp": "按值筛选状态：值的一部分（例如 true、晚上）或比较：>20、<=5、=0",
     "clearFavorites": "移除所有收藏",
     "preview": "预览",
-    "showLines": "文本中的位置（{n}）",
+    "morePlaces": "… 还有 {n} 处位置——如需查看，请在设置中调高“每个结果最多显示 … 处位置”",
     "openNewTab": "在新标签页中打开",
     "openHelp": "在 admin 中打开（Ctrl+点击或中键点击：新标签页）",
     "close": "关闭",

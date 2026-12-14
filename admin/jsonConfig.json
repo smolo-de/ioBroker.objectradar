@@ -59,6 +59,18 @@
             "lg": 4,
             "xl": 4
         },
+        "maxPlaces": {
+            "type": "number",
+            "label": "Show at most … places per hit",
+            "min": 1,
+            "max": 50,
+            "newLine": true,
+            "xs": 12,
+            "sm": 12,
+            "md": 6,
+            "lg": 4,
+            "xl": 4
+        },
         "excludeFiles": {
             "type": "table",
             "label": "Leave out these files and folders",

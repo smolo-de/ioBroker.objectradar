@@ -86,7 +86,7 @@
     "valueHelp": "States filteren op hun waarde: deel van de waarde (bijv. true, avond) of een vergelijking: >20, <=5, =0",
     "clearFavorites": "Alle favorieten verwijderen",
     "preview": "Voorbeeld",
-    "showLines": "Plaats in de tekst ({n})",
+    "morePlaces": "… en nog {n} vindplaatsen – verhoog „Maximaal … vindplaatsen per treffer tonen” in de instellingen om ze te zien",
     "openNewTab": "Openen in een nieuw tabblad",
     "openHelp": "Openen in de admin (Ctrl-klik of middelklik: nieuw tabblad)",
     "close": "Sluiten",

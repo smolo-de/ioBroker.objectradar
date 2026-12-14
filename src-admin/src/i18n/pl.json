@@ -86,7 +86,7 @@
     "valueHelp": "Filtruj stany według wartości: fragment wartości (np. true, wieczór) lub porównanie: >20, <=5, =0",
     "clearFavorites": "Usuń wszystkie ulubione",
     "preview": "Podgląd",
-    "showLines": "Miejsce w tekście ({n})",
+    "morePlaces": "… i jeszcze {n} miejsc – aby je zobaczyć, zwiększ „Pokazuj najwyżej … miejsc na wynik” w ustawieniach",
     "openNewTab": "Otwórz w nowej karcie",
     "openHelp": "Otwórz w admin (Ctrl+klik lub środkowy przycisk: nowa karta)",
     "close": "Zamknij",

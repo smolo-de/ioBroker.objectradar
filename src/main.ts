@@ -4,7 +4,7 @@
  * other objects and the files of the adapters. Read only - nothing is changed.
  */
 
-import { keepMinutes, MAX_FILE_KB, maxFileKb, maxTotalMb } from './lib/config';
+import { keepMinutes, MAX_FILE_KB, maxFileKb, maxPlaces, maxTotalMb } from './lib/config';
 import { excludedBy, parseExclude } from './lib/exclude';
 import { readFiles, userStorages, type FileGaps } from './lib/files';
 import { mapLimit } from './lib/limit';
@@ -174,6 +174,11 @@ class ObjectRadar extends utils.Adapter {
         this.on('objectChange', this.onObjectChange.bind(this));
         this.on('message', this.onMessage.bind(this));
         this.on('unload', this.onUnload.bind(this));
+    }
+
+    /** Lines shown per hit (setting) */
+    private get maxPlaces(): number {
+        return maxPlaces((this.config as unknown as { maxPlaces?: unknown }).maxPlaces);
     }
 
     private get settings(): { scanFiles: boolean; keepMinutes: number } {
@@ -483,7 +488,7 @@ class ObjectRadar extends utils.Adapter {
                 const own = places.filter(
                     p => p.location.startsWith(`${instance}.`) || p.location.startsWith(`${instance}/`),
                 );
-                findUses(entityId, own).forEach(h => hits.push({ ...h, via: entityId }));
+                findUses(entityId, own, { maxPlaces: this.maxPlaces }).forEach(h => hits.push({ ...h, via: entityId }));
             }
         }
         return hits;
@@ -628,7 +633,10 @@ class ObjectRadar extends utils.Adapter {
             }
             this.need();
             const places = [...this.index.places.values(), ...this.filePlaces.values()];
-            const hits = [...this.customHits(id, places), ...findUses(id, places, { possible: !!msg?.possible })];
+            const hits = [
+                ...this.customHits(id, places),
+                ...findUses(id, places, { possible: !!msg?.possible, maxPlaces: this.maxPlaces }),
+            ];
             // uses inside objects: path instead of a line of JSON
             const inObjects = hits.filter(
                 hit =>
@@ -655,7 +663,10 @@ class ObjectRadar extends utils.Adapter {
                             });
                         }
                         if (paths.length) {
-                            hit.paths = paths;
+                            hit.paths = paths.slice(0, this.maxPlaces);
+                            if (paths.length > this.maxPlaces) {
+                                hit.morePaths = paths.length - this.maxPlaces;
+                            }
                         }
                     }
                 } catch {
