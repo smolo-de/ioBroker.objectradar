@@ -85,7 +85,7 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.3.3 (2026-12-15)
 
 - (smolo-de) Each place inside an object (e.g. every Lovelace card that uses the entity) shows its own place in the text - a click on the line opens it; before, at most 3 lines were shown for the whole object
 - (smolo-de) New setting "Show at most … places per hit" (default 5, was 3); more places are counted with a hint to the setting
@@ -110,13 +110,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 - (smolo-de) Security: only administrators may use the tab; passwords, tokens and keys are also masked in shown lines, URLs and compound setting names; only the own commands of the adapter are taken
 - (smolo-de) Nothing is skipped silently: files too large, unreadable or nested too deeply are shown next to the result; the tab no longer waits forever (20 s connection, 60 s answer)
 - (smolo-de) Fixed: after an update the tab could stay empty because of a cached page (the files of the tab now have fixed names)
-
-### 0.2.5 (2026-12-03)
-
-- (smolo-de) The tab speaks the language of the ioBroker system settings, in all 11 ioBroker languages (no own language switch); texts in `src-admin/src/i18n/<lang>.json`
-- (smolo-de) Log messages in English; reading the files again no longer can end in an unhandled error
-- (smolo-de) Settings are checked in code (interval of reading the files, maximum file size)
-- (smolo-de) Documentation moved to `doc/` (ioBroker convention); `titleLang` "Object Radar" in all languages
 
 ## License
 

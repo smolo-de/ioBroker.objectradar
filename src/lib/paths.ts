@@ -26,25 +26,28 @@ const SOURCE_LEN = 160;
  * The entry that holds the ID as JSON, shortened around the ID
  *
  * @param holder - object or array with the ID, or the value itself
- * @param id - the ID
+ * @param key - key of the ID in `holder`
+ * @param value - the text with the ID
  */
-function sourceOf(holder: unknown, id: string): string | undefined {
-    let json: string;
-    try {
-        json = JSON.stringify(holder);
-    } catch {
-        return undefined;
-    }
-    if (typeof json !== 'string') {
-        return undefined;
-    }
+function sourceOf(holder: unknown, key: string | number, value: string): string {
+    const json = JSON.stringify(holder);
     if (json.length <= SOURCE_LEN) {
         return json;
     }
-    const at = Math.max(0, json.indexOf(id));
-    const start = Math.max(0, Math.min(at - (SOURCE_LEN - id.length) / 2, json.length - SOURCE_LEN));
-    const end = Math.min(json.length, start + SOURCE_LEN);
-    return `${start > 0 ? '…' : ''}${json.slice(Math.floor(start), end)}${end < json.length ? '…' : ''}`;
+    // exactly this place: the ID or a longer one starting with it can also stand further ahead
+    const upTo = Array.isArray(holder)
+        ? holder.slice(0, Number(key) + 1)
+        : Object.fromEntries(
+              Object.entries(holder as Record<string, unknown>).slice(
+                  0,
+                  Object.keys(holder as Record<string, unknown>).indexOf(String(key)) + 1,
+              ),
+          );
+    const len = JSON.stringify(value).length;
+    const at = JSON.stringify(upTo).length - 1 - len;
+    const start = Math.max(0, Math.min(Math.floor(at - (SOURCE_LEN - len) / 2), json.length - SOURCE_LEN));
+    const end = start + SOURCE_LEN;
+    return `${start > 0 ? '…' : ''}${json.slice(start, end)}${end < json.length ? '…' : ''}`;
 }
 
 /**
@@ -89,7 +92,7 @@ export function findPaths(value: unknown, id: string, base = ''): PathHit[] {
                     hit.excerpt = `${start > 0 ? '…' : ''}${v.slice(start, end)}${end < v.length ? '…' : ''}`;
                 } else {
                     // a long text has its excerpt; else the entry around it, e.g. a card of Lovelace
-                    hit.source = sourceOf(parent ?? v, id);
+                    hit.source = parent === undefined ? JSON.stringify(v) : sourceOf(parent, key, v);
                 }
                 out.push(hit);
             }

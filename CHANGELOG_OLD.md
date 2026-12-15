@@ -2,6 +2,13 @@
 
 Detailed release notes: https://github.com/smolo-de/ioBroker.objectradar/releases
 
+### 0.2.5 (2026-12-03)
+
+- (smolo-de) The tab speaks the language of the ioBroker system settings, in all 11 ioBroker languages (no own language switch); texts in `src-admin/src/i18n/<lang>.json`
+- (smolo-de) Log messages in English; reading the files again no longer can end in an unhandled error
+- (smolo-de) Settings are checked in code (interval of reading the files, maximum file size)
+- (smolo-de) Documentation moved to `doc/` (ioBroker convention); `titleLang` "Object Radar" in all languages
+
 ### 0.2.4 (2026-12-03)
 
 - (smolo-de) Tree: switch between IDs (default) and names like in the Object Migrator

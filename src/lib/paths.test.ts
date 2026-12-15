@@ -92,4 +92,17 @@ describe('lovelaceTrail', () => {
         const many = { list: Array.from({ length: 12 }, () => ({ entity: 's.x' })) };
         expect(findPaths(many, 's.x')).to.have.length(12);
     });
+
+    it('shortens a long list around this very place, not around the first similar one', () => {
+        const fill = Array.from({ length: 30 }, (_, i) => `other.0.state${i}`);
+        const members = ['hm.0.Light1', ...fill, 'hm.0.Light', ...fill, 'last.0.x', 'hm.0.Light'];
+        const hits = findPaths({ members }, 'hm.0.Light');
+        expect(hits).to.have.length(2);
+        expect(hits[0].source).to.match(/^….*"other\.0\.state29","hm\.0\.Light","other\.0\.state0".*…$/);
+        expect(hits[1].source).to.match(/^….*"last\.0\.x","hm\.0\.Light"\]$/);
+        const entry = { name: 'hm.0.Light', text: 't'.repeat(300), entity: 'hm.0.Light' };
+        expect(findPaths({ entry }, 'hm.0.Light').map(h => h.source)).to.satisfy(
+            (s: string[]) => s[0].startsWith('{"name":"hm.0.Light"') && s[1].endsWith('"entity":"hm.0.Light"}'),
+        );
+    });
 });

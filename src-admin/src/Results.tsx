@@ -843,7 +843,7 @@ function Groups(props: { hits: Hit[]; id: string }): React.JSX.Element {
                         </h3>
                         {main.map(hit => (
                             <HitCard
-                                key={hit.location + (hit.via ?? '')}
+                                key={`${props.id}|${hit.location}|${hit.via ?? ''}`}
                                 hit={hit}
                                 id={props.id}
                             />
@@ -859,7 +859,7 @@ function Groups(props: { hits: Hit[]; id: string }): React.JSX.Element {
                         {showBackups &&
                             backups.map(hit => (
                                 <HitCard
-                                    key={hit.location}
+                                    key={`${props.id}|${hit.location}`}
                                     hit={hit}
                                     id={props.id}
                                 />
