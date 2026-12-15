@@ -86,7 +86,7 @@
     "valueHelp": "Filter states by their value: part of the value (e.g. true, evening) or a comparison: >20, <=5, =0",
     "clearFavorites": "Remove all favorites",
     "preview": "Preview",
-    "showLines": "Place in the text ({n})",
+    "morePlaces": "… and {n} more places – raise “Show at most … places per hit” in the settings to see them",
     "openNewTab": "Open in a new tab",
     "openHelp": "Open in the admin (Ctrl click or middle click: new tab)",
     "close": "Close",

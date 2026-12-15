@@ -86,7 +86,7 @@
     "valueHelp": "Datenpunkte nach ihrem Wert filtern: Teil des Werts (z. B. true, Abend) oder Vergleich: >20, <=5, =0",
     "clearFavorites": "Alle Favoriten entfernen",
     "preview": "Vorschau",
-    "showLines": "Fundstelle im Text ({n})",
+    "morePlaces": "… und {n} weitere Fundstellen – zum Anzeigen „Höchstens … Fundstellen je Treffer anzeigen“ in den Einstellungen erhöhen",
     "openNewTab": "In neuem Tab öffnen",
     "openHelp": "Im Admin öffnen (Strg-Klick oder Mittelklick: neuer Tab)",
     "close": "Schließen",

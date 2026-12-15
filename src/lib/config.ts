@@ -12,6 +12,9 @@ export const MAX_FILE_KB = 100 * 1024;
 /** Largest limit for all files together, in MB (4 GB) */
 export const MAX_TOTAL_MB = 4096;
 
+/** Most lines shown per hit */
+export const MAX_PLACES = 50;
+
 /**
  * Minutes after reading after which the read data is dropped: 0 = keep until the instance stops
  *
@@ -49,4 +52,17 @@ export function maxTotalMb(value: unknown): number {
         return 200;
     }
     return Math.min(Math.floor(n), MAX_TOTAL_MB);
+}
+
+/**
+ * Lines shown per hit (paths in an object, lines of a script or file)
+ *
+ * @param value - maxPlaces of the settings
+ */
+export function maxPlaces(value: unknown): number {
+    const n = Number(value ?? 5);
+    if (!Number.isFinite(n) || n < 1) {
+        return 5;
+    }
+    return Math.min(Math.floor(n), MAX_PLACES);
 }

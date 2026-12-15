@@ -42,15 +42,17 @@ export interface Hit {
         path: string;
         info?: string;
         excerpt?: string;
+        source?: string;
         /** Lovelace: page and cards */
         lovelace?: { view: { index: number; title?: string; path?: string }; cards: string[] };
     }[];
+    /** More uses inside the object than `paths` shows */
+    morePaths?: number;
     /** Settings of an adapter at the object itself (kind `custom`) */
     settings?: Record<string, unknown>;
 }
 
 const ID_CHAR = /[\p{L}\p{N}_\-.]/u;
-const MAX_SNIPPETS = 3;
 const SNIPPET_LEN = 160;
 
 /**
@@ -160,8 +162,14 @@ export function parentPaths(id: string): string[] {
  * @param places - all places
  * @param options - possible: also parent paths in dynamically built IDs and patterns
  * @param options.possible - see above
+ * @param options.maxPlaces - most lines shown per hit (setting), default 5
  */
-export function findUses(id: string, places: Iterable<Place>, options: { possible?: boolean } = {}): Hit[] {
+export function findUses(
+    id: string,
+    places: Iterable<Place>,
+    options: { possible?: boolean; maxPlaces?: number } = {},
+): Hit[] {
+    const max = options.maxPlaces ?? 5;
     const hits: Hit[] = [];
     const parents = options.possible ? parentPaths(id) : [];
     for (const place of places) {
@@ -176,7 +184,7 @@ export function findUses(id: string, places: Iterable<Place>, options: { possibl
                     location: place.location,
                     name: place.name,
                     count: pos.length,
-                    snippets: pos.slice(0, MAX_SNIPPETS).map(p => snippet(place.text, p, id)),
+                    snippets: pos.slice(0, max).map(p => snippet(place.text, p, id)),
                 });
                 continue;
             }
@@ -192,7 +200,7 @@ export function findUses(id: string, places: Iterable<Place>, options: { possibl
                     location: place.location,
                     name: place.name,
                     count: pos.length,
-                    snippets: pos.slice(0, MAX_SNIPPETS).map(p => snippet(place.text, p, parent)),
+                    snippets: pos.slice(0, max).map(p => snippet(place.text, p, parent)),
                     possible: parent,
                 });
                 break;

@@ -191,6 +191,7 @@
         "keepMinutes": 30,
         "maxFileKb": 5120,
         "maxTotalMb": 200,
+        "maxPlaces": 5,
         "excludeFiles": [
             {
                 "active": true,

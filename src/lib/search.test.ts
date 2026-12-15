@@ -36,6 +36,15 @@ describe('search', () => {
         expect(hits[0].snippets).to.deep.equal([{ line: 2, text: "setState('z.0.dev.on', true);" }]);
         expect(findUses('z.0.dev.on', places)).to.have.length(2);
     });
+    it('shows at most maxPlaces lines per hit (default 5), the count stays complete', () => {
+        const text = Array.from({ length: 8 }, (_, i) => `on('z.0.a', cb${i});`).join('\n');
+        const place = { kind: 'script' as const, location: 'script.js.many', text };
+        const [hit] = findUses('z.0.a', [place]);
+        expect(hit.count).to.equal(8);
+        expect(hit.snippets.map(s => s.line)).to.deep.equal([1, 2, 3, 4, 5]);
+        expect(findUses('z.0.a', [place], { maxPlaces: 2 })[0].snippets).to.have.length(2);
+    });
+
     it('kinds of objects', () => {
         expect(kindOfObject('script.js.a', 'script')).to.equal('script');
         expect(kindOfObject('alias.0.a', 'state')).to.equal('alias');

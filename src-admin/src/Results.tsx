@@ -662,8 +662,20 @@ function HitCard(props: { hit: Hit; id: string }): React.JSX.Element {
     const preview = React.useContext(PreviewContext);
     const instances = React.useContext(InstancesContext);
     const lovelace = lovelaceTarget(hit, instances);
-    // the text line next to the path - open by default for Lovelace
-    const [showLines, setShowLines] = React.useState(hit.kind === 'lovelace');
+    // the place in the text under each path - open by default for Lovelace
+    const [open, setOpen] = React.useState<Set<number>>(
+        () => new Set(hit.kind === 'lovelace' ? (hit.paths ?? []).map((_, i) => i) : []),
+    );
+    const toggle = (i: number): void =>
+        setOpen(prev => {
+            const next = new Set(prev);
+            if (!next.delete(i)) {
+                next.add(i);
+            }
+            return next;
+        });
+    // more uses than lines shown (setting "Show at most … places per hit")
+    const more = hit.paths?.length ? (hit.morePaths ?? 0) : Math.max(0, hit.count - hit.snippets.length);
     const snippets = hit.snippets.map((s, i) => (
         <div
             key={i}
@@ -740,59 +752,64 @@ function HitCard(props: { hit: Hit; id: string }): React.JSX.Element {
                 </div>
             ) : hit.paths?.length ? (
                 hit.paths.map((p, i) => (
-                    <div
-                        key={i}
-                        className="or-path"
-                    >
-                        {p.lovelace ? (
-                            <span
-                                className="or-path-label or-trail"
-                                title={p.path}
-                            >
-                                <span className="or-trail-view">
-                                    {t('lovelacePage', {
-                                        page: p.lovelace.view.title ?? String(p.lovelace.view.index + 1),
-                                    })}
+                    <React.Fragment key={i}>
+                        <div
+                            className={p.source ? 'or-path or-path-open' : 'or-path'}
+                            onClick={p.source ? () => toggle(i) : undefined}
+                        >
+                            {p.source && <span className="or-path-toggle">{open.has(i) ? '▾' : '▸'}</span>}
+                            {p.lovelace ? (
+                                <span
+                                    className="or-path-label or-trail"
+                                    title={p.path}
+                                >
+                                    <span className="or-trail-view">
+                                        {t('lovelacePage', {
+                                            page: p.lovelace.view.title ?? String(p.lovelace.view.index + 1),
+                                        })}
+                                    </span>
+                                    {p.lovelace.cards.map((c, j) => (
+                                        <React.Fragment key={j}>
+                                            {' › '}
+                                            {t('lovelaceCard', { type: c })}
+                                        </React.Fragment>
+                                    ))}
                                 </span>
-                                {p.lovelace.cards.map((c, j) => (
-                                    <React.Fragment key={j}>
-                                        {' › '}
-                                        {t('lovelaceCard', { type: c })}
-                                    </React.Fragment>
-                                ))}
-                            </span>
-                        ) : (
-                            <span
-                                className="or-path-label"
-                                title={p.path}
-                            >
-                                {pathLabel(hit.kind, p.path)}
-                            </span>
+                            ) : (
+                                <span
+                                    className="or-path-label"
+                                    title={p.path}
+                                >
+                                    {pathLabel(hit.kind, p.path)}
+                                </span>
+                            )}
+                            {p.info && <span className="or-path-info">{p.info}</span>}
+                            {p.excerpt && (
+                                <code className="or-path-excerpt">
+                                    <Marked
+                                        text={p.excerpt}
+                                        mark={mark}
+                                    />
+                                </code>
+                            )}
+                        </div>
+                        {p.source && open.has(i) && (
+                            <div className="or-lines">
+                                <code className="or-path-excerpt">
+                                    <Marked
+                                        text={p.source}
+                                        mark={mark}
+                                    />
+                                </code>
+                            </div>
                         )}
-                        {p.info && <span className="or-path-info">{p.info}</span>}
-                        {p.excerpt && (
-                            <code className="or-path-excerpt">
-                                <Marked
-                                    text={p.excerpt}
-                                    mark={mark}
-                                />
-                            </code>
-                        )}
-                    </div>
+                    </React.Fragment>
                 ))
             ) : (
                 snippets
             )}
-            {hit.kind !== 'custom' && !!hit.paths?.length && hit.snippets.length > 0 && (
-                <>
-                    <div
-                        className="or-more"
-                        onClick={() => setShowLines(!showLines)}
-                    >
-                        {showLines ? '▾' : '▸'} {t('showLines', { n: hit.snippets.length })}
-                    </div>
-                    {showLines && <div className="or-lines">{snippets}</div>}
-                </>
+            {hit.kind !== 'custom' && more > 0 && (
+                <div className="or-more-places">{t('morePlaces', { n: more.toLocaleString() })}</div>
             )}
         </div>
     );

@@ -86,7 +86,7 @@
     "valueHelp": "Filtrer les états selon leur valeur : une partie de la valeur (p. ex. true, soir) ou une comparaison : >20, <=5, =0",
     "clearFavorites": "Supprimer tous les favoris",
     "preview": "Aperçu",
-    "showLines": "Emplacement dans le texte ({n})",
+    "morePlaces": "… et {n} autres emplacements – augmentez « Afficher au plus … emplacements par résultat » dans les réglages pour les voir",
     "openNewTab": "Ouvrir dans un nouvel onglet",
     "openHelp": "Ouvrir dans l'admin (Ctrl+clic ou clic du milieu : nouvel onglet)",
     "close": "Fermer",

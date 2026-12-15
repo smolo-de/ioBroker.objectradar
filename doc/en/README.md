@@ -124,17 +124,17 @@ The context menu (right click in the tree) offers: search where it is used, expa
 
 **Hits**: grouped by kind, each kind with its own color.
 
-| Kind                                            | Shown as                                                                                                                                                                                                          |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Settings at the object                          | plain words, e.g. "changes only · debounce 1 s · keep 1 year(s)" or "Entity climate.Living_room_heating"                                                                                                          |
-| Aliases, rooms, scenes, Lovelace, other objects | the place instead of JSON: "Alias: read", "Member", "Scene member · setIfTrue: 21", "Card · type: thermostat". The tooltip shows the exact path. Below it, "Place in the text" can be opened (open for Lovelace). |
-| Scripts, files                                  | line number and code, the ID highlighted                                                                                                                                                                          |
+| Kind                                            | Shown as                                                                                                                                                                                                                                                                            |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Settings at the object                          | plain words, e.g. "changes only · debounce 1 s · keep 1 year(s)" or "Entity climate.Living_room_heating"                                                                                                                                                                            |
+| Aliases, rooms, scenes, Lovelace, other objects | the place instead of JSON: "Alias: read", "Member", "Scene member · setIfTrue: 21", "Card · type: thermostat". The tooltip shows the exact path. A click on a line opens its place in the text (open for Lovelace). Places beyond "Show at most … places per hit" are only counted. |
+| Scripts, files                                  | line number and code, the ID highlighted                                                                                                                                                                                                                                            |
 
 Older versions of scripts (backups of the JavaScript adapter) are folded into "Older script versions (n)".
 
 ![Hits grouped by kind](../img/en/results.png)
 
-Each kind has its own color. Scripts show the lines with the ID, marked yellow. Lovelace hits show the page and card (page "Wohnzimmer" › card entities) and the place in the text. Older script versions are folded at the end.
+Each kind has its own color. Scripts show the lines with the ID, marked yellow. Lovelace hits show the page and card (page "Wohnzimmer" › card entities) and, for each card, the place in the text. Older script versions are folded at the end.
 
 ## Preview and open
 
@@ -200,6 +200,7 @@ What was skipped while reading is shown by the tab next to the result and in the
 | Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops               |
 | Skip files larger than … KB                | 5120                                     | leave out very large files                      |
 | Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none          |
+| Show at most … places per hit              | 5                                        | 1–50; more are only counted                     |
 | Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
 
 ![Settings of the instance with the table "Leave out these files and folders"](../img/en/settings.png)
