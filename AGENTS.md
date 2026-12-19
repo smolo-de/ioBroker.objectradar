@@ -83,6 +83,7 @@ These come first; [GUIDELINES.md](GUIDELINES.md) section 11 explains them.
 - Every setting has a default in `native` (`io-package.json`) and is checked in code (`src/lib/config.ts`), not only in the UI.
 - `common.connectionType`, `common.dataSource` and `common.tier` stay correct when the adapter changes.
 - Translations: all 11 languages (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn) for the settings page (`admin/i18n`), the tab (`src-admin/src/i18n`) and `common.news`. Write the English text first; every language file must be complete and really translated.
+- UI: the settings page stays jsonConfig (every field with `xs` to `xl`, `xs: 12`). The tab follows the theme of the admin; check changes in the light and the dark theme and in a narrow window, and take colors from the theme or make sure they are readable in both. See the [style guide for the adapter surface](https://www.iobroker.com/docs/dev/styleguideui.md).
 - User-visible changes go into `README.md` under `### **WORK IN PROGRESS**`, one short line each, and into `doc/en` and `doc/de`; screenshots are renewed when the UI changes.
 - Dependencies: few, maintained, `node:` prefix for built-ins. Install with `npm install` so `package-lock.json` stays in sync. No major updates of `@iobroker/*`, TypeScript or ESLint as a side effect.
 - Tests: new logic gets tests in `src/lib` or `src-admin/src` (Mocha, chai). Tests never use real credentials.

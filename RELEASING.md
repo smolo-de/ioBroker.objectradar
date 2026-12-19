@@ -24,6 +24,7 @@ Rules: [GUIDELINES.md](GUIDELINES.md) and [ioBroker.repositories – requirement
 
 - [ ] `README.md` in English: description, link to the documentation in every language, changelog, license – no install section
 - [ ] `doc/en` and `doc/de` match the features of the version; screenshots up to date when the UI changed
+- [ ] Settings page and tab looked at as the [style guide](https://www.iobroker.com/docs/dev/styleguideui.md) asks: in the light and the dark theme, in another language, in a narrow window (phone, about 400 px), settings saved empty and with wrong values – the messages say what to do
 
 ## 4. Privacy
 
