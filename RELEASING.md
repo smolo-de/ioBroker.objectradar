@@ -35,17 +35,17 @@ Rules: [GUIDELINES.md](GUIDELINES.md) and [ioBroker.repositories – requirement
 
 ## 5. Checks
 
-- [ ] CI on `main` green: Linux and Windows with Node 22/24/26, macOS with Node 24
+- [ ] CI on `main` green: Linux and Windows with Node 22/24/26 (required by the repository checker), macOS with Node 24 (optional)
 - [ ] Repochecker without errors (warnings checked):
     ```bash
     npx @iobroker/repochecker https://github.com/smolo-de/ioBroker.objectradar --local
     ```
-- [ ] Adapter checker on https://www.iobroker.dev/adapter-check without errors
+- [ ] Adapter checker on https://adapter-check.iobroker.in/ without errors
 - [ ] AI pre-review with the review skill of the ioBroker team (see [GUIDELINES.md](GUIDELINES.md#10-working-with-ai-assistants)): `Review adapter https://github.com/smolo-de/ioBroker.objectradar`, findings fixed or commented, final report kept for the PR
 
 ## 6. Guidelines
 
-- [ ] Sources of [GUIDELINES.md](GUIDELINES.md) read again (ioBroker docs, repository requirements, AI developer guide) – new or changed rules added to `GUIDELINES.md`
+- [ ] Sources of [GUIDELINES.md](GUIDELINES.md) read again (ioBroker docs, repository requirements, AI developer guide, update guides of create-adapter; facts looked up with the ioBroker docs MCP server) – new or changed rules added to `GUIDELINES.md` and `AGENTS.md`
 - [ ] Every point of `GUIDELINES.md` checked against the version, deviations fixed or named in the release
 - [ ] Compact mode tested: start → run → stop → restart in compact mode
 - [ ] npm: the `iobroker` organization is an owner of the package (`npm owner ls iobroker.objectradar`)
