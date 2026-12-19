@@ -591,6 +591,9 @@ mark {
 .or-gaps {
     color: #b26a00;
 }
+.or-dark .or-gaps {
+    color: #ffb74d;
+}
 .or-gap-list {
     margin: 4px 0;
     padding-left: 20px;

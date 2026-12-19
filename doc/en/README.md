@@ -194,14 +194,14 @@ What was skipped while reading is shown by the tab next to the result and in the
 
 > **Tip:** Object Radar only reads objects and files when you click **Read data from the system** in the tab, and drops them again the set time after reading (a click on the countdown extends it). The instance can simply keep running – there is no need to stop it to save memory. Reading takes a few seconds depending on the system.
 
-| Setting                                    | Default                                  | Meaning                                         |
-| ------------------------------------------ | ---------------------------------------- | ----------------------------------------------- |
-| Search the files of the adapters           | on                                       | also search text files (VIS, Lovelace, …)       |
-| Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops               |
-| Skip files larger than … KB                | 5120                                     | leave out very large files                      |
-| Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none          |
-| Show at most … places per hit              | 5                                        | 1–50; more are only counted                     |
-| Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
+| Setting                            | Default                                  | Meaning                                         |
+| ---------------------------------- | ---------------------------------------- | ----------------------------------------------- |
+| Search the files of the adapters   | on                                       | also search text files (VIS, Lovelace, …)       |
+| Drop the read data after … minutes | 30                                       | 0 = keep until the instance stops               |
+| Skip files larger than … KB        | 5120                                     | leave out very large files                      |
+| Stop reading files at … MB         | 200                                      | limit for all files together, 0 = none          |
+| Show at most … places per hit      | 5                                        | 1–50; more are only counted                     |
+| Leave out these files and folders  | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
 
 ![Settings of the instance with the table "Leave out these files and folders"](../img/en/settings.png)
 

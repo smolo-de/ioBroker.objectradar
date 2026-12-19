@@ -55,9 +55,9 @@ The adapter reads nothing on start. Click **Read data from the system** in the m
 ## Settings
 
 - **Search the files of the adapters** – on by default
-- **Drop the read data … minutes after reading** – 30 by default, 0: keep until the instance stops
+- **Drop the read data after … minutes** – 30 by default, 0: keep until the instance stops
 - **Skip files larger than … KB** – 5120 by default
-- **Stop reading files at … MB for all files together** – 200 by default, 0: no limit
+- **Stop reading files at … MB** – for all files together, 200 by default, 0: no limit
 - **Show at most … places per hit** – 5 by default (1–50); more places are only counted
 - **Leave out these files and folders** – a table of patterns (active / pattern / description), checked against `storage/path`; by default the program files of vis, vis-2 and the icon adapters and all `*.min.js` – see the [documentation](doc/en/README.md#settings)
 
@@ -87,6 +87,8 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 
 ### 0.3.4 (2026-12-19)
 
+- (smolo-de) Settings: shorter labels that are no longer cut off, the explanation ("0 = …") is shown below the field
+- (smolo-de) Tab: the hint on what could not be read is easier to read in the dark theme
 - (smolo-de) `connectionType` and `dataSource` are "none": the adapter only reads ioBroker itself and connects to no device or service (no change of the function)
 
 ### 0.3.3 (2026-12-15)
