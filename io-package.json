@@ -4,17 +4,17 @@
         "version": "0.3.4",
         "news": {
             "0.3.4": {
-                "en": "Metadata: connection type and data source \"none\" - the adapter only reads ioBroker itself and connects to no device or service; no change of the function",
-                "de": "Metadaten: Verbindungsart und Datenquelle „none“ – der Adapter liest nur ioBroker selbst und verbindet sich mit keinem Gerät oder Dienst; keine Änderung der Funktion",
-                "ru": "Метаданные: тип подключения и источник данных «none» – адаптер читает только сам ioBroker и не подключается ни к устройствам, ни к сервисам; функции не изменились",
-                "pt": "Metadados: tipo de ligação e fonte de dados «none» – o adaptador só lê o próprio ioBroker e não se liga a nenhum dispositivo ou serviço; sem alteração da função",
-                "nl": "Metadata: verbindingstype en gegevensbron „none” – de adapter leest alleen ioBroker zelf en maakt geen verbinding met een apparaat of dienst; de functie is niet gewijzigd",
-                "fr": "Métadonnées : type de connexion et source de données « none » – l'adaptateur lit seulement ioBroker lui-même et ne se connecte à aucun appareil ni service ; aucune modification de la fonction",
-                "it": "Metadati: tipo di connessione e origine dati «none» – l'adattatore legge solo ioBroker stesso e non si collega a nessun dispositivo o servizio; nessuna modifica della funzione",
-                "es": "Metadatos: tipo de conexión y origen de datos «none» – el adaptador solo lee el propio ioBroker y no se conecta a ningún dispositivo ni servicio; sin cambios en la función",
-                "pl": "Metadane: typ połączenia i źródło danych „none” – adapter odczytuje tylko sam ioBroker i nie łączy się z żadnym urządzeniem ani usługą; bez zmian w działaniu",
-                "uk": "Метадані: тип підключення та джерело даних «none» – адаптер читає лише сам ioBroker і не підключається до жодного пристрою чи сервісу; функції не змінилися",
-                "zh-cn": "元数据：连接类型和数据源改为“none”——适配器只读取 ioBroker 本身，不连接任何设备或服务；功能没有变化"
+                "en": "Settings: shorter labels that are no longer cut off, explanation below the field; tab: hint on unread files easier to read in the dark theme; metadata: connection type and data source \"none\" (the adapter only reads ioBroker itself)",
+                "de": "Einstellungen: kürzere Beschriftungen, die nicht mehr abgeschnitten werden, Erklärung unter dem Feld; Tab: Hinweis auf nicht gelesene Dateien im dunklen Thema besser lesbar; Metadaten: Verbindungsart und Datenquelle „none“ (der Adapter liest nur ioBroker selbst)",
+                "ru": "Настройки: более короткие подписи, которые больше не обрезаются, пояснение под полем; вкладка: подсказка о непрочитанных файлах лучше читается в тёмной теме; метаданные: тип подключения и источник данных «none» (адаптер читает только сам ioBroker)",
+                "pt": "Configurações: rótulos mais curtos que já não são cortados, explicação por baixo do campo; aba: aviso sobre ficheiros não lidos mais legível no tema escuro; metadados: tipo de ligação e fonte de dados «none» (o adaptador só lê o próprio ioBroker)",
+                "nl": "Instellingen: kortere labels die niet meer worden afgekapt, uitleg onder het veld; tabblad: hint over niet-gelezen bestanden beter leesbaar in het donkere thema; metadata: verbindingstype en gegevensbron „none” (de adapter leest alleen ioBroker zelf)",
+                "fr": "Réglages : libellés plus courts qui ne sont plus tronqués, explication sous le champ ; onglet : indication sur les fichiers non lus plus lisible dans le thème sombre ; métadonnées : type de connexion et source de données « none » (l'adaptateur lit seulement ioBroker lui-même)",
+                "it": "Impostazioni: etichette più brevi che non vengono più tagliate, spiegazione sotto il campo; scheda: avviso sui file non letti più leggibile nel tema scuro; metadati: tipo di connessione e origine dati «none» (l'adattatore legge solo ioBroker stesso)",
+                "es": "Ajustes: etiquetas más cortas que ya no se cortan, explicación debajo del campo; pestaña: aviso sobre archivos no leídos más legible en el tema oscuro; metadatos: tipo de conexión y origen de datos «none» (el adaptador solo lee el propio ioBroker)",
+                "pl": "Ustawienia: krótsze etykiety, które nie są już obcinane, objaśnienie pod polem; karta: wskazówka o nieodczytanych plikach czytelniejsza w ciemnym motywie; metadane: typ połączenia i źródło danych „none” (adapter odczytuje tylko sam ioBroker)",
+                "uk": "Налаштування: коротші підписи, які більше не обрізаються, пояснення під полем; вкладка: підказка про непрочитані файли краще читається в темній темі; метадані: тип підключення та джерело даних «none» (адаптер читає лише сам ioBroker)",
+                "zh-cn": "设置：标签更短，不再被截断，说明显示在字段下方；标签页：未读取文件的提示在深色主题下更易阅读；元数据：连接类型和数据源改为“none”（适配器只读取 ioBroker 本身）"
             },
             "0.3.3": {
                 "en": "Each place inside an object (e.g. every Lovelace card) shows its own place in the text, a click on the line opens it; new setting \"Show at most … places per hit\" (default 5), more places are counted",
