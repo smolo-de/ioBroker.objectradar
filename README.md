@@ -85,6 +85,10 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.4 (2026-12-19)
+
+- (smolo-de) `connectionType` and `dataSource` are "none": the adapter only reads ioBroker itself and connects to no device or service (no change of the function)
+
 ### 0.3.3 (2026-12-15)
 
 - (smolo-de) Each place inside an object (e.g. every Lovelace card that uses the entity) shows its own place in the text - a click on the line opens it; before, at most 3 lines were shown for the whole object
@@ -101,15 +105,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 ### 0.3.1 (2026-12-07)
 
 - (smolo-de) No changes for users: JSON schemas for VS Code, Dependabot updates at a random time (suggestions of the repository checker); automatic merge of Dependabot updates works again
-
-### 0.3.0 (2026-12-07)
-
-- (smolo-de) **Requires admin 8.1.0 and js-controller 7.2.5 or newer** (both in the stable repository) – needed to check the user logged in to the admin
-- (smolo-de) Objects and files are only read on demand ("Read data from the system" in the tab, with progress and "Cancel") and dropped again a set time after reading (30 min, a click on the countdown extends it; replaces the setting "Read the files again every … minutes") or with "Drop"
-- (smolo-de) Less memory: objects read in blocks, UI files of the adapters no longer read, a limit for all files together (200 MB); no forced garbage collection in compact mode
-- (smolo-de) Security: only administrators may use the tab; passwords, tokens and keys are also masked in shown lines, URLs and compound setting names; only the own commands of the adapter are taken
-- (smolo-de) Nothing is skipped silently: files too large, unreadable or nested too deeply are shown next to the result; the tab no longer waits forever (20 s connection, 60 s answer)
-- (smolo-de) Fixed: after an update the tab could stay empty because of a cached page (the files of the tab now have fixed names)
 
 ## License
 
