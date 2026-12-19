@@ -28,7 +28,8 @@
         },
         "keepMinutes": {
             "type": "number",
-            "label": "Drop the read data … minutes after reading (0 = keep until the instance stops)",
+            "label": "Drop the read data after … minutes",
+            "help": "Counted from the reading; 0 = keep until the instance stops",
             "min": 0,
             "newLine": true,
             "xs": 12,
@@ -50,7 +51,8 @@
         },
         "maxTotalMb": {
             "type": "number",
-            "label": "Stop reading files at … MB for all files together (0 = no limit)",
+            "label": "Stop reading files at … MB",
+            "help": "For all files together; 0 = no limit",
             "min": 0,
             "newLine": true,
             "xs": 12,

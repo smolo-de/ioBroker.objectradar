@@ -591,10 +591,31 @@ mark {
 .or-gaps {
     color: #b26a00;
 }
+.or-dark .or-gaps {
+    color: #ffb74d;
+}
 .or-gap-list {
     margin: 4px 0;
     padding-left: 20px;
 }
 .or-gap-list code {
     word-break: break-all;
+}
+.or-leave-out.MuiButton-root {
+    padding: 0 6px;
+    min-width: 0;
+    text-transform: none;
+    vertical-align: baseline;
+}
+.or-left-out {
+    color: #2e7d32;
+}
+.or-dark .or-left-out {
+    color: #81c784;
+}
+.or-leave-error {
+    color: #c62828;
+}
+.or-dark .or-leave-error {
+    color: #ef9a9a;
 }

@@ -2,7 +2,7 @@
 
 # Object Radar – documentation
 
-**Where is this object used?** Object Radar shows every place in ioBroker that uses an object ID – before you delete a device, rename a value or when you look for an error. The adapter only reads, nothing is changed.
+**Where is this object used?** Object Radar shows every place in ioBroker that uses an object ID – before you delete a device, rename a value or when you look for an error. The adapter only reads; the only thing it changes is its own setting, when you leave a skipped file out in future.
 
 [Deutsche Version](../de/README.md) · [Test thread in the ioBroker forum](https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4)
 
@@ -185,23 +185,23 @@ Not found are:
 - Lovelace entities that Lovelace only creates automatically (without Lovelace settings at the object)
 - data outside ioBroker, e.g. Node-RED flows on disk or Grafana
 - files larger than the set limit, files and folders that cannot be read, folders nested deeper than 6 levels, and all files after the limit for all files together is reached
-- files and folders listed in **Leave out these files and folders** – by default the program files of vis, vis-2 and the icon adapters and all `*.min.js`
+- files and folders listed in **Leave out these files and folders** – by default the program files of vis, vis-2, devices, home3d, hm-rega and the icon adapters and all `*.min.js`
 - objects of type state, channel, device and folder are not searched as places – they almost only name themselves (aliases and the settings at the searched object are)
 
-What was skipped while reading is shown by the tab next to the result and in the status line ("Not everything was searched: …") – with name and size if there are fewer than 5 files. The log of the instance names every skipped file (up to 20, the rest is counted) and the value "Skip files larger than … KB" needs so they are read. **So no hit does not mean for sure that an object is unused** – before deleting, also turn on **Possible hits too**.
+What was skipped while reading is shown by the tab next to the result and in the status line ("Not everything was searched: …") – with name and size if there are fewer than 5 files. **Leave out in future** next to such a file adds it to the setting **Leave out these files and folders**; the instance then restarts, and you read the data again. The log of the instance names every skipped file (up to 20, the rest is counted) and the value "Skip files larger than … KB" needs so they are read. **So no hit does not mean for sure that an object is unused** – before deleting, also turn on **Possible hits too**.
 
 ## Settings
 
 > **Tip:** Object Radar only reads objects and files when you click **Read data from the system** in the tab, and drops them again the set time after reading (a click on the countdown extends it). The instance can simply keep running – there is no need to stop it to save memory. Reading takes a few seconds depending on the system.
 
-| Setting                                    | Default                                  | Meaning                                         |
-| ------------------------------------------ | ---------------------------------------- | ----------------------------------------------- |
-| Search the files of the adapters           | on                                       | also search text files (VIS, Lovelace, …)       |
-| Drop the read data … minutes after reading | 30                                       | 0 = keep until the instance stops               |
-| Skip files larger than … KB                | 5120                                     | leave out very large files                      |
-| Stop reading files at … MB                 | 200                                      | limit for all files together, 0 = none          |
-| Show at most … places per hit              | 5                                        | 1–50; more are only counted                     |
-| Leave out these files and folders          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | table: active, pattern, description – see below |
+| Setting                            | Default                                                                  | Meaning                                         |
+| ---------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------- |
+| Search the files of the adapters   | on                                                                       | also search text files (VIS, Lovelace, …)       |
+| Drop the read data after … minutes | 30                                                                       | 0 = keep until the instance stops               |
+| Skip files larger than … KB        | 5120                                                                     | leave out very large files                      |
+| Stop reading files at … MB         | 200                                                                      | limit for all files together, 0 = none          |
+| Show at most … places per hit      | 5                                                                        | 1–50; more are only counted                     |
+| Leave out these files and folders  | `vis`, `vis-2`, `icons-*`, `devices`, `home3d`, `hm-rega`, `**/*.min.js` | table: active, pattern, description – see below |
 
 ![Settings of the instance with the table "Leave out these files and folders"](../img/en/settings.png)
 
@@ -219,9 +219,11 @@ What was skipped while reading is shown by the tab next to the result and in the
 
 ## FAQ
 
-**Does Object Radar change anything?** No. The adapter only reads.
+**Does Object Radar change anything?** Only its own setting. The adapter reads everything else; **Leave out in future** in the tab adds a row to the own setting **Leave out these files and folders**, and the instance restarts.
 
-**Who may use the tab?** Only administrators: `admin` and the members of the group **Administrators** (`system.group.administrator`). The adapter reads all objects, scripts and files with the rights of the system – otherwise a user with fewer rights would see more through the tab than the admin shows them. Other users see a notice in the tab, and the log shows a warning once. The adapter also only takes requests from the admin, not from scripts or other adapters.
+**Do existing instances get the new default rows?** No, a saved setting is kept as it is. Since 0.3.5 the default also leaves out `devices`, `home3d` and `hm-rega` (program files of these adapters, not `devices.0` or `home3d.0`). Add these rows yourself if you want them.
+
+**Who may use the tab?** Only administrators: `admin` and the members of the group **Administrators** (`system.group.administrator`). The adapter reads all objects, scripts and files with the rights of the system – otherwise a user with fewer rights would see more through the tab than the admin shows them. Other users see a notice in the tab, and the log shows a warning once. The adapter also only takes requests from the admin, not from scripts or other adapters – except the message `help`, which describes the commands for AI agents and shows no data.
 
 **The tab says it cannot check who is logged in?** Admin or js-controller are too old and do not pass on the logged-in user. Update admin to 8.1.0 or newer and js-controller to 7.2.5 or newer.
 

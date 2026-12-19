@@ -55,15 +55,20 @@ The adapter reads nothing on start. Click **Read data from the system** in the m
 ## Settings
 
 - **Search the files of the adapters** – on by default
-- **Drop the read data … minutes after reading** – 30 by default, 0: keep until the instance stops
+- **Drop the read data after … minutes** – 30 by default, 0: keep until the instance stops
 - **Skip files larger than … KB** – 5120 by default
-- **Stop reading files at … MB for all files together** – 200 by default, 0: no limit
+- **Stop reading files at … MB** – for all files together, 200 by default, 0: no limit
 - **Show at most … places per hit** – 5 by default (1–50); more places are only counted
-- **Leave out these files and folders** – a table of patterns (active / pattern / description), checked against `storage/path`; by default the program files of vis, vis-2 and the icon adapters and all `*.min.js` – see the [documentation](doc/en/README.md#settings)
+- **Leave out these files and folders** – a table of patterns (active / pattern / description), checked against `storage/path`; by default the program files of vis, vis-2, devices, home3d, hm-rega and the icon adapters and all `*.min.js`; a skipped file can be left out in future with one click in the tab – see the [documentation](doc/en/README.md#settings)
+
+## Messages for scripts and AI agents
+
+The instance answers the message `help` (`sendTo('objectradar.0', 'help', {})`) with a description of its commands for AI agents (e.g. pi-agent), and the answer lists all commands with `write`. All other commands serve the tab in admin only and are refused for other senders.
 
 ## Disclaimer
 
-- Object Radar only reads objects and files; it changes nothing in your ioBroker installation.
+- Object Radar only reads objects and files; it changes nothing in your ioBroker installation
+  except its own setting "Leave out these files and folders" when you click "Leave out in future".
   Results can still be incomplete – check before you delete or rename anything.
 - **No warranty:** the software is provided "as is", without warranty of any kind, express or
   implied, including but not limited to the warranties of merchantability, fitness for a particular
@@ -85,6 +90,14 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.5 (2026-12-19)
+
+- (smolo-de) Tab: "Leave out in future" next to a skipped file adds it to the setting "Leave out these files and folders" (the instance restarts)
+- (smolo-de) New instances also leave out the program files of devices, home3d and hm-rega; saved settings stay as they are
+- (smolo-de) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+- (smolo-de) Settings: shorter labels that are no longer cut off, the explanation ("0 = …") is shown below the field
+- (smolo-de) Tab: the hint on what could not be read is easier to read in the dark theme
+
 ### 0.3.4 (2026-12-19)
 
 - (smolo-de) `connectionType` and `dataSource` are "none": the adapter only reads ioBroker itself and connects to no device or service (no change of the function)
@@ -101,10 +114,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 - (smolo-de) Also searches `.mjs`, `.cjs` and `.ini` files
 - (smolo-de) New setting "Leave out these files and folders": a table of patterns (active / pattern / description) such as `vis`, `icons-*` or `**/*.min.js`; by default the program files of vis, vis-2 and the icon adapters and all minified libraries are left out - shown in the log and the status line of the tab
 - (smolo-de) `system.meta.uuid` is no longer counted as a storage of files
-
-### 0.3.1 (2026-12-07)
-
-- (smolo-de) No changes for users: JSON schemas for VS Code, Dependabot updates at a random time (suggestions of the repository checker); automatic merge of Dependabot updates works again
 
 ## License
 

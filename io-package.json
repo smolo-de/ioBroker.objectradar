@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.3.4",
+        "version": "0.3.5",
         "news": {
+            "0.3.5": {
+                "en": "Tab: \"Leave out in future\" next to a skipped file adds it to the setting \"Leave out these files and folders\"; new instances also leave out the program files of devices, home3d and hm-rega; message \"help\" for AI agents; settings: shorter labels with the explanation below the field; tab: hint on unread files easier to read in the dark theme",
+                "de": "Tab: „Künftig auslassen“ neben einer übersprungenen Datei trägt sie in die Einstellung „Diese Dateien und Ordner auslassen“ ein; neue Instanzen lassen auch die Programmdateien von devices, home3d und hm-rega aus; Nachricht „help“ für KI-Agenten; Einstellungen: kürzere Beschriftungen mit Erklärung unter dem Feld; Tab: Hinweis auf nicht gelesene Dateien im dunklen Thema besser lesbar",
+                "ru": "Вкладка: «Пропускать в будущем» рядом с пропущенным файлом добавляет его в настройку «Пропускать эти файлы и папки»; новые экземпляры также пропускают программные файлы devices, home3d и hm-rega; сообщение «help» для ИИ-агентов; настройки: более короткие подписи с пояснением под полем; вкладка: подсказка о непрочитанных файлах лучше читается в тёмной теме",
+                "pt": "Separador: \"Ignorar no futuro\" junto a um ficheiro ignorado adiciona-o à configuração \"Ignorar estes ficheiros e pastas\"; novas instâncias também ignoram os ficheiros de programa de devices, home3d e hm-rega; mensagem \"help\" para agentes de IA; configurações: rótulos mais curtos com a explicação por baixo do campo; separador: aviso sobre ficheiros não lidos mais legível no tema escuro",
+                "nl": "Tab: \"Voortaan overslaan\" naast een overgeslagen bestand voegt het toe aan de instelling \"Deze bestanden en mappen overslaan\"; nieuwe instanties slaan ook de programmabestanden van devices, home3d en hm-rega over; bericht \"help\" voor AI-agenten; instellingen: kortere labels met de uitleg onder het veld; tab: melding over niet gelezen bestanden beter leesbaar in het donkere thema",
+                "fr": "Onglet : « Ignorer à l’avenir » à côté d’un fichier ignoré l’ajoute au paramètre « Ignorer ces fichiers et dossiers » ; les nouvelles instances ignorent aussi les fichiers de programme de devices, home3d et hm-rega ; message « help » pour les agents IA ; paramètres : libellés plus courts avec l’explication sous le champ ; onglet : remarque sur les fichiers non lus plus lisible dans le thème sombre",
+                "it": "Scheda: \"Escludi in futuro\" accanto a un file saltato lo aggiunge all’impostazione \"Escludi questi file e cartelle\"; le nuove istanze escludono anche i file di programma di devices, home3d e hm-rega; messaggio \"help\" per agenti IA; impostazioni: etichette più brevi con la spiegazione sotto il campo; scheda: avviso sui file non letti più leggibile nel tema scuro",
+                "es": "Pestaña: «Omitir en adelante» junto a un archivo omitido lo añade al ajuste «Omitir estos archivos y carpetas»; las nuevas instancias también omiten los archivos de programa de devices, home3d y hm-rega; mensaje «help» para agentes de IA; ajustes: etiquetas más cortas con la explicación debajo del campo; pestaña: aviso sobre archivos no leídos más legible en el tema oscuro",
+                "pl": "Zakładka: „Pomijaj w przyszłości” przy pominiętym pliku dodaje go do ustawienia „Pomijaj te pliki i foldery”; nowe instancje pomijają też pliki programu devices, home3d i hm-rega; komunikat „help” dla agentów AI; ustawienia: krótsze etykiety z wyjaśnieniem pod polem; zakładka: informacja o nieprzeczytanych plikach czytelniejsza w ciemnym motywie",
+                "uk": "Вкладка: «Пропускати надалі» біля пропущеного файлу додає його до налаштування «Пропускати ці файли та папки»; нові екземпляри також пропускають програмні файли devices, home3d і hm-rega; повідомлення «help» для ШІ-агентів; налаштування: коротші підписи з поясненням під полем; вкладка: підказка про непрочитані файли краще читається в темній темі",
+                "zh-cn": "标签页：在被跳过的文件旁点击“今后跳过”，会将其添加到设置“跳过这些文件和文件夹”；新实例还会跳过 devices、home3d 和 hm-rega 的程序文件；面向 AI 代理的消息“help”；设置：更短的标签，说明显示在字段下方；标签页：深色主题下未读取文件的提示更易读"
+            },
             "0.3.4": {
                 "en": "Metadata: connection type and data source \"none\" - the adapter only reads ioBroker itself and connects to no device or service; no change of the function",
                 "de": "Metadaten: Verbindungsart und Datenquelle „none“ – der Adapter liest nur ioBroker selbst und verbindet sich mit keinem Gerät oder Dienst; keine Änderung der Funktion",
@@ -80,19 +93,6 @@
                 "pl": "Karta używa języka systemu (11 języków); komunikaty dziennika po angielsku; ustawienia sprawdzane w kodzie; dokumentacja w doc/",
                 "uk": "Вкладка використовує мову системи (11 мов); повідомлення журналу англійською; налаштування перевіряються в коді; документація в doc/",
                 "zh-cn": "选项卡使用系统语言（11 种语言）；日志消息为英文；设置在代码中校验；文档位于 doc/"
-            },
-            "0.2.4": {
-                "en": "Tree: switch between IDs (default) and names; ✕ in the search field clears result and selection; hint to run the instance only when needed",
-                "de": "Baum: Umschalten zwischen IDs (Standard) und Namen; ✕ im Suchfeld leert Ergebnis und Auswahl; Hinweis, die Instanz nur bei Bedarf laufen zu lassen",
-                "ru": "Дерево: переключение между ID (по умолчанию) и именами; ✕ в поле поиска очищает результат и выбор; подсказка запускать экземпляр только при необходимости",
-                "pt": "Árvore: alternar entre IDs (padrão) e nomes; ✕ no campo de pesquisa limpa o resultado e a seleção; dica para executar a instância só quando necessário",
-                "nl": "Boom: wisselen tussen ID's (standaard) en namen; ✕ in het zoekveld wist resultaat en selectie; tip om de instantie alleen te laten draaien wanneer nodig",
-                "fr": "Arbre : basculer entre les ID (par défaut) et les noms ; ✕ dans le champ de recherche efface le résultat et la sélection ; conseil de n'exécuter l'instance qu'en cas de besoin",
-                "it": "Albero: passaggio tra ID (predefinito) e nomi; ✕ nel campo di ricerca cancella risultato e selezione; suggerimento di eseguire l'istanza solo quando serve",
-                "es": "Árbol: cambio entre ID (predeterminado) y nombres; ✕ en el campo de búsqueda borra el resultado y la selección; consejo de ejecutar la instancia solo cuando se necesite",
-                "pl": "Drzewo: przełączanie między ID (domyślnie) a nazwami; ✕ w polu wyszukiwania czyści wynik i zaznaczenie; wskazówka, by uruchamiać instancję tylko w razie potrzeby",
-                "uk": "Дерево: перемикання між ID (за замовчуванням) та назвами; ✕ у полі пошуку очищає результат і вибір; порада запускати екземпляр лише за потреби",
-                "zh-cn": "树：在 ID（默认）和名称之间切换；搜索框中的 ✕ 清除结果和选择；提示仅在需要时运行实例"
             }
         },
         "titleLang": {
@@ -169,6 +169,10 @@
             }
         ],
         "messagebox": true,
+        "supportedMessages": {
+            "custom": true,
+            "help": true
+        },
         "adminTab": {
             "singleton": false,
             "name": {
@@ -207,6 +211,21 @@
                 "active": true,
                 "pattern": "icons-*",
                 "desc": "Icon adapters"
+            },
+            {
+                "active": true,
+                "pattern": "devices",
+                "desc": "Program files of the devices adapter (not devices.0)"
+            },
+            {
+                "active": true,
+                "pattern": "home3d",
+                "desc": "Program files of the home3d adapter (your projects are in home3d.0)"
+            },
+            {
+                "active": true,
+                "pattern": "hm-rega",
+                "desc": "Scripts of the hm-rega adapter for the CCU (copied from the adapter)"
             },
             {
                 "active": true,

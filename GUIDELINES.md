@@ -100,8 +100,8 @@ the official ioBroker documentation and the community guide, plus the rules of t
 
 ## 11. Rules of this adapter (Object Radar)
 
-- **Read only.** The adapter never writes objects, states or files of other adapters.
-- **Only administrators.** The tab shows everything the adapter reads as the system, so requests are only answered for the admin (`isAllowedSender`) and for users in `system.group.administrator` (`userRefusal`, needs admin ≥ 8.1.0 and js-controller ≥ 7.2.5). Only the own commands are taken (`isCommand`).
+- **Read only.** The adapter never writes objects, states or files of other adapters. Its only write is its own setting `excludeFiles` (command `exclude`, "Leave out in future" in the tab), limited to files the last reading skipped.
+- **Only administrators.** The tab shows everything the adapter reads as the system, so requests are only answered for the admin (`isAllowedSender`) and for users in `system.group.administrator` (`userRefusal`, needs admin ≥ 8.1.0 and js-controller ≥ 7.2.5). Only the own commands are taken (`isCommand`). The message `help` for AI agents is answered to every sender; it shows no data.
 - **Secrets never leave the adapter.** Objects are masked before they are searched or shown (`redactObject`), lines of scripts and files before they are sent (`redactText`). New kinds of output to the tab must be masked too.
 - **Memory only on demand.** Objects and files are read when the user starts it in the tab and dropped after the set time; limits for one file and for all files together; old data is freed before reading again.
 - **Nothing is skipped silently.** Whatever could not be read is counted and shown in the tab; "no hit" is never presented as "unused".

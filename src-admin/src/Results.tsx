@@ -73,28 +73,64 @@ function skipWhy(f: SkippedFile): string {
 }
 
 /**
- * What the reading missed: the counts, the files by name when they are few, and the value of the
- * setting that reads the files skipped as too large
+ * What the reading missed: the counts, the files by name when they are few (each with "leave out in
+ * future"), and the value of the setting that reads the files skipped as too large
  *
  * @param props - props
  * @param props.gaps - gaps of the last reading
+ * @param props.socket - connection to the adapter
  */
-function GapsNotice({ gaps }: { gaps: FileGaps | undefined }): React.JSX.Element {
+function GapsNotice({ gaps, socket }: { gaps: FileGaps | undefined; socket: Connection }): React.JSX.Element {
     const named = namedSkips(gaps);
     const kb = neededKb(gaps);
+    // per file: being saved, saved (the instance restarts) or why not
+    const [leaving, setLeaving] = React.useState<Record<string, 'saving' | 'saved' | { error: string }>>({});
+    const leaveOut = (location: string): void => {
+        setLeaving(l => ({ ...l, [location]: 'saving' }));
+        socket
+            .send('exclude', { location })
+            .then(() => setLeaving(l => ({ ...l, [location]: 'saved' })))
+            .catch((e: Error & { code?: string }) => {
+                const error =
+                    e.code === 'EXISTS' ? t('leaveOutExists') : e.code === 'FULL' ? t('leaveOutFull') : e.message;
+                setLeaving(l => ({ ...l, [location]: { error } }));
+            });
+    };
+    const saved = Object.values(leaving).includes('saved');
     return (
         <Alert severity="warning">
             {gapsText(gaps)}
             {named.length > 0 && (
                 <ul className="or-gap-list">
-                    {named.map(f => (
-                        <li key={f.location}>
-                            <code>{f.location}</code> – {skipWhy(f)}
-                        </li>
-                    ))}
+                    {named.map(f => {
+                        const state = leaving[f.location];
+                        return (
+                            <li key={f.location}>
+                                <code>{f.location}</code> – {skipWhy(f)}{' '}
+                                {state === 'saved' ? (
+                                    <span className="or-left-out">✓ {t('leftOut')}</span>
+                                ) : (
+                                    <Tooltip title={t('leaveOutTip')}>
+                                        <span>
+                                            <Button
+                                                size="small"
+                                                className="or-leave-out"
+                                                disabled={state === 'saving' || saved}
+                                                onClick={() => leaveOut(f.location)}
+                                            >
+                                                {t('leaveOut')}
+                                            </Button>
+                                        </span>
+                                    </Tooltip>
+                                )}
+                                {typeof state === 'object' && <div className="or-leave-error">{state.error}</div>}
+                            </li>
+                        );
+                    })}
                 </ul>
             )}
-            {kb !== undefined && <div>{t('gapHintKb', { kb: kb.toLocaleString() })}</div>}
+            {saved && <div>{t('leftOutRestart')}</div>}
+            {kb !== undefined && !saved && <div>{t('gapHintKb', { kb: kb.toLocaleString() })}</div>}
         </Alert>
     );
 }
@@ -965,7 +1001,12 @@ export function Results(props: { result: Result; socket: Connection }): React.JS
                     </div>
                     {!result.exists && <Alert severity="warning">{t('notExists')}</Alert>}
                     {result.reading && <Alert severity="warning">{t('readingNow')}</Alert>}
-                    {gapsText(result.fileGaps) && <GapsNotice gaps={result.fileGaps} />}
+                    {gapsText(result.fileGaps) && (
+                        <GapsNotice
+                            gaps={result.fileGaps}
+                            socket={props.socket}
+                        />
+                    )}
                     {exact.length === 0 && maybe.length === 0 && (
                         <Alert severity="info">
                             <b>{t('noHits')}</b>

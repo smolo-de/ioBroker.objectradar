@@ -26,6 +26,9 @@ export const DEFAULT_EXCLUDE: ExcludeRule[] = [
     { active: true, pattern: 'vis', desc: 'Program files of the vis adapter (your projects are in vis.0)' },
     { active: true, pattern: 'vis-2', desc: 'Program files of the vis-2 adapter (your projects are in vis-2.0)' },
     { active: true, pattern: 'icons-*', desc: 'Icon adapters' },
+    { active: true, pattern: 'devices', desc: 'Program files of the devices adapter (not devices.0)' },
+    { active: true, pattern: 'home3d', desc: 'Program files of the home3d adapter (your projects are in home3d.0)' },
+    { active: true, pattern: 'hm-rega', desc: 'Scripts of the hm-rega adapter for the CCU (copied from the adapter)' },
     { active: true, pattern: '**/*.min.js', desc: 'Minified libraries in any folder' },
 ];
 
@@ -136,4 +139,64 @@ export function parseExclude(value: unknown): ExcludePattern[] {
  */
 export function excludedBy(patterns: ExcludePattern[], location: string): ExcludePattern | undefined {
     return patterns.find(p => p.re.test(location));
+}
+
+/**
+ * The rows of the setting as a table: the table itself, the older text format as rows, nothing saved
+ * yet as the default
+ *
+ * @param value - excludeFiles of the settings
+ */
+function rowsOf(value: unknown): ExcludeRule[] {
+    if (value == null) {
+        return DEFAULT_EXCLUDE.map(r => ({ ...r }));
+    }
+    if (typeof value === 'string') {
+        return patternsOf(value)
+            .map(line => line.trim())
+            .filter(Boolean)
+            .map(pattern => ({ active: true, pattern, desc: '' }));
+    }
+    if (Array.isArray(value)) {
+        return value
+            .filter((r): r is Partial<ExcludeRule> => !!r && typeof r === 'object')
+            .map(r => ({
+                active: r.active !== false,
+                pattern: typeof r.pattern === 'string' ? r.pattern : '',
+                desc: typeof r.desc === 'string' ? r.desc : '',
+            }));
+    }
+    return [];
+}
+
+/** Why a row could not be added */
+export type AddRefusal = 'EXISTS' | 'FULL';
+
+/**
+ * The setting with one more active row - for "leave out in future" in the tab. A row with the same
+ * pattern is switched on instead of added twice.
+ *
+ * @param value - excludeFiles of the settings
+ * @param pattern - storage/path of the file, as the log names it
+ * @param desc - description of the row
+ */
+export function withPattern(
+    value: unknown,
+    pattern: string,
+    desc: string,
+): { rows: ExcludeRule[]; refusal?: undefined } | { rows?: undefined; refusal: AddRefusal } {
+    const rows = rowsOf(value);
+    const same = rows.find(r => r.pattern.trim() === pattern);
+    if (same) {
+        if (same.active) {
+            return { refusal: 'EXISTS' };
+        }
+        same.active = true;
+        return { rows };
+    }
+    if (rows.filter(r => r.active).length >= MAX_PATTERNS) {
+        return { refusal: 'FULL' };
+    }
+    rows.push({ active: true, pattern, desc });
+    return { rows };
 }

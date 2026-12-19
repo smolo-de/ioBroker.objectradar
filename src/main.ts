@@ -5,7 +5,8 @@
  */
 
 import { keepMinutes, MAX_FILE_KB, maxFileKb, maxPlaces, maxTotalMb } from './lib/config';
-import { excludedBy, parseExclude } from './lib/exclude';
+import { excludedBy, parseExclude, withPattern } from './lib/exclude';
+import { COMMANDS, HELP } from './lib/help';
 import { readFiles, userStorages, type FileGaps } from './lib/files';
 import { mapLimit } from './lib/limit';
 import { countBy, duration, filesLog, listLines, objectsLog } from './lib/summary';
@@ -922,6 +923,33 @@ class ObjectRadar extends utils.Adapter {
             }
             return this.handlers.status({});
         },
+        // leave a skipped file out in future: one more row in the setting - the instance restarts
+        exclude: async (msg: { location?: string }) => {
+            const location = String(msg?.location ?? '');
+            // only what the last reading skipped - not any change of the settings
+            const skipped = this.fileGaps?.skipped?.find(f => f.location === location);
+            if (!skipped) {
+                throw Object.assign(new Error(`${location} was not skipped by the last reading`), {
+                    code: 'NOT_SKIPPED',
+                });
+            }
+            const why = { tooLarge: 'too large', unreadable: 'could not be read', tooDeep: 'nested too deeply' };
+            const cfg = this.config as unknown as { excludeFiles?: unknown };
+            const result = withPattern(cfg.excludeFiles, location, `Left out in the tab: ${why[skipped.reason]}`);
+            if (result.refusal) {
+                throw Object.assign(
+                    new Error(
+                        result.refusal === 'EXISTS'
+                            ? `${location} is already left out`
+                            : 'The setting has the most rows already',
+                    ),
+                    { code: result.refusal },
+                );
+            }
+            this.log.info(`Leaving out ${location} in future (${why[skipped.reason]}) - the instance restarts`);
+            await this.updateConfig({ excludeFiles: result.rows });
+            return { restarting: true };
+        },
     };
 
     /**
@@ -963,6 +991,11 @@ class ObjectRadar extends utils.Adapter {
             return;
         }
         const reply = (answer: unknown): void => this.sendTo(obj.from, obj.command, answer, obj.callback);
+        // the description of the commands for AI agents and scripts - for every sender, it shows no data
+        if (obj.command === 'help') {
+            reply({ help: HELP, commands: COMMANDS });
+            return;
+        }
         if (!isAllowedSender(obj.from)) {
             reply({ ok: false, error: { code: 'FORBIDDEN', message: 'Only the admin may ask' } });
             return;
