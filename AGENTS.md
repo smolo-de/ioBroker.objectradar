@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (Claude Code, GitHub Copilot, Codex, Cursor, Gemini and others) working on **ioBroker.objectradar** (Object Radar), an ioBroker adapter that finds where an object or state is used: scripts, VIS, Lovelace, adapter settings, aliases, rooms, scenes and files. It only reads; it changes nothing in the ioBroker installation.
+Instructions for AI coding agents (Claude Code, GitHub Copilot, Codex, Cursor, Gemini and others) working on **ioBroker.objectradar** (Object Radar), an ioBroker adapter that finds where an object or state is used: scripts, VIS, Lovelace, adapter settings, aliases, rooms, scenes and files. It only reads; the one thing it writes is its own setting `excludeFiles`, when the user clicks "Leave out in future" in the tab.
 
 Read this file completely before you change anything. ioBroker changes faster than your training data: when this file contradicts what you remember, this file wins. The full rule set of this project is in [GUIDELINES.md](GUIDELINES.md), the checks before a release are in [RELEASING.md](RELEASING.md). When you are not sure, look it up instead of guessing (see "Look it up" below). Keep this file up to date when the project structure changes.
 
@@ -64,8 +64,8 @@ npx @iobroker/repochecker https://github.com/smolo-de/ioBroker.objectradar --loc
 
 These come first; [GUIDELINES.md](GUIDELINES.md) section 11 explains them.
 
-- **Read only.** Never write, extend or delete objects, states or files of other adapters or of `system.*`.
-- **Only administrators.** Every request of the tab is checked (`isAllowedSender`, `userRefusal`); only the own commands are taken (`isCommand`).
+- **Read only.** Never write, extend or delete objects, states or files of other adapters or of `system.*`. The only write is the command `exclude`: it adds a row to the own setting `excludeFiles` with `updateConfig()`, and only for a file the last reading skipped.
+- **Only administrators.** Every request of the tab is checked (`isAllowedSender`, `userRefusal`); only the own commands are taken (`isCommand`). The one exception is `help` (`src/lib/help.ts`), answered to every sender because it shows no data; keep its `COMMANDS` and text in step with the handlers (a test checks it).
 - **Secrets never leave the adapter.** Objects are masked before they are searched or shown (`redactObject`), lines of scripts and files before they are sent (`redactText`). Every new kind of output to the tab is masked too.
 - **Memory only on demand.** Data is read when the user starts it in the tab and dropped after the set time; limits for one file and for all files together.
 - **Nothing is skipped silently.** What could not be read is counted and shown; "no hit" is never presented as "unused".

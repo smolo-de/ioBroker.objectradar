@@ -2,7 +2,7 @@
 
 # Object Radar – Dokumentation
 
-**Wo wird dieses Objekt verwendet?** Object Radar zeigt jede Stelle in ioBroker, die eine Objekt-ID nutzt – bevor du ein Gerät löschst, einen Datenpunkt umbenennst oder wenn du einen Fehler suchst. Der Adapter liest nur, er ändert nichts.
+**Wo wird dieses Objekt verwendet?** Object Radar zeigt jede Stelle in ioBroker, die eine Objekt-ID nutzt – bevor du ein Gerät löschst, einen Datenpunkt umbenennst oder wenn du einen Fehler suchst. Der Adapter liest nur; ändern kann er nur seine eigene Einstellung, wenn du eine übersprungene Datei künftig auslässt.
 
 [English version](../en/README.md) · [Test-Thread im ioBroker-Forum](https://forum.iobroker.net/topic/85994/test-adapter-object-radar-v0.2.4)
 
@@ -185,23 +185,23 @@ Nicht gefunden werden:
 - Lovelace-Entities, die Lovelace nur automatisch ableitet (ohne Lovelace-Einstellungen am Objekt)
 - Daten außerhalb von ioBroker, z. B. Node-RED-Flows auf der Platte oder Grafana
 - Dateien, die größer als die eingestellte Grenze sind, Dateien und Ordner, die sich nicht lesen lassen, Ordner, die tiefer als 6 Ebenen verschachtelt sind, und alle Dateien nach Erreichen der Grenze für alle Dateien zusammen
-- Dateien und Ordner, die unter **Diese Dateien und Ordner auslassen** stehen – standardmäßig die Programmdateien von vis, vis-2 und der Icon-Adapter sowie alle `*.min.js`
+- Dateien und Ordner, die unter **Diese Dateien und Ordner auslassen** stehen – standardmäßig die Programmdateien von vis, vis-2, devices, home3d, hm-rega und der Icon-Adapter sowie alle `*.min.js`
 - Objekte vom Typ State, Channel, Device und Folder werden nicht als Fundort durchsucht – sie nennen fast nur sich selbst (Aliase und die Einstellungen am gesuchten Objekt schon)
 
-Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“) – bei weniger als 5 Dateien mit Namen und Größe. Im Log der Instanz steht jede übersprungene Datei einzeln (bis zu 20, der Rest wird gezählt), dazu der Wert, auf den „Dateien größer als … KB überspringen“ gesetzt werden muss, damit sie mit eingelesen werden. **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
+Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in der Statuszeile („Nicht alles durchsucht: …“) – bei weniger als 5 Dateien mit Namen und Größe. **Künftig auslassen** neben so einer Datei trägt sie in die Einstellung **Diese Dateien und Ordner auslassen** ein; danach startet die Instanz neu, und du liest die Daten neu ein. Im Log der Instanz steht jede übersprungene Datei einzeln (bis zu 20, der Rest wird gezählt), dazu der Wert, auf den „Dateien größer als … KB überspringen“ gesetzt werden muss, damit sie mit eingelesen werden. **Kein Treffer heißt deshalb nicht sicher, dass ein Objekt unbenutzt ist** – vor dem Löschen auch **Auch mögliche Treffer** einschalten.
 
 ## Einstellungen
 
 > **Tipp:** Object Radar liest Objekte und Dateien erst ein, wenn du im Tab **Daten aus System auslesen** klickst, und verwirft sie die eingestellte Zeit nach dem Einlesen wieder (ein Klick auf den Countdown verlängert). Die Instanz kann einfach weiterlaufen – stoppen, um Speicher zu sparen, ist nicht mehr nötig. Das Einlesen dauert je nach System einige Sekunden.
 
-| Einstellung                                 | Standard                                 | Bedeutung                                          |
-| ------------------------------------------- | ---------------------------------------- | -------------------------------------------------- |
-| Dateien der Adapter durchsuchen             | an                                       | Textdateien (VIS, Lovelace, …) mit durchsuchen     |
-| Eingelesene Daten nach … Minuten verwerfen  | 30                                       | 0 = behalten, bis die Instanz stoppt               |
-| Dateien überspringen größer als … KB        | 5120                                     | sehr große Dateien auslassen                       |
-| Einlesen der Dateien bei … MB beenden       | 200                                      | Grenze für alle Dateien zusammen, 0 = keine        |
-| Höchstens … Fundstellen je Treffer anzeigen | 5                                        | 1–50; weitere werden nur gezählt                   |
-| Diese Dateien und Ordner auslassen          | `vis`, `vis-2`, `icons-*`, `**/*.min.js` | Tabelle: Aktiv, Muster, Beschreibung – siehe unten |
+| Einstellung                                 | Standard                                                                 | Bedeutung                                          |
+| ------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------- |
+| Dateien der Adapter durchsuchen             | an                                                                       | Textdateien (VIS, Lovelace, …) mit durchsuchen     |
+| Eingelesene Daten nach … Minuten verwerfen  | 30                                                                       | 0 = behalten, bis die Instanz stoppt               |
+| Dateien überspringen größer als … KB        | 5120                                                                     | sehr große Dateien auslassen                       |
+| Einlesen der Dateien bei … MB beenden       | 200                                                                      | Grenze für alle Dateien zusammen, 0 = keine        |
+| Höchstens … Fundstellen je Treffer anzeigen | 5                                                                        | 1–50; weitere werden nur gezählt                   |
+| Diese Dateien und Ordner auslassen          | `vis`, `vis-2`, `icons-*`, `devices`, `home3d`, `hm-rega`, `**/*.min.js` | Tabelle: Aktiv, Muster, Beschreibung – siehe unten |
 
 ![Einstellungen der Instanz mit der Tabelle „Diese Dateien und Ordner auslassen“](../img/de/settings.png)
 
@@ -219,9 +219,11 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 
 ## Häufige Fragen
 
-**Ändert Object Radar etwas?** Nein. Der Adapter liest nur.
+**Ändert Object Radar etwas?** Nur seine eigene Einstellung. Alles andere liest der Adapter nur; **Künftig auslassen** im Tab fügt der eigenen Einstellung **Diese Dateien und Ordner auslassen** eine Zeile hinzu, und die Instanz startet neu.
 
-**Wer darf den Tab nutzen?** Nur Administratoren, also `admin` und die Mitglieder der Gruppe **Administratoren** (`system.group.administrator`). Der Adapter liest alle Objekte, Skripte und Dateien mit den Rechten des Systems – ein Nutzer mit weniger Rechten würde über den Tab sonst mehr sehen, als der Admin ihm zeigt. Andere Nutzer sehen im Tab einen Hinweis, und im Log steht einmal eine Warnung. Anfragen nimmt der Adapter außerdem nur vom Admin an, nicht von Skripten oder anderen Adaptern.
+**Bekommen bestehende Instanzen die neuen Standardzeilen?** Nein, eine gespeicherte Einstellung bleibt, wie sie ist. Seit 0.3.5 lässt der Standard auch `devices`, `home3d` und `hm-rega` aus (Programmdateien dieser Adapter, nicht `devices.0` oder `home3d.0`). Wer das möchte, trägt diese Zeilen selbst ein.
+
+**Wer darf den Tab nutzen?** Nur Administratoren, also `admin` und die Mitglieder der Gruppe **Administratoren** (`system.group.administrator`). Der Adapter liest alle Objekte, Skripte und Dateien mit den Rechten des Systems – ein Nutzer mit weniger Rechten würde über den Tab sonst mehr sehen, als der Admin ihm zeigt. Andere Nutzer sehen im Tab einen Hinweis, und im Log steht einmal eine Warnung. Anfragen nimmt der Adapter außerdem nur vom Admin an, nicht von Skripten oder anderen Adaptern – außer der Nachricht `help`, die die Befehle für KI-Agenten beschreibt und keine Daten zeigt.
 
 **Der Tab meldet, er könne nicht prüfen, wer angemeldet ist?** Admin oder js-controller sind zu alt und geben den angemeldeten Nutzer nicht weiter. Admin auf 8.1.0 oder neuer und js-controller auf 7.2.5 oder neuer aktualisieren.
 
@@ -233,7 +235,8 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 
 ## Haftungs- und Gewährleistungsausschluss
 
-- Object Radar liest Objekte und Dateien nur; in deiner ioBroker-Installation wird nichts geändert.
+- Object Radar liest Objekte und Dateien nur; in deiner ioBroker-Installation wird nichts geändert außer
+  seiner eigenen Einstellung „Diese Dateien und Ordner auslassen“, wenn du „Künftig auslassen“ klickst.
   Die Ergebnisse können trotzdem unvollständig sein – vor dem Löschen oder Umbenennen bitte prüfen.
 - **Gewährleistungsausschluss:** Die Software wird bereitgestellt, wie sie ist („as is“), **ohne jede
   Gewährleistung** – weder ausdrücklich noch stillschweigend, insbesondere ohne Gewähr für

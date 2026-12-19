@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import { DEFAULT_EXCLUDE, excludedBy, MAX_PATTERNS, parseExclude } from './exclude';
+import { DEFAULT_EXCLUDE, excludedBy, MAX_PATTERNS, parseExclude, withPattern } from './exclude';
 
 /**
  * The pattern that leaves the path out, as written - undefined if none
@@ -57,7 +57,7 @@ describe('exclude', () => {
 
     it('never saved gives the default, empty gives nothing, other types nothing', () => {
         expect(parseExclude(undefined).map(p => p.text)).to.deep.equal(DEFAULT_EXCLUDE.map(r => r.pattern));
-        expect(parseExclude(null).length).to.equal(4);
+        expect(parseExclude(null).length).to.equal(DEFAULT_EXCLUDE.length);
         expect(parseExclude('')).to.deep.equal([]);
         expect(parseExclude([])).to.deep.equal([]);
         expect(parseExclude(42)).to.deep.equal([]);
@@ -79,5 +79,53 @@ describe('exclude', () => {
     it('reads at most MAX_PATTERNS patterns', () => {
         const many = Array.from({ length: MAX_PATTERNS + 20 }, (_, i) => `p${i}`).join('\n');
         expect(parseExclude(many).length).to.equal(MAX_PATTERNS);
+    });
+
+    it('the default leaves out program storages, not the storages of the instances', () => {
+        const patterns = parseExclude(undefined);
+        for (const location of ['devices/index.html', 'home3d/vendor/three.js', 'hm-rega/regascripts/rooms.fn']) {
+            expect(excludedBy(patterns, location), location).to.not.equal(undefined);
+        }
+        for (const location of [
+            'devices.0/x.json',
+            'home3d.0/project.json',
+            'hm-rega.0/x',
+            'vis.0/main/vis-views.json',
+        ]) {
+            expect(excludedBy(patterns, location), location).to.equal(undefined);
+        }
+    });
+});
+
+describe('withPattern', () => {
+    it('adds an active row at the end and keeps the others', () => {
+        const value = [{ active: false, pattern: 'vis', desc: 'off' }];
+        const { rows } = withPattern(value, 'vis.0/big.json', 'too large');
+        expect(rows).to.deep.equal([
+            { active: false, pattern: 'vis', desc: 'off' },
+            { active: true, pattern: 'vis.0/big.json', desc: 'too large' },
+        ]);
+        expect(value.length).to.equal(1);
+    });
+
+    it('never saved starts from the default', () => {
+        const { rows } = withPattern(undefined, 'a/b', '');
+        expect(rows?.map(r => r.pattern)).to.deep.equal([...DEFAULT_EXCLUDE.map(r => r.pattern), 'a/b']);
+    });
+
+    it('takes the older text format over as rows', () => {
+        const { rows } = withPattern('vis\n# comment\n\nicons-*', 'a/b', 'x');
+        expect(rows?.map(r => r.pattern)).to.deep.equal(['vis', 'icons-*', 'a/b']);
+    });
+
+    it('switches an inactive row on instead of adding it twice', () => {
+        const { rows } = withPattern([{ active: false, pattern: 'a/b', desc: 'mine' }], 'a/b', 'new');
+        expect(rows).to.deep.equal([{ active: true, pattern: 'a/b', desc: 'mine' }]);
+    });
+
+    it('refuses an active row that is there, and more than MAX_PATTERNS', () => {
+        expect(withPattern([{ active: true, pattern: 'a/b', desc: '' }], 'a/b', '').refusal).to.equal('EXISTS');
+        const full = Array.from({ length: MAX_PATTERNS }, (_, i) => ({ active: true, pattern: `p${i}`, desc: '' }));
+        expect(withPattern(full, 'a/b', '').refusal).to.equal('FULL');
     });
 });
