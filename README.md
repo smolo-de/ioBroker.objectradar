@@ -90,6 +90,12 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.6 (2026-12-21)
+
+- (smolo-de) Object tree: the titles of the instances are shown in the language of the system (English as fallback) instead of German
+- (smolo-de) No forced garbage collection after dropping the data: it changed flags of the whole Node.js process at runtime
+- (smolo-de) Documentation: installation only from the repository; FAQ why the instance keeps running
+
 ### 0.3.5 (2026-12-19)
 
 - (smolo-de) Tab: "Leave out in future" next to a skipped file adds it to the setting "Leave out these files and folders" (the instance restarts)
@@ -106,14 +112,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 
 - (smolo-de) Each place inside an object (e.g. every Lovelace card that uses the entity) shows its own place in the text - a click on the line opens it; before, at most 3 lines were shown for the whole object
 - (smolo-de) New setting "Show at most … places per hit" (default 5, was 3); more places are counted with a hint to the setting
-
-### 0.3.2 (2026-12-09)
-
-- (smolo-de) The log names every skipped file with its size (up to 20, the rest counted) and the value "Skip files larger than … KB" needs so they are read; the tab names them too if there are fewer than 5
-- (smolo-de) Log of the reading in short lines: numbers first, then one line per kind of count, per large storage and per skipped file
-- (smolo-de) Also searches `.mjs`, `.cjs` and `.ini` files
-- (smolo-de) New setting "Leave out these files and folders": a table of patterns (active / pattern / description) such as `vis`, `icons-*` or `**/*.min.js`; by default the program files of vis, vis-2 and the icon adapters and all minified libraries are left out - shown in the log and the status line of the tab
-- (smolo-de) `system.meta.uuid` is no longer counted as a storage of files
 
 ## License
 

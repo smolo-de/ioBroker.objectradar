@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "objectradar",
-        "version": "0.3.5",
+        "version": "0.3.6",
         "news": {
+            "0.3.6": {
+                "en": "Instance titles in the object tree in the language of the system (English as fallback) instead of German; no forced garbage collection after dropping the data; documentation: installation only from the repository, FAQ why the instance keeps running",
+                "de": "Titel der Instanzen im Objektbaum in der Sprache des Systems (Englisch als Rückfall) statt auf Deutsch; keine erzwungene Speicherbereinigung mehr nach dem Verwerfen der Daten; Doku: Installation nur noch aus dem Repository, FAQ, warum die Instanz durchläuft",
+                "ru": "Названия экземпляров в дереве объектов на языке системы (английский по умолчанию) вместо немецкого; больше нет принудительной сборки мусора после сброса данных; документация: установка только из репозитория, FAQ, почему экземпляр работает постоянно",
+                "pt": "Títulos das instâncias na árvore de objetos no idioma do sistema (inglês como alternativa) em vez de alemão; sem recolha de lixo forçada após descartar os dados; documentação: instalação apenas a partir do repositório, FAQ sobre porque a instância continua a correr",
+                "nl": "Titels van de instanties in de objectboom in de taal van het systeem (Engels als terugval) in plaats van Duits; geen geforceerde garbage collection meer na het verwijderen van de gegevens; documentatie: installatie alleen uit de repository, FAQ waarom de instantie blijft draaien",
+                "fr": "Titres des instances dans l’arborescence des objets dans la langue du système (anglais par défaut) au lieu de l’allemand ; plus de ramasse-miettes forcé après l’abandon des données ; documentation : installation uniquement depuis le dépôt, FAQ sur la raison pour laquelle l’instance reste active",
+                "it": "Titoli delle istanze nell’albero degli oggetti nella lingua del sistema (inglese come riserva) invece che in tedesco; nessuna garbage collection forzata dopo lo scarto dei dati; documentazione: installazione solo dal repository, FAQ sul perché l’istanza resta in esecuzione",
+                "es": "Títulos de las instancias en el árbol de objetos en el idioma del sistema (inglés como alternativa) en lugar de alemán; ya no hay recolección de basura forzada tras descartar los datos; documentación: instalación solo desde el repositorio, FAQ de por qué la instancia sigue en marcha",
+                "pl": "Nazwy instancji w drzewie obiektów w języku systemu (angielski jako zapasowy) zamiast po niemiecku; brak wymuszonego odśmiecania pamięci po odrzuceniu danych; dokumentacja: instalacja tylko z repozytorium, FAQ, dlaczego instancja działa cały czas",
+                "uk": "Назви екземплярів у дереві об’єктів мовою системи (англійська як запасна) замість німецької; більше немає примусового збирання сміття після скидання даних; документація: встановлення лише з репозиторію, FAQ, чому екземпляр працює постійно",
+                "zh-cn": "对象树中实例的标题使用系统语言（以英语为后备），而不是德语；丢弃数据后不再强制进行垃圾回收；文档：仅从存储库安装，常见问题解答说明实例为何持续运行"
+            },
             "0.3.5": {
                 "en": "Tab: \"Leave out in future\" next to a skipped file adds it to the setting \"Leave out these files and folders\"; new instances also leave out the program files of devices, home3d and hm-rega; message \"help\" for AI agents; settings: shorter labels with the explanation below the field; tab: hint on unread files easier to read in the dark theme",
                 "de": "Tab: „Künftig auslassen“ neben einer übersprungenen Datei trägt sie in die Einstellung „Diese Dateien und Ordner auslassen“ ein; neue Instanzen lassen auch die Programmdateien von devices, home3d und hm-rega aus; Nachricht „help“ für KI-Agenten; Einstellungen: kürzere Beschriftungen mit Erklärung unter dem Feld; Tab: Hinweis auf nicht gelesene Dateien im dunklen Thema besser lesbar",
@@ -80,19 +93,6 @@
                 "pl": "Odczytuje obiekty i pliki tylko na żądanie i usuwa je po ustawionym czasie; z karty mogą korzystać tylko administratorzy (wymaga admin 8.1.0 i js-controller 7.2.5); sekrety maskowane w skryptach, plikach i URL; limity i komunikaty o tym, czego nie odczytano; obiekty odczytywane blokami",
                 "uk": "Читає об’єкти та файли лише на запит і видаляє їх через заданий час; вкладку можуть використовувати лише адміністратори (потрібні admin 8.1.0 і js-controller 7.2.5); секрети маскуються у скриптах, файлах і URL; обмеження та повідомлення про непрочитане; об’єкти читаються блоками",
                 "zh-cn": "仅在需要时读取对象和文件，并在设定时间后释放；只有管理员可以使用该选项卡（需要 admin 8.1.0 和 js-controller 7.2.5）；在脚本、文件和 URL 中屏蔽机密信息；对无法读取的内容设置限制并给出提示；按块读取对象"
-            },
-            "0.2.5": {
-                "en": "Tab uses the system language (11 languages); log messages in English; settings checked in code; documentation in doc/",
-                "de": "Tab nutzt die Systemsprache (11 Sprachen); Log-Meldungen auf Englisch; Einstellungen im Code geprüft; Dokumentation in doc/",
-                "ru": "Вкладка использует язык системы (11 языков); сообщения журнала на английском; настройки проверяются в коде; документация в doc/",
-                "pt": "A aba usa o idioma do sistema (11 idiomas); mensagens de log em inglês; configurações verificadas no código; documentação em doc/",
-                "nl": "Tabblad gebruikt de systeemtaal (11 talen); logberichten in het Engels; instellingen in code gecontroleerd; documentatie in doc/",
-                "fr": "L'onglet utilise la langue du système (11 langues) ; messages de journal en anglais ; paramètres vérifiés dans le code ; documentation dans doc/",
-                "it": "La scheda usa la lingua di sistema (11 lingue); messaggi di log in inglese; impostazioni verificate nel codice; documentazione in doc/",
-                "es": "La pestaña usa el idioma del sistema (11 idiomas); mensajes de registro en inglés; ajustes comprobados en el código; documentación en doc/",
-                "pl": "Karta używa języka systemu (11 języków); komunikaty dziennika po angielsku; ustawienia sprawdzane w kodzie; dokumentacja w doc/",
-                "uk": "Вкладка використовує мову системи (11 мов); повідомлення журналу англійською; налаштування перевіряються в коді; документація в doc/",
-                "zh-cn": "选项卡使用系统语言（11 种语言）；日志消息为英文；设置在代码中校验；文档位于 doc/"
             }
         },
         "titleLang": {

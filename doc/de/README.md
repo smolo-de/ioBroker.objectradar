@@ -36,20 +36,9 @@
 
     ![Fortschritt beim Einlesen](../img/de/loading.png)
 
-### Installationswege
+### Installieren
 
-**1. Aus dem Admin (empfohlen)** – Admin → **Adapter** → nach „Object Radar“ suchen → installieren. Solange der Adapter nur im Repository „latest“ (Beta) steht, muss dieses in den Systemeinstellungen gewählt sein.
-
-**2. Von npm** – Admin → **Adapter** → **Installieren aus eigener URL** (GitHub-Symbol) → Reiter **npm** → `iobroker.objectradar`.
-
-**3. Auf der Kommandozeile**:
-
-```bash
-iobroker url iobroker.objectradar   # Paket von npm installieren
-iobroker add objectradar           # Instanz anlegen
-```
-
-Sobald der Adapter im Repository steht, reicht `iobroker add objectradar`.
+Admin → **Adapter** → nach „Object Radar“ suchen → installieren, oder auf der Kommandozeile `iobroker add objectradar`. Solange der Adapter nur im Repository „latest“ (Beta) steht, muss dieses in den Systemeinstellungen gewählt sein.
 
 **Aktualisieren:** im Admin unter **Adapter**, sobald eine neue Version angezeigt wird. Die Einstellungen der Instanz bleiben erhalten.
 
@@ -230,6 +219,8 @@ Was beim Einlesen übersprungen wurde, zeigt der Tab neben dem Ergebnis und in d
 **Zeigt Object Radar Passwörter an?** Nein. Passwörter, Tokens und Schlüssel werden durch `***` ersetzt: in den Einstellungen der Adapter (erkannt am Namen der Einstellung, z. B. `password`, `apiKey`, `accessTokenValue`, und an den Einstellungen, die ein Adapter selbst als geschützt markiert), in URLs (`mqtt://user:***@host`) und in den Zeilen, die aus Skripten und Dateien gezeigt werden (`password = "***"`, `Bearer ***`). Die Erkennung arbeitet mit Namen und Mustern – ein Geheimnis in einer Einstellung mit ganz anderem Namen kann sie übersehen. Die **Vorschau** zeigt Skripte und Dateien vollständig, sie lädt sie aber über den Admin mit deinen eigenen Rechten.
 
 **Ein Skript wurde geändert, die Suche zeigt noch den alten Stand?** Änderungen an Objekten kommen automatisch. Dateien werden nur mit **Daten aus System auslesen** oder **Neu einlesen** gelesen.
+
+**Warum läuft die Instanz die ganze Zeit?** Der Tab fragt die Instanz bei jeder Suche und beim Aufklappen des Objektbaums; die eingelesenen Daten liegen nur in ihrem Speicher. Ohne eingelesene Daten braucht sie kaum Speicher und tut nichts, sie liest erst beim Klick auf **Daten aus System auslesen**.
 
 **Wie viel Speicher braucht der Adapter?** Nur solange eingelesen ist: Dann hält er alle durchsuchbaren Objekte und die Textdateien im Speicher, bis **Verwerfen** oder die eingestellte Zeit nach dem Einlesen. Bei sehr großen Installationen hilft eine kleinere Dateigrenze oder das Abschalten der Dateisuche.
 
