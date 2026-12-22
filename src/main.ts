@@ -11,8 +11,6 @@ import { readFiles, userStorages, type FileGaps } from './lib/files';
 import { mapLimit } from './lib/limit';
 import { countBy, duration, filesLog, listLines, objectsLog } from './lib/summary';
 import * as utils from '@iobroker/adapter-core';
-import { setFlagsFromString } from 'node:v8';
-import { runInNewContext } from 'node:vm';
 import { ADMIN_GROUP, isAllowedSender, isCommand, userRefusal } from './lib/access';
 import { findPaths, lovelaceTrail } from './lib/paths';
 import { redactObject, redactSecrets } from './lib/redact';
@@ -95,31 +93,6 @@ function valueMatches(state: ioBroker.State | null | undefined, q: ValueQuery): 
     return q.op === '>' ? a > b : q.op === '<' ? a < b : q.op === '>=' ? a >= b : a <= b;
 }
 
-/**
- * Runs the garbage collection of V8 at once. Node only offers it with --expose-gc; the flag can be set
- * at runtime, and a new context then has gc (a start parameter does not go with compact mode).
- *
- * Why: after dropping, the read data (often hundreds of MB) would otherwise stay in the heap until V8
- * collects on its own, sometimes many minutes later. Only the built-in gc of V8 runs - no outside code.
- * Node calls changing flags after the start undefined behaviour: if it fails, the error is caught and
- * the memory is simply freed by the next normal collection. Never used in compact mode (shared process).
- *
- * @returns false if it is not possible
- */
-function collectGarbage(): boolean {
-    try {
-        let gc = (globalThis as { gc?: () => void }).gc;
-        if (!gc) {
-            setFlagsFromString('--expose-gc');
-            gc = runInNewContext('gc') as () => void;
-        }
-        gc();
-        return true;
-    } catch {
-        return false;
-    }
-}
-
 /** Objects of hits read at the same time */
 const HIT_OBJECTS_AT_ONCE = 8;
 /** Max entries of the ID completion */
@@ -164,13 +137,8 @@ class ObjectRadar extends utils.Adapter {
     /** users that were refused - warned once each (the tab asks every few seconds) */
     private readonly refused = new Set<string>();
 
-    /** runs in compact mode: the process is shared with other adapters */
-    private readonly compact: boolean;
-
     public constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'objectradar' });
-        // js-controller starts an adapter in compact mode through the export below, with compact: true
-        this.compact = !!options.compact;
         this.on('ready', this.onReady.bind(this));
         this.on('objectChange', this.onObjectChange.bind(this));
         this.on('message', this.onMessage.bind(this));
@@ -291,16 +259,10 @@ class ObjectRadar extends utils.Adapter {
         } catch {
             // not subscribed
         }
-        // without this the memory is only freed whenever V8 likes - often minutes later. Not in compact
-        // mode: the process is shared, a forced collection would stop all adapters of the group
-        const freed = !this.compact && collectGarbage();
+        // the memory is freed by the next garbage collection of Node - no forced collection, it would
+        // change flags of the whole process (shared with other adapters in compact mode)
         if (was) {
-            const heap = Math.round(process.memoryUsage().heapUsed / 1048576);
-            this.log.info(
-                this.compact
-                    ? `Data dropped (${reason}) - freed by the next garbage collection (compact mode)`
-                    : `Data dropped (${reason}) - heap now ${heap} MB${freed ? '' : ' (freed by the next garbage collection)'}`,
-            );
+            this.log.info(`Data dropped (${reason}) - the memory is freed by the next garbage collection`);
         }
     }
 
@@ -824,7 +786,7 @@ class ObjectRadar extends utils.Adapter {
                 {
                     adapter: string;
                     icon?: string;
-                    title?: string;
+                    title?: string | Record<string, string>;
                     enabled: boolean;
                     alive: boolean;
                     port?: number;
@@ -843,7 +805,8 @@ class ObjectRadar extends utils.Adapter {
                 result[key] = {
                     adapter: key.split('.')[0],
                     icon: common.icon,
-                    title: common.titleLang?.de ?? common.titleLang?.en ?? common.title,
+                    // all languages - the tab picks the language of the system, English as fallback
+                    title: common.titleLang ?? common.title,
                     enabled: !!common.enabled,
                     alive: !!alive[`${row.id}.alive`]?.val,
                     // web servers like lovelace: where they can be opened

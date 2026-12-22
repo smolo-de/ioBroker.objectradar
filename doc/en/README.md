@@ -36,20 +36,9 @@
 
     ![Progress while reading](../img/en/loading.png)
 
-### Ways to install
+### Install
 
-**1. From the admin (recommended)** – Admin → **Adapters** → search for "Object Radar" → install. While the adapter is only in the "latest" (beta) repository, select that one in the system settings.
-
-**2. From npm** – Admin → **Adapters** → **Install from custom URL** (GitHub icon) → tab **npm** → `iobroker.objectradar`.
-
-**3. On the command line**:
-
-```bash
-iobroker url iobroker.objectradar   # install the package from npm
-iobroker add objectradar           # create an instance
-```
-
-As soon as the adapter is in the repository, `iobroker add objectradar` is enough.
+Admin → **Adapters** → search for "Object Radar" → install, or on the command line `iobroker add objectradar`. While the adapter is only in the "latest" (beta) repository, select that one in the system settings.
 
 **Update:** in the admin under **Adapters** as soon as a new version is shown. The settings of the instance are kept.
 
@@ -230,6 +219,8 @@ What was skipped while reading is shown by the tab next to the result and in the
 **Does Object Radar show passwords?** No. Passwords, tokens and keys are replaced by `***`: in the settings of adapters (recognized by the name of the setting, e.g. `password`, `apiKey`, `accessTokenValue`, and by the settings an adapter marks as protected itself), in URLs (`mqtt://user:***@host`) and in the lines shown from scripts and files (`password = "***"`, `Bearer ***`). Recognition works by names and patterns – a secret in a setting with a completely different name can be missed. The **preview** shows scripts and files in full, but loads them through the admin with your own rights.
 
 **A script was changed but the search shows the old state?** Changes of objects come in automatically. Files are only read with **Read data from the system** or **Read again**.
+
+**Why does the instance keep running?** The tab asks the instance for every search and when a branch of the object tree opens; the read data is only in its memory. Without read data it needs little memory and does nothing; it only reads when you click **Read data from the system**.
 
 **How much memory does it need?** Only while the data is read: then it keeps all searchable objects and the text files in memory, until **Drop** or the set time after reading. For very large systems a smaller file limit or switching off the file search helps.
 

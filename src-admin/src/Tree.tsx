@@ -40,7 +40,8 @@ interface TreeNode {
 interface Instance {
     adapter: string;
     icon?: string;
-    title?: string;
+    /** title of the adapter, in all languages */
+    title?: string | Record<string, string>;
     enabled: boolean;
     alive: boolean;
 }
@@ -623,7 +624,7 @@ ${value}`;
                     inst={inst ?? adapter!.inst}
                     name={node.id.split('.')[0]}
                     off={!enabled}
-                    title={`${(inst ?? adapter!.inst).title ?? node.id} – ${
+                    title={`${translated((inst ?? adapter!.inst).title) ?? node.id} – ${
                         !enabled ? t('adDisabled') : alive ? t('adRunning') : t('adNotRunning')
                     }`}
                 />

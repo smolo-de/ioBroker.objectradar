@@ -2,6 +2,14 @@
 
 Detailed release notes: https://github.com/smolo-de/ioBroker.objectradar/releases
 
+### 0.3.2 (2026-12-09)
+
+- (smolo-de) The log names every skipped file with its size (up to 20, the rest counted) and the value "Skip files larger than … KB" needs so they are read; the tab names them too if there are fewer than 5
+- (smolo-de) Log of the reading in short lines: numbers first, then one line per kind of count, per large storage and per skipped file
+- (smolo-de) Also searches `.mjs`, `.cjs` and `.ini` files
+- (smolo-de) New setting "Leave out these files and folders": a table of patterns (active / pattern / description) such as `vis`, `icons-*` or `**/*.min.js`; by default the program files of vis, vis-2 and the icon adapters and all minified libraries are left out - shown in the log and the status line of the tab
+- (smolo-de) `system.meta.uuid` is no longer counted as a storage of files
+
 ### 0.3.1 (2026-12-07)
 
 - (smolo-de) No changes for users: JSON schemas for VS Code, Dependabot updates at a random time (suggestions of the repository checker); automatic merge of Dependabot updates works again
