@@ -2,6 +2,11 @@
 
 Detailed release notes: https://github.com/smolo-de/ioBroker.objectradar/releases
 
+### 0.3.3 (2026-12-15)
+
+- (smolo-de) Each place inside an object (e.g. every Lovelace card that uses the entity) shows its own place in the text - a click on the line opens it; before, at most 3 lines were shown for the whole object
+- (smolo-de) New setting "Show at most … places per hit" (default 5, was 3); more places are counted with a hint to the setting
+
 ### 0.3.2 (2026-12-09)
 
 - (smolo-de) The log names every skipped file with its size (up to 20, the rest counted) and the value "Skip files larger than … KB" needs so they are read; the tab names them too if there are fewer than 5
