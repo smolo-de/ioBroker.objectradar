@@ -24,10 +24,19 @@ describe('limit', () => {
         expect(most).to.equal(3);
     });
 
-    it('is faster than one after the other', async () => {
-        const started = Date.now();
-        await mapLimit([40, 40, 40, 40], 4, ms => wait(ms));
-        expect(Date.now() - started).to.be.below(120);
+    // no measured time: it depends on the load of the CI runner
+    it('does not work one after the other', async () => {
+        let started = 0;
+        let allStarted!: () => void;
+        const all = new Promise<void>(resolve => (allStarted = resolve));
+        // no work ends before all have started - one after the other would run into the timeout of the test
+        await mapLimit([1, 2, 3, 4], 4, () => {
+            if (++started === 4) {
+                allStarted();
+            }
+            return all;
+        });
+        expect(started).to.equal(4);
     });
 
     it('handles no items and a limit below 1', async () => {
