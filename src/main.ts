@@ -163,14 +163,16 @@ class ObjectRadar extends utils.Adapter {
     }
 
     private onUnload(callback: () => void): void {
-        if (this.dropTimer) {
-            this.clearTimeout(this.dropTimer);
-        }
         // a reading in progress stops at the next file instead of running on after the stop
         if (this.loading) {
             this.cancelRequested = true;
         }
-        callback();
+        // stops the timer, ends the subscription and drops the read data
+        this.drop('instance stops')
+            .catch(() => {
+                // the instance stops anyway
+            })
+            .finally(callback);
     }
 
     /**
@@ -592,7 +594,7 @@ class ObjectRadar extends utils.Adapter {
         search: async (msg: { id?: string; possible?: boolean }) => {
             const id = String(msg?.id ?? '').trim();
             if (!id || id.includes('*')) {
-                throw new Error('Invalid ID');
+                throw Object.assign(new Error('Invalid ID'), { code: 'INVALID_ID' });
             }
             this.need();
             const places = [...this.index.places.values(), ...this.filePlaces.values()];

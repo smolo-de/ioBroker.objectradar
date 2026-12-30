@@ -92,7 +92,9 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 
 ### 0.3.7 (2026-12-30)
 
-- (smolo-de) Build tools updated (@iobroker/adapter-dev 2.0, built for Node.js 22) and dependencies updated; no change of the function
+- (smolo-de) Tab: all error messages are shown in the language of the system (some were English only, e.g. when the instance is not running)
+- (smolo-de) When the instance stops, it ends its subscription to the objects and drops the read data itself
+- (smolo-de) Build tools (@iobroker/adapter-dev 2.0, built for Node.js 22) and dependencies updated
 
 ### 0.3.6 (2026-12-21)
 

@@ -146,5 +146,12 @@
     "exFolders": "{n} mappen",
     "exFiles": "{n} bestanden",
     "noConnection": "Geen verbinding met de admin – controleer of de admin draait en laad de pagina opnieuw.",
-    "requestTimeout": "{name}: geen antwoord na {s} s – draait de instantie?"
+    "requestTimeout": "{name}: geen antwoord na {s} s – draait de instantie?",
+    "noAnswer": "{instance} antwoordt niet – draait de instantie?",
+    "unexpectedAnswer": "{name}: onverwacht antwoord {answer} – zie het logboek van {instance}",
+    "requestFailed": "Het verzoek is mislukt: {error}",
+    "noSocket": "Het verbindingsscript van de admin (socket.io.js) is niet geladen – laad de pagina opnieuw.",
+    "invalidId": "Ongeldige ID – voer de volledige ID zonder “*” in.",
+    "notSkipped": "Dit bestand is bij de laatste keer lezen niet overgeslagen – lees de gegevens opnieuw.",
+    "unknownCommand": "De instantie kent dit verzoek niet – laad de pagina opnieuw; helpt dat niet, herstart dan de instantie."
 }

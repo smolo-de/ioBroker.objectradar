@@ -1,5 +1,6 @@
 import { expect } from 'chai';
 import { AdapterError, Connection } from './connection';
+import { setLanguage, t } from './i18n';
 
 /** Socket that connects (or not) and answers (or not) like the admin */
 class FakeSocket {
@@ -49,6 +50,7 @@ async function failure(p: Promise<unknown>): Promise<AdapterError> {
 describe('connection', () => {
     afterEach(() => {
         delete (globalThis as { window?: unknown }).window;
+        setLanguage('en');
     });
 
     it('gives up when the admin never connects', async () => {
@@ -87,6 +89,36 @@ describe('connection', () => {
         expect(await conn.send('status')).to.deep.equal({ loaded: true });
         expect((await failure(conn.send('search', { id: 'a.0.b' }))).code).to.equal('FORBIDDEN');
         expect((await failure(conn.send('ids'))).code).to.equal('NO_USER');
+    });
+
+    it('shows the errors in the language of the system', async () => {
+        const answers: Record<string, unknown> = {
+            search: { ok: false, error: { code: 'INVALID_ID', message: 'Invalid ID' } },
+            exclude: { ok: false, error: { code: 'NOT_SKIPPED', message: 'a was not skipped by the last reading' } },
+            nodes: { ok: false, error: { code: 'FAILED', message: 'broken' } },
+            levels: { unknown: true },
+            // the answer of the admin when the instance is stopped
+            status: 'timeout',
+        };
+        const socket = new FakeSocket((_, [, command]) => [answers[command as string]]);
+        useSocket(socket);
+        setLanguage('de');
+        const conn = new Connection('objectradar.0', { connect: 50, request: 50 });
+        const connected = conn.connect();
+        socket.fire('connect');
+        await connected;
+        const message = async (command: string): Promise<string> => (await failure(conn.send(command))).message;
+        expect(await message('search'))
+            .to.equal(t('invalidId'))
+            .and.to.include('Ungültige ID');
+        expect(await message('exclude')).to.equal(t('notSkipped'));
+        expect(await message('nodes')).to.equal('Die Anfrage ist fehlgeschlagen: broken');
+        expect(await message('levels'))
+            .to.include('unerwartete Antwort')
+            .and.to.include('objectradar.0');
+        expect(await message('status')).to.equal('objectradar.0 antwortet nicht – läuft die Instanz?');
+        // no answer at all: the instance does not run
+        expect(await message('ids')).to.equal('objectradar.0 antwortet nicht – läuft die Instanz?');
     });
 
     it('waits for the connection that comes in time', async () => {

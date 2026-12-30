@@ -4,17 +4,17 @@
         "version": "0.3.7",
         "news": {
             "0.3.7": {
-                "en": "Build tools updated (@iobroker/adapter-dev 2.0, built for Node.js 22) and dependencies updated; no change of the function",
-                "de": "Build-Werkzeuge aktualisiert (@iobroker/adapter-dev 2.0, gebaut für Node.js 22) und Abhängigkeiten aktualisiert; keine Änderung der Funktion",
-                "ru": "Обновлены инструменты сборки (@iobroker/adapter-dev 2.0, сборка для Node.js 22) и зависимости; функции не изменились",
-                "pt": "Ferramentas de compilação atualizadas (@iobroker/adapter-dev 2.0, compilado para Node.js 22) e dependências atualizadas; sem alteração da função",
-                "nl": "Build-tools bijgewerkt (@iobroker/adapter-dev 2.0, gebouwd voor Node.js 22) en afhankelijkheden bijgewerkt; geen wijziging van de functie",
-                "fr": "Outils de compilation mis à jour (@iobroker/adapter-dev 2.0, compilé pour Node.js 22) et dépendances mises à jour ; aucun changement de fonction",
-                "it": "Strumenti di build aggiornati (@iobroker/adapter-dev 2.0, compilato per Node.js 22) e dipendenze aggiornate; nessuna modifica della funzione",
-                "es": "Herramientas de compilación actualizadas (@iobroker/adapter-dev 2.0, compilado para Node.js 22) y dependencias actualizadas; sin cambios en la función",
-                "pl": "Zaktualizowano narzędzia budowania (@iobroker/adapter-dev 2.0, budowane dla Node.js 22) i zależności; bez zmian w działaniu",
-                "uk": "Оновлено інструменти збирання (@iobroker/adapter-dev 2.0, збірка для Node.js 22) і залежності; функції не змінилися",
-                "zh-cn": "更新了构建工具（@iobroker/adapter-dev 2.0，为 Node.js 22 构建）和依赖项；功能没有变化"
+                "en": "Error messages in the tab in all languages; the instance ends its subscription and drops the data itself when it stops; build tools and dependencies updated",
+                "de": "Fehlermeldungen im Tab in allen Sprachen; die Instanz beendet beim Stoppen ihr Abonnement und verwirft die Daten selbst; Build-Werkzeuge und Abhängigkeiten aktualisiert",
+                "ru": "Сообщения об ошибках на вкладке на всех языках; при остановке экземпляр сам отменяет подписку и удаляет данные; обновлены инструменты сборки и зависимости",
+                "pt": "Mensagens de erro na aba em todos os idiomas; ao parar, a própria instância encerra a assinatura e descarta os dados; ferramentas de compilação e dependências atualizadas",
+                "nl": "Foutmeldingen in het tabblad in alle talen; de instantie beëindigt bij het stoppen zelf haar abonnement en verwijdert de gegevens; build-tools en afhankelijkheden bijgewerkt",
+                "fr": "Messages d'erreur de l'onglet dans toutes les langues ; à l'arrêt, l'instance met fin elle-même à son abonnement et libère les données ; outils de compilation et dépendances mis à jour",
+                "it": "Messaggi di errore nella scheda in tutte le lingue; all'arresto l'istanza termina da sola la sottoscrizione e scarta i dati; strumenti di build e dipendenze aggiornati",
+                "es": "Mensajes de error de la pestaña en todos los idiomas; al detenerse, la propia instancia finaliza su suscripción y descarta los datos; herramientas de compilación y dependencias actualizadas",
+                "pl": "Komunikaty błędów w karcie we wszystkich językach; przy zatrzymaniu instancja sama kończy subskrypcję i usuwa dane; zaktualizowano narzędzia budowania i zależności",
+                "uk": "Повідомлення про помилки на вкладці всіма мовами; під час зупинки екземпляр сам скасовує підписку та видаляє дані; оновлено інструменти збирання і залежності",
+                "zh-cn": "选项卡中的错误消息支持所有语言；实例停止时自行取消订阅并丢弃数据；更新了构建工具和依赖项"
             },
             "0.3.6": {
                 "en": "Instance titles in the object tree in the language of the system (English as fallback) instead of German; no forced garbage collection after dropping the data; documentation: installation only from the repository, FAQ why the instance keeps running",

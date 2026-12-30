@@ -146,5 +146,12 @@
     "exFolders": "{n} Ordner",
     "exFiles": "{n} Dateien",
     "noConnection": "Keine Verbindung zum Admin – prüfen, ob der Admin läuft, und die Seite neu laden.",
-    "requestTimeout": "{name}: keine Antwort nach {s} s – läuft die Instanz?"
+    "requestTimeout": "{name}: keine Antwort nach {s} s – läuft die Instanz?",
+    "noAnswer": "{instance} antwortet nicht – läuft die Instanz?",
+    "unexpectedAnswer": "{name}: unerwartete Antwort {answer} – siehe Log von {instance}",
+    "requestFailed": "Die Anfrage ist fehlgeschlagen: {error}",
+    "noSocket": "Das Verbindungsskript des Admins (socket.io.js) wurde nicht geladen – bitte die Seite neu laden.",
+    "invalidId": "Ungültige ID – bitte die vollständige ID ohne „*“ eingeben.",
+    "notSkipped": "Diese Datei wurde beim letzten Lesen nicht ausgelassen – bitte die Daten neu lesen.",
+    "unknownCommand": "Die Instanz kennt diese Anfrage nicht – bitte die Seite neu laden; hilft das nicht, die Instanz neu starten."
 }
