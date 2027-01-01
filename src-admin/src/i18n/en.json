@@ -146,5 +146,12 @@
     "exFolders": "{n} folders",
     "exFiles": "{n} files",
     "noConnection": "No connection to the admin – check that the admin is running and reload the page.",
-    "requestTimeout": "{name}: no answer after {s} s – is the instance running?"
+    "requestTimeout": "{name}: no answer after {s} s – is the instance running?",
+    "noAnswer": "{instance} does not answer – is the instance running?",
+    "unexpectedAnswer": "{name}: unexpected answer {answer} – see the log of {instance}",
+    "requestFailed": "The request failed: {error}",
+    "noSocket": "The connection script of the admin (socket.io.js) was not loaded – reload the page.",
+    "invalidId": "Invalid ID – enter the full ID without “*”.",
+    "notSkipped": "The last reading did not skip this file – read the data again.",
+    "unknownCommand": "The instance does not know this request – reload the page; if that does not help, restart the instance."
 }

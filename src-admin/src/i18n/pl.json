@@ -146,5 +146,12 @@
     "exFolders": "foldery: {n}",
     "exFiles": "pliki: {n}",
     "noConnection": "Brak połączenia z adminem – sprawdź, czy admin działa, i odśwież stronę.",
-    "requestTimeout": "{name}: brak odpowiedzi po {s} s – czy instancja działa?"
+    "requestTimeout": "{name}: brak odpowiedzi po {s} s – czy instancja działa?",
+    "noAnswer": "{instance} nie odpowiada – czy instancja działa?",
+    "unexpectedAnswer": "{name}: nieoczekiwana odpowiedź {answer} – zobacz log {instance}",
+    "requestFailed": "Żądanie nie powiodło się: {error}",
+    "noSocket": "Skrypt połączenia admina (socket.io.js) nie został wczytany – odśwież stronę.",
+    "invalidId": "Nieprawidłowe ID – wpisz pełne ID bez „*”.",
+    "notSkipped": "Ten plik nie został pominięty przy ostatnim odczycie – odczytaj dane ponownie.",
+    "unknownCommand": "Instancja nie zna tego żądania – odśwież stronę; jeśli to nie pomoże, uruchom instancję ponownie."
 }

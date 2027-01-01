@@ -90,6 +90,12 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.7 (2026-12-30)
+
+- (smolo-de) Tab: all error messages are shown in the language of the system (some were English only, e.g. when the instance is not running)
+- (smolo-de) When the instance stops, it ends its subscription to the objects and drops the read data itself
+- (smolo-de) Build tools (@iobroker/adapter-dev 2.0, built for Node.js 22) and dependencies updated
+
 ### 0.3.6 (2026-12-21)
 
 - (smolo-de) Object tree: the titles of the instances are shown in the language of the system (English as fallback) instead of German
@@ -107,11 +113,6 @@ Detailed release notes with new features, changes and bug fixes: [GitHub release
 ### 0.3.4 (2026-12-19)
 
 - (smolo-de) `connectionType` and `dataSource` are "none": the adapter only reads ioBroker itself and connects to no device or service (no change of the function)
-
-### 0.3.3 (2026-12-15)
-
-- (smolo-de) Each place inside an object (e.g. every Lovelace card that uses the entity) shows its own place in the text - a click on the line opens it; before, at most 3 lines were shown for the whole object
-- (smolo-de) New setting "Show at most … places per hit" (default 5, was 3); more places are counted with a hint to the setting
 
 ## License
 

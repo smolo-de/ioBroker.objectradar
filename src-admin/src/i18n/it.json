@@ -146,5 +146,12 @@
     "exFolders": "{n} cartelle",
     "exFiles": "{n} file",
     "noConnection": "Nessuna connessione all'admin – verifica che l'admin sia in esecuzione e ricarica la pagina.",
-    "requestTimeout": "{name}: nessuna risposta dopo {s} s – l'istanza è in esecuzione?"
+    "requestTimeout": "{name}: nessuna risposta dopo {s} s – l'istanza è in esecuzione?",
+    "noAnswer": "{instance} non risponde – l'istanza è in esecuzione?",
+    "unexpectedAnswer": "{name}: risposta inattesa {answer} – vedere il log di {instance}",
+    "requestFailed": "La richiesta non è riuscita: {error}",
+    "noSocket": "Lo script di connessione dell'admin (socket.io.js) non è stato caricato – ricaricare la pagina.",
+    "invalidId": "ID non valido – inserire l'ID completo senza “*”.",
+    "notSkipped": "Questo file non è stato escluso nell'ultima lettura – leggere di nuovo i dati.",
+    "unknownCommand": "L'istanza non conosce questa richiesta – ricaricare la pagina; se non basta, riavviare l'istanza."
 }

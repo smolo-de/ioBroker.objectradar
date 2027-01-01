@@ -146,5 +146,12 @@
     "exFolders": "{n} 个文件夹",
     "exFiles": "{n} 个文件",
     "noConnection": "无法连接到 admin——请检查 admin 是否正在运行，然后重新加载页面。",
-    "requestTimeout": "{name}：{s} 秒后仍无响应——实例是否在运行？"
+    "requestTimeout": "{name}：{s} 秒后仍无响应——实例是否在运行？",
+    "noAnswer": "{instance} 没有响应——实例是否在运行？",
+    "unexpectedAnswer": "{name}：意外的响应 {answer}——请查看 {instance} 的日志",
+    "requestFailed": "请求失败：{error}",
+    "noSocket": "未加载 admin 的连接脚本（socket.io.js）——请重新加载页面。",
+    "invalidId": "ID 无效——请输入不含“*”的完整 ID。",
+    "notSkipped": "上次读取时未跳过此文件——请重新读取数据。",
+    "unknownCommand": "实例不认识此请求——请重新加载页面；如果仍无效，请重启实例。"
 }

@@ -90,11 +90,7 @@ function GapsNotice({ gaps, socket }: { gaps: FileGaps | undefined; socket: Conn
         socket
             .send('exclude', { location })
             .then(() => setLeaving(l => ({ ...l, [location]: 'saved' })))
-            .catch((e: Error & { code?: string }) => {
-                const error =
-                    e.code === 'EXISTS' ? t('leaveOutExists') : e.code === 'FULL' ? t('leaveOutFull') : e.message;
-                setLeaving(l => ({ ...l, [location]: { error } }));
-            });
+            .catch((e: Error) => setLeaving(l => ({ ...l, [location]: { error: e.message } })));
     };
     const saved = Object.values(leaving).includes('saved');
     return (

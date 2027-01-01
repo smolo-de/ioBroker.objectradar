@@ -324,16 +324,14 @@ export function App(props: { socket: Connection; dark: boolean }): React.JSX.Ele
         void socket
             .connect()
             .then(async () => {
-                // the tab speaks the language of the system (no own language switch) - both at once
-                const [cfg, st] = await Promise.all([
-                    socket.getObject('system.config').catch(() => null),
-                    socket.send<Status>('status'),
-                ]);
+                // the tab speaks the language of the system (no own language switch) - set before the first
+                // request to the instance, so its error is shown in this language too
+                const cfg = await socket.getObject('system.config').catch(() => null);
                 const l = toLanguage((cfg?.common as { language?: string } | undefined)?.language);
                 setLanguage(l);
                 setLang(l);
                 writeSession('lang', l);
-                return st;
+                return socket.send<Status>('status');
             })
             .then(setStatus)
             .catch(e => setError((e as Error).message));

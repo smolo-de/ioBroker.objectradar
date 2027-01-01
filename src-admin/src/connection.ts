@@ -4,7 +4,7 @@
  * The tab only needs a few commands - all logic is in the adapter.
  */
 
-import { t } from './i18n';
+import { t, type TextKey } from './i18n';
 
 interface SocketClient {
     on(event: string, cb: (...args: any[]) => void): void;
@@ -24,6 +24,18 @@ interface AdapterAnswer<T> {
     data?: T;
     error?: { code: string; message: string };
 }
+
+/** Texts of the error codes of the adapter - its own messages are English only */
+const ERROR_TEXTS: Record<string, TextKey> = {
+    FORBIDDEN: 'forbidden',
+    NO_USER: 'noUser',
+    NOT_LOADED: 'notLoaded',
+    INVALID_ID: 'invalidId',
+    NOT_SKIPPED: 'notSkipped',
+    EXISTS: 'leaveOutExists',
+    FULL: 'leaveOutFull',
+    UNKNOWN_COMMAND: 'unknownCommand',
+};
 
 /** Error answer of the adapter */
 export class AdapterError extends Error {
@@ -67,7 +79,7 @@ export class Connection {
     /** Connects; resolves when the server is ready */
     public connect(): Promise<void> {
         if (!window.io) {
-            return Promise.reject(new Error('socket.io.js of the admin was not loaded'));
+            return Promise.reject(new AdapterError(t('noSocket'), 'NO_SOCKET'));
         }
         const url = `${window.location.protocol}//${window.location.host}`;
         this.socket = window.io.connect(url, { name: 'objectradar', timeout: 20000 });
@@ -162,22 +174,31 @@ export class Connection {
      * @param message - payload
      */
     public async send<T>(command: string, message: unknown = {}): Promise<T> {
-        const [answer] = await this.call<[AdapterAnswer<T>]>('sendTo', this.instance, command, message);
-        if (!answer) {
-            throw new AdapterError(`${this.instance} does not answer - is the instance running?`);
+        const [answer] = await this.call<[AdapterAnswer<T> | 'timeout' | undefined]>(
+            'sendTo',
+            this.instance,
+            command,
+            message,
+        );
+        // the admin itself answers "timeout" after 30 s when the instance is not running
+        if (!answer || answer === 'timeout') {
+            throw new AdapterError(t('noAnswer', { instance: this.instance }), 'NO_ANSWER');
         }
         if (!answer.ok) {
-            if (answer.error?.code === 'FORBIDDEN' || answer.error?.code === 'NO_USER') {
-                throw new AdapterError(
-                    t(answer.error.code === 'FORBIDDEN' ? 'forbidden' : 'noUser'),
-                    answer.error.code,
-                );
+            const code = answer.error?.code;
+            if (code && Object.hasOwn(ERROR_TEXTS, code)) {
+                throw new AdapterError(t(ERROR_TEXTS[code]), code);
             }
             // an answer of the admin itself (e.g. a timeout of sendTo) has no error message of ours
             throw new AdapterError(
-                answer.error?.message ??
-                    `${command}: unexpected answer ${JSON.stringify(answer).slice(0, 300)} – see the log of ${this.instance}`,
-                answer.error?.code,
+                answer.error?.message
+                    ? t('requestFailed', { error: answer.error.message })
+                    : t('unexpectedAnswer', {
+                          name: command,
+                          answer: JSON.stringify(answer).slice(0, 300),
+                          instance: this.instance,
+                      }),
+                code,
             );
         }
         return answer.data as T;

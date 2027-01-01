@@ -146,5 +146,12 @@
     "exFolders": "{n} dossiers",
     "exFiles": "{n} fichiers",
     "noConnection": "Pas de connexion à l'admin – vérifiez que l'admin fonctionne et rechargez la page.",
-    "requestTimeout": "{name} : pas de réponse après {s} s – l'instance fonctionne-t-elle ?"
+    "requestTimeout": "{name} : pas de réponse après {s} s – l'instance fonctionne-t-elle ?",
+    "noAnswer": "{instance} ne répond pas – l'instance fonctionne-t-elle ?",
+    "unexpectedAnswer": "{name} : réponse inattendue {answer} – voir le journal de {instance}",
+    "requestFailed": "La requête a échoué : {error}",
+    "noSocket": "Le script de connexion de l'admin (socket.io.js) n'a pas été chargé – rechargez la page.",
+    "invalidId": "ID non valide – saisissez l'ID complet sans « * ».",
+    "notSkipped": "Ce fichier n'a pas été ignoré lors de la dernière lecture – relisez les données.",
+    "unknownCommand": "L'instance ne connaît pas cette requête – rechargez la page ; si cela ne suffit pas, redémarrez l'instance."
 }

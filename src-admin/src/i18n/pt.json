@@ -146,5 +146,12 @@
     "exFolders": "{n} pastas",
     "exFiles": "{n} ficheiros",
     "noConnection": "Sem conexão com o admin – verifique se o admin está em execução e recarregue a página.",
-    "requestTimeout": "{name}: sem resposta após {s} s – a instância está em execução?"
+    "requestTimeout": "{name}: sem resposta após {s} s – a instância está em execução?",
+    "noAnswer": "{instance} não responde – a instância está em execução?",
+    "unexpectedAnswer": "{name}: resposta inesperada {answer} – consulte o log de {instance}",
+    "requestFailed": "A solicitação falhou: {error}",
+    "noSocket": "O script de conexão do admin (socket.io.js) não foi carregado – recarregue a página.",
+    "invalidId": "ID inválido – digite o ID completo sem “*”.",
+    "notSkipped": "Este arquivo não foi ignorado na última leitura – leia os dados novamente.",
+    "unknownCommand": "A instância não conhece esta solicitação – recarregue a página; se não resolver, reinicie a instância."
 }
